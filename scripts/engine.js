@@ -55,8 +55,21 @@
       case "operational.display": return state.operational.display;
       case "firmware.savedSettings.bootOption1": return state.firmware.savedSettings.bootOption1;
       case "firmware.savedSettings.virtualizationEnabled": return state.firmware.savedSettings.virtualizationEnabled;
+      case "firmware.savedSettings.activeProcessorCores": return state.firmware.savedSettings.activeProcessorCores;
+      case "firmware.savedSettings.turboBoostEnabled": return state.firmware.savedSettings.turboBoostEnabled ?? true;
+      case "firmware.savedSettings.xmpProfile": return state.firmware.savedSettings.xmpProfile ?? "profile1";
+      case "firmware.savedSettings.usbControllerEnabled": return state.firmware.savedSettings.usbControllerEnabled ?? true;
+      case "firmware.savedSettings.legacyUsbSupport": return state.firmware.savedSettings.legacyUsbSupport ?? true;
+      case "firmware.savedSettings.sataMode": return state.firmware.savedSettings.sataMode ?? "ahci";
+      case "firmware.savedSettings.fanProfile": return state.firmware.savedSettings.fanProfile ?? "standard";
+      case "firmware.savedSettings.bootMode": return state.firmware.savedSettings.bootMode ?? "uefi";
+      case "firmware.savedSettings.secureBootEnabled": return state.firmware.savedSettings.secureBootEnabled ?? true;
+      case "firmware.savedSettings.fastBootEnabled": return state.firmware.savedSettings.fastBootEnabled ?? true;
       case "os.networkAdapterEnabled": return !!state.os.networkAdapterEnabled;
       case "os.defaultPrinterId": return state.os.defaultPrinterId;
+      case "os.problemAppRunning": return !!state.os.problemAppRunning;
+      case "os.problemStartupDisabled": return !!state.os.problemStartupDisabled;
+      case "os.displayDriverStatus": return state.os.displayDriverStatus ?? "ok";
       default: return undefined;
     }
   }
@@ -578,7 +591,18 @@
       ui.subView = "bios";
       ui.biosTab = "main";
       ui.windowsPage = null;
-      fw.draftSettings = clone(fw.savedSettings);
+      fw.draftSettings = {
+        turboBoostEnabled: true,
+        xmpProfile: "profile1",
+        usbControllerEnabled: true,
+        legacyUsbSupport: true,
+        sataMode: "ahci",
+        fanProfile: "standard",
+        bootMode: "uefi",
+        secureBootEnabled: true,
+        fastBootEnabled: true,
+        ...clone(fw.savedSettings)
+      };
     } else if (payload.type === "bios_select_tab") {
       category = "navigation";
       if (ui.subView !== "bios" || !fw.draftSettings) {
@@ -595,11 +619,56 @@
         return { session: clone(session), status: "blocked", message: "Buka tab CPU Configuration terlebih dahulu." };
       }
       fw.draftSettings.virtualizationEnabled = !!payload.enabled;
+    } else if (payload.type === "bios_set_turbo_boost") {
+      if (ui.subView !== "bios" || ui.biosTab !== "cpu_configuration" || !fw.draftSettings) {
+        return { session: clone(session), status: "blocked", message: "Buka tab CPU Configuration terlebih dahulu." };
+      }
+      fw.draftSettings.turboBoostEnabled = !!payload.enabled;
+    } else if (payload.type === "bios_set_xmp_profile") {
+      if (ui.subView !== "bios" || ui.biosTab !== "cpu_configuration" || !fw.draftSettings) {
+        return { session: clone(session), status: "blocked", message: "Buka tab CPU Configuration terlebih dahulu." };
+      }
+      fw.draftSettings.xmpProfile = payload.profile;
+    } else if (payload.type === "bios_set_usb_controller") {
+      if (ui.subView !== "bios" || ui.biosTab !== "advanced" || !fw.draftSettings) {
+        return { session: clone(session), status: "blocked", message: "Buka tab Advanced terlebih dahulu." };
+      }
+      fw.draftSettings.usbControllerEnabled = !!payload.enabled;
+    } else if (payload.type === "bios_set_legacy_usb") {
+      if (ui.subView !== "bios" || ui.biosTab !== "advanced" || !fw.draftSettings) {
+        return { session: clone(session), status: "blocked", message: "Buka tab Advanced terlebih dahulu." };
+      }
+      fw.draftSettings.legacyUsbSupport = !!payload.enabled;
+    } else if (payload.type === "bios_set_sata_mode") {
+      if (ui.subView !== "bios" || ui.biosTab !== "advanced" || !fw.draftSettings) {
+        return { session: clone(session), status: "blocked", message: "Buka tab Advanced terlebih dahulu." };
+      }
+      fw.draftSettings.sataMode = payload.mode;
+    } else if (payload.type === "bios_set_fan_profile") {
+      if (ui.subView !== "bios" || ui.biosTab !== "advanced" || !fw.draftSettings) {
+        return { session: clone(session), status: "blocked", message: "Buka tab Advanced terlebih dahulu." };
+      }
+      fw.draftSettings.fanProfile = payload.profile;
     } else if (payload.type === "bios_set_boot_option") {
       if (ui.subView !== "bios" || ui.biosTab !== "boot" || !fw.draftSettings) {
         return { session: clone(session), status: "blocked", message: "Buka tab Boot terlebih dahulu." };
       }
       fw.draftSettings.bootOption1 = payload.target;
+    } else if (payload.type === "bios_set_boot_mode") {
+      if (ui.subView !== "bios" || ui.biosTab !== "boot" || !fw.draftSettings) {
+        return { session: clone(session), status: "blocked", message: "Buka tab Boot terlebih dahulu." };
+      }
+      fw.draftSettings.bootMode = payload.mode;
+    } else if (payload.type === "bios_set_secure_boot") {
+      if (ui.subView !== "bios" || ui.biosTab !== "boot" || !fw.draftSettings) {
+        return { session: clone(session), status: "blocked", message: "Buka tab Boot terlebih dahulu." };
+      }
+      fw.draftSettings.secureBootEnabled = !!payload.enabled;
+    } else if (payload.type === "bios_set_fast_boot") {
+      if (ui.subView !== "bios" || ui.biosTab !== "boot" || !fw.draftSettings) {
+        return { session: clone(session), status: "blocked", message: "Buka tab Boot terlebih dahulu." };
+      }
+      fw.draftSettings.fastBootEnabled = !!payload.enabled;
     } else if (payload.type === "bios_save_exit" || payload.type === "bios_discard_exit") {
       category = "system";
       if (ui.subView !== "bios" || ui.biosTab !== "save_exit" || !fw.draftSettings) {
@@ -699,6 +768,8 @@
       const allowedFromHere =
         payload.page === "desktop" ||
         payload.page === "control_panel" ||
+        payload.page === "task_manager" ||
+        payload.page === "device_manager" ||
         ui.windowsPage === "control_panel" ||
         ui.windowsPage === payload.page;
       if (!allowedFromHere) {
@@ -710,6 +781,21 @@
         return { session: clone(session), status: "blocked", message: "Buka halaman Network Connections terlebih dahulu." };
       }
       s.os.networkAdapterEnabled = !!payload.enabled;
+    } else if (payload.type === "windows_end_task") {
+      if (ui.subView !== "windows" || ui.windowsPage !== "task_manager") {
+        return { session: clone(session), status: "blocked", message: "Buka Task Manager terlebih dahulu." };
+      }
+      s.os.problemAppRunning = false;
+    } else if (payload.type === "windows_toggle_startup_app") {
+      if (ui.subView !== "windows" || ui.windowsPage !== "task_manager") {
+        return { session: clone(session), status: "blocked", message: "Buka Task Manager terlebih dahulu." };
+      }
+      s.os.problemStartupDisabled = !s.os.problemStartupDisabled;
+    } else if (payload.type === "windows_update_driver") {
+      if (ui.subView !== "windows" || ui.windowsPage !== "device_manager") {
+        return { session: clone(session), status: "blocked", message: "Buka Device Manager terlebih dahulu." };
+      }
+      s.os.displayDriverStatus = "ok";
     } else if (payload.type === "windows_logoff_view") {
       category = "navigation";
       if (ui.subView !== "windows") {
@@ -736,6 +822,14 @@
       message = payload.enabled
         ? "Adapter Ethernet diaktifkan. Lakukan Verifikasi Koneksi."
         : "Adapter Ethernet dinonaktifkan. Koneksi perlu diverifikasi ulang.";
+    } else if (payload.type === "windows_end_task") {
+      message = "Proses HeavyUpdater.exe berhasil dihentikan (End Task). Penggunaan CPU kembali normal.";
+    } else if (payload.type === "windows_toggle_startup_app") {
+      message = s.os.problemStartupDisabled
+        ? "Aplikasi startup HeavyUpdater Service dinonaktifkan (Disabled)."
+        : "Aplikasi startup HeavyUpdater Service diaktifkan (Enabled).";
+    } else if (payload.type === "windows_update_driver") {
+      message = "Driver grafis berhasil diperbarui ke NVIDIA GeForce Graphics (Working properly).";
     }
 
     return {

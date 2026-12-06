@@ -57,6 +57,21 @@
     },
     "CASE-010": {
       move_usb_device: "DIA-03"
+    },
+    "CASE-011": {
+      bios_set_usb_controller: "DIA-03"
+    },
+    "CASE-012": {
+      bios_set_active_cores: "DIA-03",
+      bios_set_turbo_boost: "DIA-03",
+      bios_set_xmp_profile: "DIA-03"
+    },
+    "CASE-015": {
+      windows_end_task: "DIA-02",
+      windows_toggle_startup_app: "DIA-02"
+    },
+    "CASE-016": {
+      windows_update_driver: "DIA-03"
     }
   });
   const CHALLENGES = [
@@ -67,18 +82,39 @@
     { id: "CH-05", unit: 2, title: "Pemulihan Prioritas Boot", objective: "Ajukan diagnosis, perbaiki target startup firmware, simpan perubahan, lalu verifikasi boot.", caseId: "PRAC-03", requiredBiosTabs: ["main", "boot"] },
     { id: "CH-06", unit: 2, title: "Analisis Proses Startup", objective: "Ajukan diagnosis dari bukti sistem, atasi temuan yang terkonfirmasi dengan urutan aman, lalu verifikasi.", caseId: "PRAC-08", requiredEvidence: ["inspect_ssd"], requiredBiosTabs: ["main", "boot"] },
     { id: "CH-07", unit: 2, title: "Investigasi Fitur Mesin Virtual", objective: "Periksa konfigurasi firmware yang relevan dengan gejala, tentukan perubahan yang diperlukan, simpan, dan verifikasi.", caseId: "PRAC-05", requiredBiosTabs: ["cpu_configuration"] },
+    { id: "CH-11", unit: 2, title: "Pemulihan Port USB dari BIOS", objective: "Periksa port USB fisik, periksa konfigurasi USB Controller di tab Advanced BIOS, aktifkan kembali, simpan, lalu verifikasi boot.", caseId: "PRAC-12", requiredEvidence: ["inspect_usb_ports"], requiredBiosTabs: ["advanced"] },
+    { id: "CH-12", unit: 2, title: "Optimasi Performa CPU & Memori", objective: "Periksa pembatasan core CPU, Turbo Boost, dan profil XMP di BIOS, pulihkan ke setelan optimal, simpan, lalu verifikasi boot.", caseId: "PRAC-13", requiredBiosTabs: ["main", "cpu_configuration"] },
     { id: "CH-08", unit: 3, title: "Pemulihan Konektivitas", objective: "Ajukan diagnosis dari bukti jaringan, perbaiki konfigurasi, verifikasi konektivitas, lalu verifikasi boot.", caseId: "PRAC-04", requiredEvidence: ["inspect_lan_port"], requiresNetworkConnections: true, requiresEthernetDetails: true, requiresNetworkVerification: true },
     { id: "CH-09", unit: 3, title: "Pemulihan Koneksi USB", objective: "Bandingkan bukti I/O, ajukan diagnosis, pindahkan perangkat ke konektor yang berfungsi, lalu verifikasi boot.", caseId: "PRAC-11", requiredEvidence: ["inspect_io_ports", "inspect_usb_ports"] },
-    { id: "CH-10", unit: 3, title: "Pemulihan Proses Startup", objective: "Ajukan diagnosis dari gejala, ikuti alur pemulihan yang sesuai, lindungi partisi lain, lalu verifikasi hasil.", caseId: "PRAC-06", completion: "windows-install", requiredEvidence: ["inspect_monitor"] }
+    { id: "CH-10", unit: 3, title: "Pemulihan Proses Startup", objective: "Ajukan diagnosis dari gejala, ikuti alur pemulihan yang sesuai, lindungi partisi lain, lalu verifikasi hasil.", caseId: "PRAC-06", completion: "windows-install", requiredEvidence: ["inspect_monitor"] },
+    { id: "CH-13", unit: 3, title: "Persiapan USB Bootable & Boot UEFI", objective: "Periksa monitor, ajukan diagnosis, selesaikan langkah pembuatan USB bootable UEFI, prioritas boot, partisi GPT, dan verifikasi boot.", caseId: "PRAC-14", completion: "windows-install", requiredEvidence: ["inspect_monitor"] },
+    { id: "CH-14", unit: 3, title: "Konfigurasi Awal Windows (OOBE)", objective: "Periksa monitor, ajukan diagnosis, selesaikan konfigurasi awal Windows (OOBE) hingga pemeriksaan driver, lalu verifikasi boot.", caseId: "PRAC-15", completion: "windows-install", requiredEvidence: ["inspect_monitor"] },
+    { id: "CH-15", unit: 3, title: "Investigasi Aplikasi & Task Manager", objective: "Masuk Windows, buka Task Manager, hentikan proses yang hang (End Task), nonaktifkan aplikasi startup berat, lalu verifikasi boot.", caseId: "PRAC-16", requiresTaskManager: true },
+    { id: "CH-16", unit: 3, title: "Pemulihan Driver Windows", objective: "Masuk Windows, buka Device Manager, perbarui driver grafis yang bermasalah, kembali ke eksterior, lalu verifikasi boot.", caseId: "PRAC-17", requiresDeviceManager: true }
   ];
-  const WINDOWS_INSTALL_STEPS = [
-    { label: "Pilih media boot", context: "Pilih media yang sesuai untuk menjalankan proses pemulihan.", answer: "usb", options: [["usb", "USB: Windows Setup"], ["network", "Network/PXE Boot"]] },
-    { label: "Persetujuan lisensi", context: "Setup tidak dapat dilanjutkan tanpa persetujuan lisensi.", answer: "accept", options: [["accept", "Setujui persyaratan lisensi"], ["decline", "Tolak persyaratan"]] },
-    { label: "Pilih jenis instalasi", context: "Pilih jalur instalasi yang sesuai dengan kondisi sistem.", answer: "custom", options: [["custom", "Custom: Install Windows only"], ["upgrade", "Upgrade Windows"]] },
-    { label: "Pilih partisi tujuan", context: "Bandingkan nama, kapasitas, dan fungsi partisi sebelum menentukan tujuan.", answer: "primary", options: [["primary", "Drive 0: Primary 100 GB"], ["recovery", "Drive 0: Recovery 600 MB"]] },
-    { label: "Tinjau perubahan partisi", context: "Pastikan perubahan yang akan diterapkan sesuai dengan tujuan dan tidak menghapus data yang diperlukan.", answer: "preserve", options: [["preserve", "Terapkan instalasi pada partisi yang dipilih"], ["erase", "Hapus seluruh partisi Drive 0"]] },
-    { label: "Atur boot pertama setelah instalasi", context: "Pilih target startup yang sesuai setelah proses pemulihan selesai.", answer: "windows", options: [["windows", "Windows Boot Manager (SSD)"], ["usb", "USB Windows Setup"]] }
-  ];
+  const WINDOWS_INSTALL_SCENARIOS = {
+    "CH-10": [
+      { label: "Pilih media boot", context: "Pilih media yang sesuai untuk menjalankan proses pemulihan.", answer: "usb", options: [["usb", "USB: Windows Setup"], ["network", "Network/PXE Boot"]] },
+      { label: "Persetujuan lisensi", context: "Setup tidak dapat dilanjutkan tanpa persetujuan lisensi.", answer: "accept", options: [["accept", "Setujui persyaratan lisensi"], ["decline", "Tolak persyaratan"]] },
+      { label: "Pilih jenis instalasi", context: "Pilih jalur instalasi yang sesuai dengan kondisi sistem.", answer: "custom", options: [["custom", "Custom: Install Windows only"], ["upgrade", "Upgrade Windows"]] },
+      { label: "Pilih partisi tujuan", context: "Bandingkan nama, kapasitas, dan fungsi partisi sebelum menentukan tujuan.", answer: "primary", options: [["primary", "Drive 0: Primary 100 GB"], ["recovery", "Drive 0: Recovery 600 MB"]] },
+      { label: "Tinjau perubahan partisi", context: "Pastikan perubahan yang akan diterapkan sesuai dengan tujuan dan tidak menghapus data yang diperlukan.", answer: "preserve", options: [["preserve", "Terapkan instalasi pada partisi yang dipilih"], ["erase", "Hapus seluruh partisi Drive 0"]] },
+      { label: "Atur boot pertama setelah instalasi", context: "Pilih target startup yang sesuai setelah proses pemulihan selesai.", answer: "windows", options: [["windows", "Windows Boot Manager (SSD)"], ["usb", "USB Windows Setup"]] }
+    ],
+    "CH-13": [
+      { label: "Buat USB bootable Windows", context: "Flashdisk kosong tersedia beserta file ISO Windows resmi. Pilih cara membuat media instalasi yang dapat di-boot.", answer: "tool", options: [["tool", "Gunakan Media Creation Tool / Rufus dengan file ISO resmi"], ["copy", "Salin (copy-paste) file .iso langsung ke flashdisk"]] },
+      { label: "Pilih skema partisi USB untuk UEFI", context: "BIOS target menggunakan mode UEFI Only. Tentukan skema partisi saat membuat USB bootable.", answer: "gpt", options: [["gpt", "GPT (GUID Partition Table) untuk UEFI"], ["mbr", "MBR untuk Legacy BIOS / CSM"]] },
+      { label: "Atur Boot Priority di BIOS/UEFI", context: "USB bootable sudah terpasang pada port USB. Tentukan target boot pertama untuk memulai Windows Setup.", answer: "usb_uefi", options: [["usb_uefi", "USB Drive (UEFI) sebagai Boot Option #1"], ["pxe", "Network Boot (PXE) sebagai Boot Option #1"]] },
+      { label: "Tangani pesan partisi MBR pada disk OS", context: "Windows Setup menampilkan error bahwa disk OS masih bertipe MBR. Pilih tindakan aman agar instalasi UEFI berhasil.", answer: "convert_gpt", options: [["convert_gpt", "Hapus partisi sistem lama / konversi disk OS ke GPT tanpa menghapus drive data lain"], ["disable_uefi", "Hapus seluruh disk data lain dan paksa instalasi"]] },
+      { label: "Atur Boot Priority setelah restart pertama", context: "Penyalinan file Windows selesai dan PC restart. Apa yang harus dipilih agar tidak kembali ke awal installer USB?", answer: "ssd_first", options: [["ssd_first", "Arahkan Boot Option #1 ke Windows Boot Manager (SSD) / cabut USB"], ["usb_loop", "Biarkan Boot Option #1 tetap di USB Drive"]] }
+    ],
+    "CH-14": [
+      { label: "Pilih wilayah dan tata letak keyboard", context: "PC masuk ke layar konfigurasi awal (OOBE) setelah instalasi dari USB selesai.", answer: "region_ok", options: [["region_ok", "Pilih wilayah Indonesia dan tata letak keyboard US"], ["skip_region", "Abaikan tata letak keyboard dengan bahasa acak"]] },
+      { label: "Siapkan akun pengguna & keamanan", context: "Tentukan konfigurasi akun awal agar perangkat aman sebelum diserahkan ke pengguna.", answer: "secure_account", options: [["secure_account", "Buat akun pengguna dengan kata sandi dan PIN/keamanan yang tepat"], ["blank_pass", "Buat akun tanpa kata sandi agar semua orang bisa masuk"]] },
+      { label: "Pengaturan privasi & diagnostik", context: "Tinjau opsi lokasi, diagnostik, dan periklanan pada layar privasi OOBE.", answer: "review_privacy", options: [["review_privacy", "Tinjau dan sesuaikan izin privasi sesuai kebutuhan pengguna"], ["allow_all", "Aktifkan seluruh pelacakan tanpa peninjauan"]] },
+      { label: "Pemeriksaan pasca-instalasi di Desktop", context: "Desktop Windows pertama kali muncul. Langkah apa yang wajib dilakukan teknisi sebelum menyerahkan PC?", answer: "update_drivers", options: [["update_drivers", "Jalankan Windows Update dan periksa Device Manager untuk memastikan semua driver terpasang"], ["disable_update", "Matikan Windows Update secara permanen tanpa memeriksa driver"]] }
+    ]
+  };
   const CHALLENGE_BY_ID = Object.fromEntries(CHALLENGES.map((challenge) => [challenge.id, challenge]));
   const CHALLENGE_BY_LEGACY_CASE = {
     "PRAC-01": "CH-02",
@@ -173,6 +209,9 @@
     let visitedNetworkConnections = false;
     let visitedEthernetDetails = false;
     let networkVerificationPassed = false;
+    let visitedTaskManager = false;
+    let visitedDeviceManager = false;
+    let taskManagerTab = "processes";
     let installerStep = 0;
     let installerFeedback = "";
     let diagnosisAttempts = 0;
@@ -223,12 +262,16 @@
       }
     }
 
+    function getInstallSteps() {
+      return WINDOWS_INSTALL_SCENARIOS[activeChallengeId] || WINDOWS_INSTALL_SCENARIOS["CH-10"];
+    }
+
     function isRepairAction(actionId) {
       return (
         /^(remove|install)_(psu|gpu|ssd|cpu_cooler|rear_fan|ram)$/.test(actionId) ||
         ["open_dimm_latch", "close_dimm_latch", "connect_video", "disconnect_video", "move_usb_device"].includes(actionId) ||
         actionId.startsWith("bios_set_") ||
-        actionId === "windows_set_network_adapter"
+        ["windows_set_network_adapter", "windows_end_task", "windows_toggle_startup_app", "windows_update_driver"].includes(actionId)
       );
     }
 
@@ -260,8 +303,23 @@
       if (actionId === "bios_set_virtualization") {
         return payload?.enabled === true;
       }
+      if (actionId === "bios_set_usb_controller") {
+        return payload?.enabled === true;
+      }
+      if (actionId === "bios_set_active_cores") {
+        return payload?.cores === "all";
+      }
+      if (actionId === "bios_set_turbo_boost") {
+        return payload?.enabled === true;
+      }
+      if (actionId === "bios_set_xmp_profile") {
+        return payload?.profile === "profile1";
+      }
       if (actionId === "windows_set_network_adapter") {
         return payload?.enabled === true;
+      }
+      if (["windows_end_task", "windows_toggle_startup_app", "windows_update_driver"].includes(actionId)) {
+        return true;
       }
       return true;
     }
@@ -409,7 +467,8 @@
       const biosTabNames = {
         main: "BIOS Main",
         boot: "BIOS Boot",
-        cpu_configuration: "BIOS CPU Configuration"
+        cpu_configuration: "BIOS CPU Configuration",
+        advanced: "BIOS Advanced"
       };
       for (const tab of activeChallenge.requiredBiosTabs || []) {
         if (!visitedBiosTabs.has(tab)) blockers.push(biosTabNames[tab] || `BIOS ${tab}`);
@@ -419,6 +478,12 @@
       }
       if (activeChallenge.requiresEthernetDetails && !visitedEthernetDetails) {
         blockers.push("detail status adapter Ethernet");
+      }
+      if (activeChallenge.requiresTaskManager && !visitedTaskManager) {
+        blockers.push("Task Manager");
+      }
+      if (activeChallenge.requiresDeviceManager && !visitedDeviceManager) {
+        blockers.push("Device Manager");
       }
       return blockers;
     }
@@ -447,7 +512,7 @@
         return (
           repairStarted &&
           lastDiagnosisFeedback?.correct === true &&
-          installerStep === WINDOWS_INSTALL_STEPS.length &&
+          installerStep === getInstallSteps().length &&
           Engine.checkSuccessCriteria(caseDef, session) &&
           Engine.isVerificationValid(caseDef, session)
         );
@@ -473,7 +538,7 @@
         completedChallenges.add(activeChallengeId);
         saveCompletedChallenges();
       }
-      challengeProgressEl.textContent = `${completedChallenges.size}/10 challenge selesai`;
+      challengeProgressEl.textContent = `${completedChallenges.size}/${CHALLENGES.length} challenge selesai`;
       for (const button of page.querySelectorAll("[data-pcs-select-challenge]")) {
         const selected = button.dataset.pcsSelectChallenge === activeChallengeId;
         const completed = completedChallenges.has(button.dataset.pcsSelectChallenge);
@@ -488,19 +553,20 @@
     function renderWindowsInstaller() {
       installerPanel.hidden = activeChallenge.completion !== "windows-install" || phase !== "active";
       installerSelect.replaceChildren();
+      const steps = getInstallSteps();
       const missingEvidence = (activeChallenge.requiredEvidence || []).filter(
         (actionId) => !session.evidence.some((evidence) => evidence.actionId === actionId)
       );
-      if (installerStep >= WINDOWS_INSTALL_STEPS.length) {
-        installerStepLabel.textContent = "Instalasi selesai — mulai ulang PC dan verifikasi boot";
-        installerContext.textContent = "Setup selesai. Jalankan restart penuh, lalu pastikan boot berakhir di desktop Windows.";
-        installerStatus.textContent = "Windows disiapkan pada partisi utama. Restart PC melalui kontrol daya, lalu verifikasi boot.";
+      if (installerStep >= steps.length) {
+        installerStepLabel.textContent = "Instalasi / Konfigurasi selesai — verifikasi boot";
+        installerContext.textContent = "Langkah selesai. Jalankan restart/verifikasi boot untuk memastikan sistem berakhir di desktop Windows.";
+        installerStatus.textContent = "Konfigurasi Windows selesai diterapkan. Lakukan verifikasi boot pada Panel Kontrol.";
         installerSelect.disabled = true;
         installerNextBtn.disabled = true;
         return;
       }
-      const step = WINDOWS_INSTALL_STEPS[installerStep];
-      installerStepLabel.textContent = `Langkah ${installerStep + 1} dari ${WINDOWS_INSTALL_STEPS.length}: ${step.label}`;
+      const step = steps[installerStep];
+      installerStepLabel.textContent = `Langkah ${installerStep + 1} dari ${steps.length}: ${step.label}`;
       installerContext.textContent = step.context;
       const placeholder = document.createElement("option");
       placeholder.value = "";
@@ -746,6 +812,49 @@
         }
         q("[data-pcs-windows-status-window]").hidden =
           s.ui.windowsPage !== "network_connections" || windowsOpenAdapter === null;
+
+        // Task Manager rendering
+        const heavyRunning = !!s.os.problemAppRunning;
+        const startupDisabled = !!s.os.problemStartupDisabled;
+        const cpuLimit = s.firmware.savedSettings.activeProcessorCores === 1 ? "1 Core (Terbatas)" : `${s.physical.processorAvailableCores} Cores`;
+        for (const tabBtn of page.querySelectorAll("[data-pcs-win-taskmgr-tab]")) {
+          const active = tabBtn.dataset.pcsWinTaskmgrTab === taskManagerTab;
+          tabBtn.classList.toggle("is-current", active);
+          tabBtn.setAttribute("aria-pressed", String(active));
+        }
+        for (const panel of page.querySelectorAll("[data-pcs-win-taskmgr-panel]")) {
+          panel.hidden = panel.dataset.pcsWinTaskmgrPanel !== taskManagerTab;
+        }
+        const heavyRow = q("[data-pcs-win-heavy-process-row]");
+        heavyRow.hidden = !heavyRunning;
+        q("[data-pcs-win-heavy-process-status]").textContent = heavyRunning ? "Not Responding · High CPU" : "Stopped";
+        q("[data-pcs-win-heavy-process-cpu]").textContent = heavyRunning ? "CPU 94% · 2.4 GB" : "0%";
+        q("[data-pcs-win-perf-cpu]").textContent = heavyRunning ? "99%" : "6%";
+        q("[data-pcs-win-perf-cores]").textContent = cpuLimit;
+        q("[data-pcs-win-perf-mem]").textContent = heavyRunning ? "6.8 / 8.0 GB" : "2.4 / 8.0 GB";
+        q("[data-pcs-win-startup-status]").textContent = startupDisabled ? "Disabled" : "Enabled";
+        q("[data-pcs-win-toggle-startup]").textContent = startupDisabled ? "Enable" : "Disable";
+
+        // Device Manager rendering
+        const gpuErr = s.os.displayDriverStatus === "error";
+        q("[data-pcs-win-gpu-driver-name]").textContent = gpuErr
+          ? "⚠ Microsoft Basic Display Adapter"
+          : "NVIDIA GeForce Graphics";
+        const gpuStatusEl = q("[data-pcs-win-gpu-driver-status]");
+        gpuStatusEl.textContent = gpuErr
+          ? "Driver bermasalah / generik (Code 43). Resolusi layar terbatas."
+          : "This device is working properly.";
+        gpuStatusEl.classList.toggle("is-warning", gpuErr);
+        q("[data-pcs-win-update-driver]").disabled = !gpuErr;
+
+        const netStatusEl = q("[data-pcs-win-net-driver-status]");
+        netStatusEl.textContent = adapterOn ? "This device is working properly." : "⚠ Disabled by user.";
+        netStatusEl.classList.toggle("is-warning", !adapterOn);
+
+        const usbEnabled = s.firmware.savedSettings.usbControllerEnabled !== false;
+        const usbStatusEl = q("[data-pcs-win-usb-driver-status]");
+        usbStatusEl.textContent = usbEnabled ? "This device is working properly." : "⚠ USB Controller disabled in BIOS.";
+        usbStatusEl.classList.toggle("is-warning", !usbEnabled);
       }
 
       if (inBios) {
@@ -754,7 +863,21 @@
         if (draft) {
           q("[data-pcs-bios-cores]").value = String(draft.activeProcessorCores);
           q("[data-pcs-bios-virtualization]").value = draft.virtualizationEnabled ? "enabled" : "disabled";
+          q("[data-pcs-bios-turbo]").value = draft.turboBoostEnabled !== false ? "enabled" : "disabled";
+          q("[data-pcs-bios-xmp]").value = draft.xmpProfile || "profile1";
+          q("[data-pcs-bios-usb-controller]").value = draft.usbControllerEnabled !== false ? "enabled" : "disabled";
+          q("[data-pcs-bios-legacy-usb]").value = draft.legacyUsbSupport !== false ? "enabled" : "disabled";
+          q("[data-pcs-bios-sata-mode]").value = draft.sataMode || "ahci";
+          q("[data-pcs-bios-fan-profile]").value = draft.fanProfile || "standard";
           q("[data-pcs-bios-boot]").value = draft.bootOption1;
+          q("[data-pcs-bios-boot-mode]").value = draft.bootMode || "uefi";
+          q("[data-pcs-bios-secure-boot]").value = draft.secureBootEnabled !== false ? "enabled" : "disabled";
+          q("[data-pcs-bios-fast-boot]").value = draft.fastBootEnabled !== false ? "enabled" : "disabled";
+          q("[data-pcs-bios-mode]").textContent = draft.bootMode === "legacy_csm" ? "Legacy / CSM" : "UEFI";
+          q("[data-pcs-bios-memory-speed]").textContent =
+            (draft.xmpProfile || "profile1") === "profile1" ? "DDR4-3200 (XMP)" : "DDR4-2133 (Default)";
+          q("[data-pcs-bios-usb-summary]").textContent =
+            draft.usbControllerEnabled !== false ? "Enabled" : "Disabled";
         }
         q('[data-pcs-bios-exit="save"]').disabled = biosAudit;
         q("[data-pcs-bios-readonly-note]").hidden = !biosAudit;
@@ -954,8 +1077,24 @@
       ) {
         visitedNetworkConnections = true;
       }
+      if (
+        res.status === "navigated" &&
+        payload.type === "windows_open_page" &&
+        payload.page === "task_manager"
+      ) {
+        visitedTaskManager = true;
+      }
+      if (
+        res.status === "navigated" &&
+        payload.type === "windows_open_page" &&
+        payload.page === "device_manager"
+      ) {
+        visitedDeviceManager = true;
+      }
       if (payload.type === "windows_set_network_adapter") {
         networkVerificationPassed = false;
+        recordRepairAction(payload.type, res.status, label, payload);
+      } else if (["windows_end_task", "windows_toggle_startup_app", "windows_update_driver"].includes(payload.type)) {
         recordRepairAction(payload.type, res.status, label, payload);
       } else if (payload.type === "verify_network") {
         networkVerificationPassed = res.status === "verified";
@@ -1109,6 +1248,9 @@
       visitedNetworkConnections = false;
       visitedEthernetDetails = false;
       networkVerificationPassed = false;
+      visitedTaskManager = false;
+      visitedDeviceManager = false;
+      taskManagerTab = "processes";
       installerStep = 0;
       installerFeedback = "";
       diagnosisAttempts = 0;
@@ -1198,7 +1340,8 @@
       installerNextBtn.disabled = !installerSelect.value || missingEvidence;
     });
     installerNextBtn.addEventListener("click", () => {
-      if (phase !== "active" || installerStep >= WINDOWS_INSTALL_STEPS.length) return;
+      const steps = getInstallSteps();
+      if (phase !== "active" || installerStep >= steps.length) return;
       const missingEvidence = (activeChallenge.requiredEvidence || []).some(
         (actionId) => !session.evidence.some((evidence) => evidence.actionId === actionId)
       );
@@ -1222,7 +1365,7 @@
         render();
         return;
       }
-      const step = WINDOWS_INSTALL_STEPS[installerStep];
+      const step = steps[installerStep];
       if (installerSelect.value !== step.answer) {
         applyPenalty(SCORE_PENALTIES.incorrectAction, `Langkah instalasi Windows tidak tepat: ${step.label}`);
         installerFeedback = "Pilihan belum tepat. Tinjau kembali konteks langkah dan pilih opsi yang sesuai.";
@@ -1231,7 +1374,7 @@
         installerStep += 1;
         repairStarted = true;
         installerFeedback = `Langkah selesai: ${step.label}.`;
-        if (installerStep === WINDOWS_INSTALL_STEPS.length) {
+        if (installerStep === steps.length) {
           session.state.os.installed = true;
           session.state.firmware.savedSettings.bootOption1 = "windows_boot_manager";
           session.stateRevision += 1;
@@ -1323,9 +1466,34 @@
       const winNavBtn = target.closest("[data-pcs-windows-nav]");
       if (winNavBtn && session.state.ui.subView === "windows") {
         const dest = winNavBtn.dataset.pcsWindowsNav;
-        if (["desktop", "control_panel", "network_connections", "devices_printers"].includes(dest)) {
+        if (["desktop", "control_panel", "network_connections", "devices_printers", "task_manager", "device_manager"].includes(dest)) {
           runWindows({ type: "windows_open_page", page: dest }, `Buka ${winNavBtn.textContent?.trim() || "Windows"}`);
         }
+        return;
+      }
+
+      const taskmgrTabBtn = target.closest("[data-pcs-win-taskmgr-tab]");
+      if (taskmgrTabBtn && session.state.ui.subView === "windows" && session.state.ui.windowsPage === "task_manager") {
+        const nextTab = taskmgrTabBtn.dataset.pcsWinTaskmgrTab;
+        if (["processes", "performance", "startup"].includes(nextTab)) {
+          taskManagerTab = nextTab;
+          render();
+        }
+        return;
+      }
+
+      if (target.closest("[data-pcs-win-end-task]") && session.state.ui.subView === "windows" && session.state.ui.windowsPage === "task_manager") {
+        runWindows({ type: "windows_end_task" }, "End Task HeavyUpdater.exe");
+        return;
+      }
+
+      if (target.closest("[data-pcs-win-toggle-startup]") && session.state.ui.subView === "windows" && session.state.ui.windowsPage === "task_manager") {
+        runWindows({ type: "windows_toggle_startup_app" }, "Ubah Status Startup HeavyUpdater");
+        return;
+      }
+
+      if (target.closest("[data-pcs-win-update-driver]") && session.state.ui.subView === "windows" && session.state.ui.windowsPage === "device_manager") {
+        runWindows({ type: "windows_update_driver" }, "Update Display Driver");
         return;
       }
 
@@ -1362,7 +1530,7 @@
       const biosTabBtn = target.closest("[data-pcs-bios-tab-target]");
       if (biosTabBtn && session.state.ui.subView === "bios") {
         const tab = biosTabBtn.dataset.pcsBiosTabTarget;
-        if (["main", "cpu_configuration", "boot", "save_exit"].includes(tab)) {
+        if (["main", "cpu_configuration", "advanced", "boot", "save_exit"].includes(tab)) {
           runFirmware({ type: "bios_select_tab", tab }, `Tab ${biosTabBtn.textContent?.trim() || "BIOS"}`);
         }
         return;
@@ -1470,11 +1638,56 @@
           { type: "bios_set_virtualization", enabled: target.value === "enabled" },
           "Virtualization Technology"
         );
+      } else if (target.matches("[data-pcs-bios-turbo]")) {
+        runFirmware(
+          { type: "bios_set_turbo_boost", enabled: target.value === "enabled" },
+          "Turbo Boost / Performance Mode"
+        );
+      } else if (target.matches("[data-pcs-bios-xmp]")) {
+        runFirmware(
+          { type: "bios_set_xmp_profile", profile: target.value },
+          "XMP Memory Profile"
+        );
+      } else if (target.matches("[data-pcs-bios-usb-controller]")) {
+        runFirmware(
+          { type: "bios_set_usb_controller", enabled: target.value === "enabled" },
+          "USB Controller"
+        );
+      } else if (target.matches("[data-pcs-bios-legacy-usb]")) {
+        runFirmware(
+          { type: "bios_set_legacy_usb", enabled: target.value === "enabled" },
+          "Legacy USB Support"
+        );
+      } else if (target.matches("[data-pcs-bios-sata-mode]")) {
+        runFirmware(
+          { type: "bios_set_sata_mode", mode: target.value },
+          "SATA / NVMe Mode"
+        );
+      } else if (target.matches("[data-pcs-bios-fan-profile]")) {
+        runFirmware(
+          { type: "bios_set_fan_profile", profile: target.value },
+          "CPU Fan Profile"
+        );
       } else if (target.matches("[data-pcs-bios-boot]")) {
         const val = target.value;
         if (["network", "usb", "windows_boot_manager"].includes(val)) {
           runFirmware({ type: "bios_set_boot_option", target: val }, "Boot Option #1");
         }
+      } else if (target.matches("[data-pcs-bios-boot-mode]")) {
+        runFirmware(
+          { type: "bios_set_boot_mode", mode: target.value },
+          "Boot Mode"
+        );
+      } else if (target.matches("[data-pcs-bios-secure-boot]")) {
+        runFirmware(
+          { type: "bios_set_secure_boot", enabled: target.value === "enabled" },
+          "Secure Boot"
+        );
+      } else if (target.matches("[data-pcs-bios-fast-boot]")) {
+        runFirmware(
+          { type: "bios_set_fast_boot", enabled: target.value === "enabled" },
+          "Fast Boot"
+        );
       }
     });
 

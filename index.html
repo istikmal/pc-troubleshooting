@@ -79,7 +79,7 @@
               <h2 id="pcs-case-picker-heading">Pilih Challenge</h2>
               <p>Tantangan melatih penalaran gejala, pengumpulan bukti, perbaikan sesuai SOP, dan verifikasi. Progres tersimpan di browser ini.</p>
             </div>
-            <span class="pcs-challenge-progress" data-pcs-challenge-progress>0/10 challenge selesai</span>
+            <span class="pcs-challenge-progress" data-pcs-challenge-progress>0/16 challenge selesai</span>
           </div>
           <div class="pcs-challenge-units">
             <section class="pcs-challenge-unit" aria-labelledby="unit-1-heading">
@@ -113,7 +113,7 @@
             <section class="pcs-challenge-unit" aria-labelledby="unit-2-heading">
               <div class="pcs-challenge-unit-heading">
                 <h3 id="unit-2-heading">Unit 2 – Pengujian dan Konfigurasi BIOS</h3>
-                <span>Activities: 3</span>
+                <span>Activities: 5</span>
               </div>
               <div class="pcs-challenge-grid">
                 <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-05" aria-pressed="false">
@@ -131,12 +131,22 @@
                   <span>Periksa konfigurasi sistem yang relevan dengan gejala dan validasi perubahan yang diperlukan.</span>
                   <small data-challenge-status>Belum selesai</small>
                 </button>
+                <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-11" aria-pressed="false">
+                  <span class="pcs-challenge-number">Challenge 11</span><strong>Pemulihan Port USB dari BIOS</strong>
+                  <span>Periksa port fisik dan konfigurasi USB Controller di BIOS/UEFI, aktifkan kembali, lalu verifikasi.</span>
+                  <small data-challenge-status>Belum selesai</small>
+                </button>
+                <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-12" aria-pressed="false">
+                  <span class="pcs-challenge-number">Challenge 12</span><strong>Optimasi Performa CPU &amp; Memori</strong>
+                  <span>Analisis pembatasan core CPU, Turbo Boost, dan profil memori XMP di BIOS, lalu pulihkan performa.</span>
+                  <small data-challenge-status>Belum selesai</small>
+                </button>
               </div>
             </section>
             <section class="pcs-challenge-unit" aria-labelledby="unit-3-heading">
               <div class="pcs-challenge-unit-heading">
                 <h3 id="unit-3-heading">Unit 3 – Sistem Operasi dan Instalasi Windows</h3>
-                <span>Activities: 3</span>
+                <span>Activities: 7</span>
               </div>
               <div class="pcs-challenge-grid">
                 <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-08" aria-pressed="false">
@@ -151,7 +161,27 @@
                 </button>
                 <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-10" aria-pressed="false">
                   <span class="pcs-challenge-number">Challenge 10</span><strong>Pemulihan Proses Startup</strong>
-                  <span>Ajukan diagnosis, ikuti alur pemulihan, lindungi partisi lain, lalu verifikasi hasil.</span>
+                  <span>Ajukan diagnosis, ikuti alur pemulihan instalasi Windows, lindungi partisi lain, lalu verifikasi hasil.</span>
+                  <small data-challenge-status>Belum selesai</small>
+                </button>
+                <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-13" aria-pressed="false">
+                  <span class="pcs-challenge-number">Challenge 13</span><strong>Persiapan USB Bootable &amp; Boot UEFI</strong>
+                  <span>Atasi kegagalan boot USB installer, pilih skema GPT/UEFI, atur prioritas boot, lalu verifikasi.</span>
+                  <small data-challenge-status>Belum selesai</small>
+                </button>
+                <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-14" aria-pressed="false">
+                  <span class="pcs-challenge-number">Challenge 14</span><strong>Konfigurasi Awal Windows (OOBE)</strong>
+                  <span>Selesaikan konfigurasi awal setelah instalasi Windows dari USB hingga pemeriksaan driver pasca-instalasi.</span>
+                  <small data-challenge-status>Belum selesai</small>
+                </button>
+                <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-15" aria-pressed="false">
+                  <span class="pcs-challenge-number">Challenge 15</span><strong>Investigasi Aplikasi &amp; Task Manager</strong>
+                  <span>Gunakan Task Manager untuk menghentikan proses hang (CPU tinggi) dan menonaktifkan startup app berat.</span>
+                  <small data-challenge-status>Belum selesai</small>
+                </button>
+                <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-16" aria-pressed="false">
+                  <span class="pcs-challenge-number">Challenge 16</span><strong>Pemulihan Driver Windows</strong>
+                  <span>Periksa Device Manager untuk mengidentifikasi driver bermasalah, perbarui driver, lalu verifikasi boot.</span>
                   <small data-challenge-status>Belum selesai</small>
                 </button>
               </div>
@@ -176,6 +206,12 @@
             <p data-pcs-case-description="PRAC-08" hidden>PC berhasil melewati POST, tetapi Windows tidak terbuka. Belum ada hasil pemeriksaan hardware maupun konfigurasi startup.</p>
             <p data-pcs-case-description="PRAC-10" hidden>PC pada meja servis dalam keadaan mati setelah pengguna melaporkan kenaikan suhu yang tidak biasa saat digunakan.</p>
             <p data-pcs-case-description="PRAC-11" hidden>PC dapat boot dengan normal, tetapi sebuah perangkat USB tidak dikenali. Belum diketahui apakah gangguan berasal dari perangkat, koneksi, atau komputer.</p>
+            <p data-pcs-case-description="PRAC-12" hidden>PC menyala dan masuk ke Windows, tetapi seluruh perangkat USB (keyboard, mouse, dan flashdisk) tidak terdeteksi sama sekali meskipun port fisik tidak rusak.</p>
+            <p data-pcs-case-description="PRAC-13" hidden>PC dapat boot ke Windows, tetapi performa terasa sangat lambat untuk pekerjaan ringan maupun multitasking. Tidak ada perubahan komponen fisik yang dilaporkan.</p>
+            <p data-pcs-case-description="PRAC-14" hidden>Teknisi hendak menginstal Windows dari USB pada PC berarsitektur UEFI, tetapi flashdisk tidak terdeteksi saat boot dan muncul kendala tabel partisi.</p>
+            <p data-pcs-case-description="PRAC-15" hidden>Instalasi Windows dari USB baru selesai dan PC memasuki tahap konfigurasi awal (OOBE) sebelum siap digunakan oleh pengguna.</p>
+            <p data-pcs-case-description="PRAC-16" hidden>Windows dapat dibuka, tetapi sistem sangat lambat, kipas berputar kencang, dan aplikasi sering mengalami <strong>Not Responding</strong> sejak PC dinyalakan.</p>
+            <p data-pcs-case-description="PRAC-17" hidden>Windows berjalan normal setelah instalasi ulang, tetapi tampilan layar beresolusi rendah/patah-patah dan fitur grafis belum berfungsi optimal.</p>
             <p class="pcs-active-challenge" data-pcs-challenge-objective></p>
           </div>
           <div class="pcs-case-side">
@@ -199,7 +235,7 @@
         <section class="pcs-windows-installer" data-pcs-windows-installer aria-labelledby="pcs-installer-heading" hidden>
           <div class="pcs-windows-installer-heading">
             <div>
-              <p class="pcs-label">Challenge 10 · Sistem Operasi</p>
+              <p class="pcs-label">Simulasi Instalasi &amp; Konfigurasi Windows</p>
               <h2 id="pcs-installer-heading">Simulasi Windows Setup</h2>
             </div>
             <span class="pcs-panel-tag">Latihan berpandu</span>
@@ -420,6 +456,7 @@
                       <div class="pcs-bios-tabs" role="group" aria-label="Menu BIOS">
                         <button type="button" data-pcs-bios-tab-target="main" class="is-current" aria-pressed="true">Main</button>
                         <button type="button" data-pcs-bios-tab-target="cpu_configuration" aria-pressed="false">CPU Configuration</button>
+                        <button type="button" data-pcs-bios-tab-target="advanced" aria-pressed="false">Advanced</button>
                         <button type="button" data-pcs-bios-tab-target="boot" aria-pressed="false">Boot</button>
                         <button type="button" data-pcs-bios-tab-target="save_exit" aria-pressed="false">Save &amp; Exit</button>
                       </div>
@@ -429,7 +466,7 @@
                           <dl class="pcs-bios-info">
                             <div>
                               <dt>System Mode</dt>
-                              <dd>UEFI</dd>
+                              <dd data-pcs-bios-mode>UEFI</dd>
                             </div>
                             <div>
                               <dt>Processor</dt>
@@ -440,13 +477,21 @@
                               <dd data-pcs-bios-memory>8 GB</dd>
                             </div>
                             <div>
+                              <dt>Memory Speed</dt>
+                              <dd data-pcs-bios-memory-speed>DDR4-3200 (XMP)</dd>
+                            </div>
+                            <div>
                               <dt>Storage Detection</dt>
                               <dd data-pcs-bios-storage>SSD Detected</dd>
+                            </div>
+                            <div>
+                              <dt>USB Controller</dt>
+                              <dd data-pcs-bios-usb-summary>Enabled</dd>
                             </div>
                           </dl>
                         </section>
                         <section data-pcs-bios-page="cpu_configuration" aria-label="CPU Configuration" hidden>
-                          <h3>CPU Configuration</h3>
+                          <h3>CPU &amp; Memory Performance</h3>
                           <label for="pcs-bios-cores">Active Processor Cores</label>
                           <select id="pcs-bios-cores" data-pcs-bios-cores>
                             <option value="all">All</option>
@@ -459,6 +504,41 @@
                             <option value="enabled">Enabled</option>
                             <option value="disabled">Disabled</option>
                           </select>
+                          <label for="pcs-bios-turbo">Turbo Boost / Performance Mode</label>
+                          <select id="pcs-bios-turbo" data-pcs-bios-turbo>
+                            <option value="enabled">Enabled</option>
+                            <option value="disabled">Disabled</option>
+                          </select>
+                          <label for="pcs-bios-xmp">XMP Memory Profile</label>
+                          <select id="pcs-bios-xmp" data-pcs-bios-xmp>
+                            <option value="profile1">Profile 1 (DDR4-3200)</option>
+                            <option value="disabled">Disabled (DDR4-2133 Default)</option>
+                          </select>
+                          <p class="pcs-bios-helper">Perubahan berlaku setelah Save Changes &amp; Exit.</p>
+                        </section>
+                        <section data-pcs-bios-page="advanced" aria-label="Advanced Configuration" hidden>
+                          <h3>Advanced (USB, Storage &amp; Cooling)</h3>
+                          <label for="pcs-bios-usb-controller">USB Controller</label>
+                          <select id="pcs-bios-usb-controller" data-pcs-bios-usb-controller>
+                            <option value="enabled">Enabled</option>
+                            <option value="disabled">Disabled</option>
+                          </select>
+                          <label for="pcs-bios-legacy-usb">Legacy USB Support</label>
+                          <select id="pcs-bios-legacy-usb" data-pcs-bios-legacy-usb>
+                            <option value="enabled">Enabled</option>
+                            <option value="disabled">Disabled</option>
+                          </select>
+                          <label for="pcs-bios-sata-mode">SATA / NVMe Mode</label>
+                          <select id="pcs-bios-sata-mode" data-pcs-bios-sata-mode>
+                            <option value="ahci">AHCI</option>
+                            <option value="raid">RAID</option>
+                          </select>
+                          <label for="pcs-bios-fan-profile">CPU Fan Profile</label>
+                          <select id="pcs-bios-fan-profile" data-pcs-bios-fan-profile>
+                            <option value="standard">Standard</option>
+                            <option value="silent">Silent</option>
+                            <option value="turbo">Turbo</option>
+                          </select>
                           <p class="pcs-bios-helper">Perubahan berlaku setelah Save Changes &amp; Exit.</p>
                         </section>
                         <section data-pcs-bios-page="boot" aria-label="Boot Configuration" hidden>
@@ -468,6 +548,21 @@
                             <option value="network">Network Boot (PXE)</option>
                             <option value="windows_boot_manager">Windows Boot Manager (SSD)</option>
                             <option value="usb">USB Drive</option>
+                          </select>
+                          <label for="pcs-bios-boot-mode">Boot Mode</label>
+                          <select id="pcs-bios-boot-mode" data-pcs-bios-boot-mode>
+                            <option value="uefi">UEFI Only</option>
+                            <option value="legacy_csm">Legacy / CSM</option>
+                          </select>
+                          <label for="pcs-bios-secure-boot">Secure Boot</label>
+                          <select id="pcs-bios-secure-boot" data-pcs-bios-secure-boot>
+                            <option value="enabled">Enabled</option>
+                            <option value="disabled">Disabled</option>
+                          </select>
+                          <label for="pcs-bios-fast-boot">Fast Boot</label>
+                          <select id="pcs-bios-fast-boot" data-pcs-bios-fast-boot>
+                            <option value="enabled">Enabled</option>
+                            <option value="disabled">Disabled</option>
                           </select>
                           <p class="pcs-bios-helper">Konfigurasi yang diubah baru berlaku setelah Save Changes &amp; Exit.</p>
                         </section>
@@ -499,6 +594,27 @@
                             </span>
                             <span>Control Panel</span>
                           </button>
+                          <button type="button" class="pcs-win-desktop-shortcut" data-pcs-windows-nav="task_manager">
+                            <span class="pcs-win-shortcut-icon" aria-hidden="true">
+                              <svg viewBox="0 0 48 48" fill="none" focusable="false">
+                                <rect x="7" y="9" width="34" height="30" rx="2" fill="#eef6ff" stroke="#24507f" stroke-width="2"></rect>
+                                <path d="M12 29l7-8 6 5 7-10 4 6" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                <path d="M12 15h24" stroke="#93c5fd" stroke-width="2" stroke-linecap="round"></path>
+                              </svg>
+                            </span>
+                            <span>Task Manager</span>
+                          </button>
+                          <button type="button" class="pcs-win-desktop-shortcut" data-pcs-windows-nav="device_manager">
+                            <span class="pcs-win-shortcut-icon" aria-hidden="true">
+                              <svg viewBox="0 0 48 48" fill="none" focusable="false">
+                                <rect x="8" y="10" width="32" height="28" rx="2" fill="#f0f9ff" stroke="#24507f" stroke-width="2"></rect>
+                                <rect x="14" y="16" width="8" height="8" rx="1" fill="#2563eb"></rect>
+                                <rect x="26" y="16" width="8" height="8" rx="1" fill="#60a5fa"></rect>
+                                <path d="M14 30h20M14 34h14" stroke="#64748b" stroke-width="2" stroke-linecap="round"></path>
+                              </svg>
+                            </span>
+                            <span>Device Manager</span>
+                          </button>
                         </section>
 
                         <section class="pcs-win-window pcs-win-control-panel" data-pcs-windows-page="control_panel" aria-label="Control Panel" hidden>
@@ -516,6 +632,10 @@
                               <button type="button" class="pcs-win-control-tile" data-pcs-windows-nav="devices_printers">
                                 <span class="pcs-win-feature-icon" aria-hidden="true">🖨</span>
                                 <strong>Devices and Printers</strong>
+                              </button>
+                              <button type="button" class="pcs-win-control-tile" data-pcs-windows-nav="device_manager">
+                                <span class="pcs-win-feature-icon" aria-hidden="true">🧩</span>
+                                <strong>Device Manager</strong>
                               </button>
                             </div>
                           </div>
@@ -557,6 +677,111 @@
                           <div class="pcs-win-toolbar">Control Panel <span aria-hidden="true">›</span> Devices and Printers</div>
                           <div class="pcs-win-window-content">
                             <p>Perangkat printer dapat diperiksa melalui menu ini. Pengaturan printer tidak diperlukan untuk PRAC-04.</p>
+                          </div>
+                        </section>
+
+                        <section class="pcs-win-window pcs-win-taskmgr" data-pcs-windows-page="task_manager" aria-label="Task Manager" hidden>
+                          <header class="pcs-win-titlebar">
+                            <span class="pcs-win-title"><span aria-hidden="true">📊</span> Task Manager</span>
+                            <button type="button" class="pcs-win-window-close" data-pcs-windows-nav="desktop" aria-label="Tutup Task Manager" title="Tutup jendela">×</button>
+                          </header>
+                          <div class="pcs-win-subtabs" role="group" aria-label="Tab Task Manager">
+                            <button type="button" class="is-current" data-pcs-win-taskmgr-tab="processes" aria-pressed="true">Processes</button>
+                            <button type="button" data-pcs-win-taskmgr-tab="performance" aria-pressed="false">Performance</button>
+                            <button type="button" data-pcs-win-taskmgr-tab="startup" aria-pressed="false">Startup</button>
+                          </div>
+                          <div class="pcs-win-window-content">
+                            <div data-pcs-win-taskmgr-panel="processes">
+                              <p class="pcs-win-section-heading">Running Processes</p>
+                              <div class="pcs-win-table-list">
+                                <div class="pcs-win-row">
+                                  <div><strong>Windows Explorer</strong><small>System UI · Running</small></div>
+                                  <span class="pcs-win-metric">CPU 2% · 64 MB</span>
+                                </div>
+                                <div class="pcs-win-row">
+                                  <div><strong>System &amp; Kernel</strong><small>OS Core · Running</small></div>
+                                  <span class="pcs-win-metric">CPU 3% · 48 MB</span>
+                                </div>
+                                <div class="pcs-win-row" data-pcs-win-heavy-process-row>
+                                  <div>
+                                    <strong>HeavyUpdater.exe</strong>
+                                    <small data-pcs-win-heavy-process-status>Not Responding · High CPU</small>
+                                  </div>
+                                  <div class="pcs-win-row-actions">
+                                    <span class="pcs-win-metric" data-pcs-win-heavy-process-cpu>CPU 94% · 2.4 GB</span>
+                                    <button type="button" class="pcs-win-action-btn" data-pcs-win-end-task>End Task</button>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div data-pcs-win-taskmgr-panel="performance" hidden>
+                              <p class="pcs-win-section-heading">System Performance</p>
+                              <dl class="pcs-win-perf-grid">
+                                <div><dt>CPU Utilization</dt><dd data-pcs-win-perf-cpu>99%</dd></div>
+                                <div><dt>Active Cores</dt><dd data-pcs-win-perf-cores>4 Cores</dd></div>
+                                <div><dt>Memory Usage</dt><dd data-pcs-win-perf-mem>6.8 / 8.0 GB</dd></div>
+                                <div><dt>Disk Activity</dt><dd data-pcs-win-perf-disk>12%</dd></div>
+                              </dl>
+                            </div>
+                            <div data-pcs-win-taskmgr-panel="startup" hidden>
+                              <p class="pcs-win-section-heading">Startup Apps</p>
+                              <div class="pcs-win-table-list">
+                                <div class="pcs-win-row">
+                                  <div><strong>Windows Security Notification</strong><small>Startup impact: Low</small></div>
+                                  <span class="pcs-win-metric">Enabled</span>
+                                </div>
+                                <div class="pcs-win-row">
+                                  <div>
+                                    <strong>HeavyUpdater Service</strong>
+                                    <small data-pcs-win-startup-impact>Startup impact: High</small>
+                                  </div>
+                                  <div class="pcs-win-row-actions">
+                                    <span class="pcs-win-metric" data-pcs-win-startup-status>Enabled</span>
+                                    <button type="button" class="pcs-win-action-btn" data-pcs-win-toggle-startup>Disable</button>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </section>
+
+                        <section class="pcs-win-window pcs-win-devmgr" data-pcs-windows-page="device_manager" aria-label="Device Manager" hidden>
+                          <header class="pcs-win-titlebar">
+                            <span class="pcs-win-title"><span aria-hidden="true">🧩</span> Device Manager</span>
+                            <button type="button" class="pcs-win-window-close" data-pcs-windows-nav="desktop" aria-label="Tutup Device Manager" title="Tutup jendela">×</button>
+                          </header>
+                          <div class="pcs-win-toolbar">Computer Management <span aria-hidden="true">›</span> Device Manager</div>
+                          <div class="pcs-win-window-content">
+                            <p class="pcs-win-section-heading">Hardware &amp; Drivers</p>
+                            <div class="pcs-win-table-list">
+                              <div class="pcs-win-row">
+                                <div>
+                                  <strong data-pcs-win-gpu-driver-name>NVIDIA GeForce Graphics</strong>
+                                  <small data-pcs-win-gpu-driver-status>This device is working properly.</small>
+                                </div>
+                                <div class="pcs-win-row-actions">
+                                  <button type="button" class="pcs-win-action-btn" data-pcs-win-update-driver>Update Driver</button>
+                                </div>
+                              </div>
+                              <div class="pcs-win-row">
+                                <div>
+                                  <strong>Realtek PCIe GbE Family Controller</strong>
+                                  <small data-pcs-win-net-driver-status>This device is working properly.</small>
+                                </div>
+                              </div>
+                              <div class="pcs-win-row">
+                                <div>
+                                  <strong>USB Root Hub (USB 3.0)</strong>
+                                  <small data-pcs-win-usb-driver-status>This device is working properly.</small>
+                                </div>
+                              </div>
+                              <div class="pcs-win-row">
+                                <div>
+                                  <strong>High Definition Audio Device</strong>
+                                  <small>This device is working properly.</small>
+                                </div>
+                              </div>
+                            </div>
                           </div>
                         </section>
 

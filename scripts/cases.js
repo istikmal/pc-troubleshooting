@@ -501,7 +501,16 @@
           savedSettings: {
             activeProcessorCores: "all",
             virtualizationEnabled: true,
-            bootOption1: "network"
+            turboBoostEnabled: true,
+            xmpProfile: "profile1",
+            usbControllerEnabled: true,
+            legacyUsbSupport: true,
+            sataMode: "ahci",
+            fanProfile: "standard",
+            bootOption1: "network",
+            bootMode: "uefi",
+            secureBootEnabled: true,
+            fastBootEnabled: true
           },
           draftSettings: null
         },
@@ -533,7 +542,16 @@
         "bios_select_tab",
         "bios_set_active_cores",
         "bios_set_virtualization",
+        "bios_set_turbo_boost",
+        "bios_set_xmp_profile",
+        "bios_set_usb_controller",
+        "bios_set_legacy_usb",
+        "bios_set_sata_mode",
+        "bios_set_fan_profile",
         "bios_set_boot_option",
+        "bios_set_boot_mode",
+        "bios_set_secure_boot",
+        "bios_set_fast_boot",
         "bios_save_exit",
         "bios_discard_exit"
       ],
@@ -1036,6 +1054,236 @@
     safeRepair: "Pindahkan perangkat dari port yang rusak ke port USB yang berfungsi, lalu lakukan Verifikasi Boot."
   };
   CASES["PRAC-11"] = usbPortAuditChallenge;
+
+  // CH-11: Pemulihan Port USB dari BIOS
+  const biosUsbChallenge = structuredClone(CASES["PRAC-03"]);
+  biosUsbChallenge.displayId = "PRAC-12";
+  biosUsbChallenge.caseId = "CASE-011";
+  biosUsbChallenge.summaryTitle = "Seluruh Perangkat USB Tidak Berfungsi";
+  biosUsbChallenge.resetStatusText = "Skenario direset. PC masuk Windows, tetapi seluruh perangkat USB tidak terdeteksi.";
+  biosUsbChallenge.initialState.firmware.savedSettings.bootOption1 = "windows_boot_manager";
+  biosUsbChallenge.initialState.firmware.savedSettings.usbControllerEnabled = false;
+  biosUsbChallenge.initialState.operational.boot = "success";
+  biosUsbChallenge.initialState.operational.display = "desktop";
+  biosUsbChallenge.successCriteria.conditions = [
+    { path: "firmware.savedSettings.usbControllerEnabled", equals: true },
+    { path: "operational.power", equals: "on" },
+    { path: "operational.post", equals: "success" },
+    { path: "operational.boot", equals: "success" },
+    { path: "operational.display", equals: "desktop" }
+  ];
+  biosUsbChallenge.learning = {
+    hints: [
+      "Periksa apakah port USB pada panel belakang mengalami kerusakan fisik terlebih dahulu.",
+      "Jika port fisik normal namun semua USB mati, periksa pengaturan I/O pada tab Advanced di BIOS/UEFI.",
+      "Aktifkan USB Controller pada tab Advanced di BIOS, simpan perubahan, lalu verifikasi boot."
+    ],
+    diagnosisOptions: [
+      { id: "DIA-01", label: "Port USB pada panel belakang mengalami kerusakan fisik" },
+      { id: "DIA-02", label: "Driver USB di Windows terhapus" },
+      { id: "DIA-03", label: "Pengendali USB (USB Controller) dinonaktifkan di konfigurasi BIOS/UEFI" },
+      { id: "DIA-04", label: "Sumber daya PSU tidak mencukupi untuk perangkat USB" }
+    ],
+    diagnosisMatch: "DIA-03",
+    correctDiagnosisFeedback: "Diagnosis tepat. Bukti port fisik normal mengarah pada pengaturan USB Controller di BIOS.",
+    incorrectDiagnosisFeedback: "Bandingkan kondisi fisik port USB dengan pengaturan firmware di tab Advanced BIOS.",
+    rootCause: "USB Controller dinonaktifkan di menu Advanced BIOS/UEFI sehingga seluruh port USB tidak aktif.",
+    safeRepair: "Masuk BIOS, buka tab Advanced, ubah USB Controller menjadi Enabled, Save Changes & Exit, lalu Verifikasi Boot."
+  };
+  CASES["PRAC-12"] = biosUsbChallenge;
+
+  // CH-12: Optimasi Performa CPU & Memori (BIOS)
+  const biosPerformanceChallenge = structuredClone(CASES["PRAC-03"]);
+  biosPerformanceChallenge.displayId = "PRAC-13";
+  biosPerformanceChallenge.caseId = "CASE-012";
+  biosPerformanceChallenge.summaryTitle = "Performa PC Sangat Lambat Tanpa Kerusakan Hardware";
+  biosPerformanceChallenge.resetStatusText = "Skenario direset. PC menyala dan boot, tetapi performa sistem sangat lambat.";
+  biosPerformanceChallenge.initialState.firmware.savedSettings.bootOption1 = "windows_boot_manager";
+  biosPerformanceChallenge.initialState.firmware.savedSettings.activeProcessorCores = 1;
+  biosPerformanceChallenge.initialState.firmware.savedSettings.turboBoostEnabled = false;
+  biosPerformanceChallenge.initialState.firmware.savedSettings.xmpProfile = "disabled";
+  biosPerformanceChallenge.initialState.operational.boot = "success";
+  biosPerformanceChallenge.initialState.operational.display = "desktop";
+  biosPerformanceChallenge.successCriteria.conditions = [
+    { path: "firmware.savedSettings.activeProcessorCores", equals: "all" },
+    { path: "firmware.savedSettings.turboBoostEnabled", equals: true },
+    { path: "firmware.savedSettings.xmpProfile", equals: "profile1" },
+    { path: "operational.power", equals: "on" },
+    { path: "operational.post", equals: "success" },
+    { path: "operational.boot", equals: "success" },
+    { path: "operational.display", equals: "desktop" }
+  ];
+  biosPerformanceChallenge.learning = {
+    hints: [
+      "Sistem dapat boot normal, jadi periksa konfigurasi performa CPU dan memori di BIOS/UEFI.",
+      "Buka tab CPU Configuration di BIOS dan periksa Active Processor Cores, Turbo Boost, serta XMP Memory Profile.",
+      "Kembalikan Active Processor Cores ke All, aktifkan Turbo Boost, dan aktifkan XMP Profile 1, lalu Save & Exit."
+    ],
+    diagnosisOptions: [
+      { id: "DIA-01", label: "SSD mengalami kerusakan sektor sehingga sistem lambat" },
+      { id: "DIA-02", label: "Pendingin CPU terlepas dan menyebabkan thermal throttling" },
+      { id: "DIA-03", label: "Konfigurasi performa CPU dan profil memori (XMP) di BIOS dibatasi" },
+      { id: "DIA-04", label: "Prioritas boot mengarah ke USB sehingga sistem melambat" }
+    ],
+    diagnosisMatch: "DIA-03",
+    correctDiagnosisFeedback: "Diagnosis sesuai dengan temuan pembatasan core CPU, Turbo Boost, dan XMP di BIOS.",
+    incorrectDiagnosisFeedback: "Tinjau tab CPU Configuration di BIOS untuk melihat apakah sumber daya CPU dan RAM dibatasi.",
+    rootCause: "Active Processor Cores dibatasi ke 1 core, Turbo Boost dinonaktifkan, dan XMP Memory Profile dimatikan di BIOS.",
+    safeRepair: "Masuk BIOS, buka CPU Configuration, atur Active Processor Cores = All, Turbo Boost = Enabled, XMP = Profile 1, Save Changes & Exit, lalu Verifikasi Boot."
+  };
+  CASES["PRAC-13"] = biosPerformanceChallenge;
+
+  // CH-13: Persiapan USB Bootable & Boot Priority UEFI
+  const usbBootableInstallChallenge = structuredClone(CASES["PRAC-06"]);
+  usbBootableInstallChallenge.displayId = "PRAC-14";
+  usbBootableInstallChallenge.caseId = "CASE-013";
+  usbBootableInstallChallenge.summaryTitle = "Gagal Boot USB Installer Windows pada Sistem UEFI";
+  usbBootableInstallChallenge.resetStatusText = "Skenario direset. PC belum dapat boot dari USB installer Windows.";
+  usbBootableInstallChallenge.initialState.firmware.savedSettings.bootOption1 = "network";
+  usbBootableInstallChallenge.initialState.firmware.savedSettings.bootMode = "uefi";
+  usbBootableInstallChallenge.initialState.os.installed = false;
+  usbBootableInstallChallenge.initialState.operational.boot = "failed";
+  usbBootableInstallChallenge.initialState.operational.display = "boot_error";
+  usbBootableInstallChallenge.learning = {
+    hints: [
+      "Periksa pesan layar dan pastikan metode pembuatan USB bootable sesuai dengan mode UEFI.",
+      "USB bootable tidak cukup hanya menyalin file ISO mentah; gunakan Media Creation Tool/Rufus dengan skema partisi GPT untuk UEFI.",
+      "Ikuti langkah persiapan USB bootable, pengaturan prioritas boot UEFI, penanganan partisi GPT, dan kembalikan boot ke SSD."
+    ],
+    diagnosisOptions: [
+      { id: "DIA-01", label: "Flashdisk USB harus diformat ulang dengan skema MBR agar terbaca UEFI" },
+      { id: "DIA-02", label: "Media USB belum dibuat bootable untuk UEFI/GPT dan prioritas boot belum mengarah ke instalasi" },
+      { id: "DIA-03", label: "RAM mengalami kegagalan POST sehingga Windows Setup tidak terbuka" },
+      { id: "DIA-04", label: "Kabel video tidak terhubung saat masuk menu Windows Setup" }
+    ],
+    diagnosisMatch: "DIA-02",
+    correctDiagnosisFeedback: "Diagnosis tepat. Pembuatan USB bootable UEFI (GPT) dan pengaturan boot priority diperlukan sebelum instalasi.",
+    incorrectDiagnosisFeedback: "Tinjau syarat booting installer Windows pada sistem UEFI dan bagaimana media USB dibuat.",
+    rootCause: "File ISO hanya disalin mentah ke USB (tidak bootable), skema partisi tidak sesuai UEFI (GPT), dan Boot Option #1 belum diatur dengan benar.",
+    safeRepair: "Buat USB bootable dengan Media Creation Tool/Rufus (GPT/UEFI), atur Boot Option #1 ke USB, atasi partisi GPT saat Setup, lalu kembalikan Boot Option #1 ke Windows Boot Manager (SSD) dan Verifikasi Boot."
+  };
+  CASES["PRAC-14"] = usbBootableInstallChallenge;
+
+  // CH-14: Konfigurasi Awal Windows (OOBE) & Pasca-Instalasi
+  const windowsOobeChallenge = structuredClone(CASES["PRAC-06"]);
+  windowsOobeChallenge.displayId = "PRAC-15";
+  windowsOobeChallenge.caseId = "CASE-014";
+  windowsOobeChallenge.summaryTitle = "Konfigurasi Awal Windows (OOBE) Setelah Instalasi USB";
+  windowsOobeChallenge.resetStatusText = "Skenario direset. Instalasi file Windows selesai dan menunggu konfigurasi awal (OOBE).";
+  windowsOobeChallenge.initialState.firmware.savedSettings.bootOption1 = "windows_boot_manager";
+  windowsOobeChallenge.initialState.os.installed = false;
+  windowsOobeChallenge.initialState.operational.boot = "failed";
+  windowsOobeChallenge.initialState.operational.display = "boot_error";
+  windowsOobeChallenge.learning = {
+    hints: [
+      "Periksa monitor terlebih dahulu untuk memastikan sistem berada pada tahap konfigurasi awal pasca-instalasi.",
+      "Pada tahap OOBE, atur wilayah/keyboard, akun pengguna dengan keamanan memadai, dan privasi secara tepat.",
+      "Setelah masuk desktop pertama kali, pastikan pembaruan sistem dan driver perangkat diperiksa."
+    ],
+    diagnosisOptions: [
+      { id: "DIA-01", label: "BIOS kehilangan pengaturan tanggal dan waktu" },
+      { id: "DIA-02", label: "Sistem membutuhkan penyelesaian konfigurasi awal Windows (OOBE) dan verifikasi driver" },
+      { id: "DIA-03", label: "SSD belum terpasang pada slot motherboard" },
+      { id: "DIA-04", label: "Network adapter mengalami kerusakan hardware" }
+    ],
+    diagnosisMatch: "DIA-02",
+    correctDiagnosisFeedback: "Diagnosis sesuai. Selesaikan langkah konfigurasi awal (OOBE) hingga pemeriksaan pasca-instalasi.",
+    incorrectDiagnosisFeedback: "Fokus pada tahap setelah instalasi Windows dari USB selesai sebelum PC siap digunakan.",
+    rootCause: "Windows memerlukan penyelesaian konfigurasi awal (Region, Akun, Privasi) serta pemeriksaan Windows Update dan driver pada Device Manager.",
+    safeRepair: "Selesaikan seluruh langkah OOBE secara berurutan pada panel Simulasi Windows Setup, lalu lakukan Verifikasi Boot."
+  };
+  CASES["PRAC-15"] = windowsOobeChallenge;
+
+  // CH-15: Investigasi Aplikasi Hang & Startup Berat (Task Manager)
+  const taskManagerChallenge = structuredClone(CASES["PRAC-04"]);
+  taskManagerChallenge.displayId = "PRAC-16";
+  taskManagerChallenge.caseId = "CASE-015";
+  taskManagerChallenge.summaryTitle = "Windows Lambat, CPU Tinggi & Aplikasi Not Responding";
+  taskManagerChallenge.resetStatusText = "Skenario direset. Windows berjalan, tetapi beban CPU tinggi dan aplikasi hang.";
+  taskManagerChallenge.initialState.os.networkAdapterEnabled = true;
+  taskManagerChallenge.initialState.os.problemAppRunning = true;
+  taskManagerChallenge.initialState.os.problemStartupDisabled = false;
+  taskManagerChallenge.windowsActions = [
+    "open_windows",
+    "windows_open_page",
+    "windows_end_task",
+    "windows_toggle_startup_app",
+    "windows_logoff_view"
+  ];
+  taskManagerChallenge.successCriteria = {
+    conditions: [
+      { path: "os.problemAppRunning", equals: false },
+      { path: "os.problemStartupDisabled", equals: true },
+      { path: "operational.power", equals: "on" },
+      { path: "operational.post", equals: "success" },
+      { path: "operational.boot", equals: "success" },
+      { path: "operational.display", equals: "desktop" }
+    ],
+    verificationActionId: "verify_boot"
+  };
+  taskManagerChallenge.learning = {
+    hints: [
+      "Masuk ke Windows dan buka Task Manager untuk melihat proses apa yang membebani CPU.",
+      "Periksa tab Processes dan tab Startup di Task Manager untuk menemukan aplikasi yang hang dan berjalan otomatis saat boot.",
+      "Klik End Task pada proses yang Not Responding, lalu nonaktifkan (Disable) aplikasi tersebut di tab Startup, Log Off, dan Verifikasi Boot."
+    ],
+    diagnosisOptions: [
+      { id: "DIA-01", label: "Kapasitas RAM fisik tidak mencukupi untuk menjalankan Windows" },
+      { id: "DIA-02", label: "Aplikasi latar belakang mengalami hang (CPU tinggi) dan aktif otomatis saat startup" },
+      { id: "DIA-03", label: "Driver kartu grafis tidak terpasang dengan benar" },
+      { id: "DIA-04", label: "Kabel jaringan LAN terputus sehingga sistem menunggu koneksi" }
+    ],
+    diagnosisMatch: "DIA-02",
+    correctDiagnosisFeedback: "Diagnosis tepat. Gunakan Task Manager untuk menghentikan proses bermasalah dan menonaktifkan startup-nya.",
+    incorrectDiagnosisFeedback: "Periksa Task Manager (Processes & Startup) untuk memastikan sumber beban CPU tinggi.",
+    rootCause: "HeavyUpdater.exe mengalami hang dengan penggunaan CPU 94% dan terdaftar sebagai aplikasi Startup berdampak tinggi.",
+    safeRepair: "Masuk Windows, buka Task Manager, End Task HeavyUpdater.exe di Processes, buka tab Startup lalu Disable HeavyUpdater Service, Log Off, dan Verifikasi Boot."
+  };
+  CASES["PRAC-16"] = taskManagerChallenge;
+
+  // CH-16: Pemulihan Driver Perangkat Windows (Device Manager)
+  const driverRecoveryChallenge = structuredClone(CASES["PRAC-04"]);
+  driverRecoveryChallenge.displayId = "PRAC-17";
+  driverRecoveryChallenge.caseId = "CASE-016";
+  driverRecoveryChallenge.summaryTitle = "Tampilan Resolusi Rendah & Driver Grafis Bermasalah";
+  driverRecoveryChallenge.resetStatusText = "Skenario direset. Windows berjalan, tetapi driver grafis bermasalah.";
+  driverRecoveryChallenge.initialState.os.networkAdapterEnabled = true;
+  driverRecoveryChallenge.initialState.os.displayDriverStatus = "error";
+  driverRecoveryChallenge.windowsActions = [
+    "open_windows",
+    "windows_open_page",
+    "windows_update_driver",
+    "windows_logoff_view"
+  ];
+  driverRecoveryChallenge.successCriteria = {
+    conditions: [
+      { path: "os.displayDriverStatus", equals: "ok" },
+      { path: "operational.power", equals: "on" },
+      { path: "operational.post", equals: "success" },
+      { path: "operational.boot", equals: "success" },
+      { path: "operational.display", equals: "desktop" }
+    ],
+    verificationActionId: "verify_boot"
+  };
+  driverRecoveryChallenge.learning = {
+    hints: [
+      "PC berhasil boot hingga desktop, sehingga masalah berada pada lapisan perangkat lunak/driver di Windows.",
+      "Masuk ke Windows dan buka Device Manager untuk memeriksa status adapter grafis.",
+      "Perbarui driver pada Microsoft Basic Display Adapter (Code 43) melalui tombol Update Driver, Log Off, lalu Verifikasi Boot."
+    ],
+    diagnosisOptions: [
+      { id: "DIA-01", label: "Kabel video terpasang pada port yang salah" },
+      { id: "DIA-02", label: "GPU tidak terpasang pada slot motherboard" },
+      { id: "DIA-03", label: "Driver perangkat grafis bermasalah atau masih menggunakan driver generik" },
+      { id: "DIA-04", label: "Boot Option #1 di BIOS belum diarahkan ke SSD" }
+    ],
+    diagnosisMatch: "DIA-03",
+    correctDiagnosisFeedback: "Diagnosis sesuai. Periksa dan perbarui driver grafis melalui Device Manager.",
+    incorrectDiagnosisFeedback: "Bandingkan gejala tampilan resolusi rendah dengan status perangkat di Device Manager.",
+    rootCause: "Adapter grafis masih menggunakan driver generik (Microsoft Basic Display Adapter) dengan status error Code 43.",
+    safeRepair: "Masuk Windows, buka Device Manager, klik Update Driver pada adapter grafis bermasalah, Log Off, lalu Verifikasi Boot."
+  };
+  CASES["PRAC-17"] = driverRecoveryChallenge;
 
   global.PCSim = global.PCSim || {};
   global.PCSim.ACTION_META = ACTION_META;
