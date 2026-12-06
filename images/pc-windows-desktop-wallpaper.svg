@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 730" role="img" aria-label="Latar desktop biru abstrak dengan empat bidang cahaya">
+  <defs>
+    <linearGradient id="blue" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#031e49"/><stop offset="0.55" stop-color="#0061b0"/><stop offset="1" stop-color="#031b44"/></linearGradient>
+    <radialGradient id="light" cx="0.75" cy="0.47" r="0.61"><stop offset="0" stop-color="#a9eaff" stop-opacity="0.93"/><stop offset="0.34" stop-color="#2ca6ed" stop-opacity="0.38"/><stop offset="1" stop-color="#03448c" stop-opacity="0"/></radialGradient>
+    <linearGradient id="pane" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#71d4ff" stop-opacity="0.87"/><stop offset="1" stop-color="#1886d0" stop-opacity="0.12"/></linearGradient>
+  </defs>
+  <rect width="1200" height="730" fill="url(#blue)"/>
+  <rect width="1200" height="730" fill="url(#light)"/>
+  <path d="M940 260L1120 85L1120 645L940 440Z" fill="#2dafff" opacity=".13"/>
+  <path d="M640 0L1048 288L1038 442L630 730" stroke="#70ceff" stroke-width="5" fill="none" opacity=".16"/>
+  <g transform="translate(790 208) skewY(-4)">
+    <path d="M0 0L153 -11V158L0 158Z" fill="url(#pane)"/>
+    <path d="M162 -12L325 -23V158H162Z" fill="url(#pane)"/>
+    <path d="M0 169H153V340L0 325Z" fill="url(#pane)"/>
+    <path d="M162 169H325V364L162 349Z" fill="url(#pane)"/>
+  </g>
+  <path d="M790 368L1120 368M948 210L948 560" stroke="#e1faff" stroke-opacity=".4" stroke-width="5"/>
+  <path d="M0 680L780 390M0 150L780 370" stroke="#7edaff" stroke-opacity=".06" stroke-width="44"/>
+</svg>
