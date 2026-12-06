@@ -1,0 +1,1044 @@
+(function (global) {
+  "use strict";
+
+  const ACTION_META = {
+    inspect_monitor: { viewId: "exterior", targetId: "monitor", label: "Periksa Monitor" },
+    inspect_monitor_input: { viewId: "exterior", targetId: "monitor", label: "Periksa Input Monitor" },
+    inspect_monitor_power: { viewId: "exterior", targetId: "monitor", label: "Periksa Daya Monitor" },
+    enter_bios: { viewId: "exterior", targetId: "monitor", label: "Masuk BIOS" },
+    open_windows: { viewId: "exterior", targetId: "monitor", label: "Masuk Windows" },
+
+    power_off: { viewId: "exterior", targetId: "pc_system", label: "Matikan PC" },
+    disconnect_ac: { viewId: "exterior", targetId: "pc_system", label: "Cabut AC" },
+    open_case: { viewId: "exterior", targetId: "pc_system", label: "Buka Casing" },
+    close_case: { viewId: "exterior", targetId: "pc_system", label: "Tutup Casing" },
+    connect_ac: { viewId: "exterior", targetId: "pc_system", label: "Hubungkan AC" },
+    power_on: { viewId: "exterior", targetId: "pc_system", label: "Nyalakan PC" },
+    verify_boot: { viewId: "exterior", targetId: "pc_system", label: "Verifikasi Boot" },
+
+    inspect_video: { viewId: "rear", targetId: "video_connector", label: "Periksa Kabel Video" },
+    disconnect_video: { viewId: "rear", targetId: "video_connector", label: "Lepas Kabel Video" },
+    connect_video: { viewId: "rear", targetId: "video_connector", label: "Pasang Kabel Video" },
+
+    inspect_power_inlet: { viewId: "rear", targetId: "psu_inlet", label: "Periksa Soket Daya PSU" },
+    inspect_io_ports: { viewId: "rear", targetId: "motherboard_io", label: "Periksa Port I/O" },
+    inspect_usb_ports: { viewId: "rear", targetId: "motherboard_io", label: "Periksa Port USB" },
+    move_usb_device: { viewId: "rear", targetId: "motherboard_io", label: "Pindahkan Perangkat ke Port USB yang Berfungsi" },
+    inspect_lan_port: { viewId: "rear", targetId: "motherboard_io", label: "Periksa Port LAN" },
+
+    inspect_rear_fan: { viewId: "rear", targetId: "rear_fan", label: "Periksa Kipas Belakang" },
+    remove_rear_fan: { viewId: "rear", targetId: "rear_fan", label: "Lepas Kipas Belakang" },
+    install_rear_fan: { viewId: "rear", targetId: "rear_fan", label: "Pasang Kipas Belakang" },
+
+    inspect_motherboard: { viewId: "interior", targetId: "motherboard", label: "Periksa Motherboard" },
+    inspect_motherboard_led: { viewId: "interior", targetId: "motherboard", label: "Periksa Indikator Motherboard" },
+    inspect_cpu_socket: { viewId: "interior", targetId: "motherboard", label: "Periksa Area Soket CPU" },
+
+    inspect_ram: { viewId: "interior", targetId: "ram", label: "Periksa RAM" },
+    remove_ram: { viewId: "interior", targetId: "ram", label: "Lepas RAM" },
+    install_ram: { viewId: "interior", targetId: "ram", label: "Pasang RAM" },
+
+    inspect_dimm_latch: { viewId: "interior", targetId: "dimm_latch", label: "Periksa Pengunci DIMM" },
+    open_dimm_latch: { viewId: "interior", targetId: "dimm_latch", label: "Buka Pengunci DIMM" },
+    close_dimm_latch: { viewId: "interior", targetId: "dimm_latch", label: "Tutup/Kencangkan Pengunci DIMM" },
+
+    inspect_psu: { viewId: "interior", targetId: "psu", label: "Periksa PSU" },
+    remove_psu: { viewId: "interior", targetId: "psu", label: "Lepas PSU" },
+    install_psu: { viewId: "interior", targetId: "psu", label: "Pasang PSU" },
+
+    inspect_gpu: { viewId: "interior", targetId: "gpu", label: "Periksa GPU" },
+    remove_gpu: { viewId: "interior", targetId: "gpu", label: "Lepas GPU" },
+    install_gpu: { viewId: "interior", targetId: "gpu", label: "Pasang GPU" },
+
+    inspect_ssd: { viewId: "interior", targetId: "ssd", label: "Periksa SSD" },
+    remove_ssd: { viewId: "interior", targetId: "ssd", label: "Lepas SSD" },
+    install_ssd: { viewId: "interior", targetId: "ssd", label: "Pasang SSD" },
+
+    inspect_cpu_cooler: { viewId: "interior", targetId: "cpu_cooler", label: "Periksa CPU Cooler" },
+    remove_cpu_cooler: { viewId: "interior", targetId: "cpu_cooler", label: "Lepas CPU Cooler" },
+    install_cpu_cooler: { viewId: "interior", targetId: "cpu_cooler", label: "Pasang CPU Cooler" }
+  };
+
+  function getTargetActions(targetId) {
+    switch (targetId) {
+      case "monitor":
+        return ["inspect_monitor", "inspect_monitor_input", "inspect_monitor_power"];
+      case "pc_system":
+        return ["power_off", "disconnect_ac", "open_case", "connect_ac", "power_on", "verify_boot"];
+      case "video_connector":
+        return ["inspect_video", "disconnect_video", "connect_video"];
+      case "psu_inlet":
+        return ["inspect_power_inlet", "disconnect_ac", "connect_ac"];
+      case "motherboard":
+        return ["inspect_motherboard", "inspect_motherboard_led", "inspect_cpu_socket"];
+      case "motherboard_io":
+        return ["inspect_io_ports", "inspect_usb_ports", "move_usb_device", "inspect_lan_port"];
+      case "rear_fan":
+        return ["inspect_rear_fan", "remove_rear_fan", "install_rear_fan"];
+      case "psu":
+        return ["inspect_psu", "remove_psu", "install_psu"];
+      case "gpu":
+        return ["inspect_gpu", "remove_gpu", "install_gpu"];
+      case "ssd":
+        return ["inspect_ssd", "remove_ssd", "install_ssd"];
+      case "cpu_cooler":
+        return ["inspect_cpu_cooler", "remove_cpu_cooler", "install_cpu_cooler"];
+      case "ram":
+        return ["inspect_ram", "remove_ram", "install_ram"];
+      case "dimm_latch":
+        return ["inspect_dimm_latch", "open_dimm_latch", "close_dimm_latch"];
+      default:
+        return [];
+    }
+  }
+
+  const STANDARD_HARDWARE_ACTIONS = [
+    "inspect_monitor",
+    "inspect_video",
+    "power_off",
+    "disconnect_ac",
+    "open_case",
+    "close_case",
+    "inspect_motherboard_led",
+    "inspect_ram",
+    "inspect_dimm_latch",
+    "open_dimm_latch",
+    "close_dimm_latch",
+    "remove_ram",
+    "install_ram",
+    "inspect_psu",
+    "remove_psu",
+    "install_psu",
+    "inspect_gpu",
+    "remove_gpu",
+    "install_gpu",
+    "inspect_ssd",
+    "remove_ssd",
+    "install_ssd",
+    "inspect_cpu_cooler",
+    "remove_cpu_cooler",
+    "install_cpu_cooler",
+    "inspect_rear_fan",
+    "remove_rear_fan",
+    "install_rear_fan",
+    "inspect_motherboard",
+    "inspect_cpu_socket",
+    "inspect_power_inlet",
+    "inspect_io_ports",
+    "inspect_usb_ports",
+    "inspect_lan_port",
+    "inspect_monitor_input",
+    "inspect_monitor_power",
+    "disconnect_video",
+    "connect_video",
+    "connect_ac",
+    "power_on",
+    "verify_boot"
+  ];
+
+  const SHARED_HARDWARE_DIAGNOSIS_OPTIONS = [
+    { id: "DIA-01", label: "Kabel video monitor tidak terhubung dengan benar" },
+    { id: "DIA-02", label: "GPU mengalami gangguan" },
+    { id: "DIA-04", label: "Suplai daya PSU ke komponen mengalami gangguan" },
+    { id: "DIA-03", label: "RAM tidak terpasang sempurna" },
+    { id: "DIA-05", label: "Sumber input monitor tidak sesuai" }
+  ];
+
+  const CASES = {
+    "PRAC-01": {
+      displayId: "PRAC-01",
+      caseId: "CASE-001",
+      summaryTitle: "Komputer Menyala, tetapi Monitor Tidak Menampilkan Gambar",
+      resetStatusText: "Skenario direset. PC menyala, monitor menampilkan No Signal, dan casing tertutup.",
+      behavior: {
+        latchFixesLooseRam: false,
+        allowForcedShutdownOnDisconnectAc: false,
+        videoActionUnsafePenalty: false,
+        requirePhysicalRepairEverSucceeded: true,
+        keyEvidenceCodes: ["MONITOR_NO_SIGNAL", "DRAM_LED_FAULT", "DIMM_LATCH_LOOSE", "RAM_LOOSE", "VIDEO_NORMAL"]
+      },
+      initialState: {
+        physical: {
+          acConnected: true,
+          caseOpen: false,
+          ramInstalled: true,
+          ramSeated: false,
+          dimmLatchState: "loose",
+          psuInstalled: true,
+          gpuInstalled: true,
+          ssdInstalled: true,
+          cpuCoolerInstalled: true,
+          rearFanInstalled: true,
+          videoCableConnected: true,
+          processorAvailableCores: 4,
+          printerUsbConnected: true
+        },
+        firmware: {
+          savedSettings: {
+            activeProcessorCores: "all",
+            virtualizationEnabled: true,
+            bootOption1: "windows_boot_manager"
+          },
+          draftSettings: null
+        },
+        os: {
+          installed: true,
+          networkAdapterEnabled: true,
+          defaultPrinterId: null,
+          printerQueuePaused: false
+        },
+        operational: {
+          power: "on",
+          post: "failed",
+          boot: "not_started",
+          display: "no_signal"
+        },
+        ui: {
+          baseView: "exterior",
+          subView: "none",
+          biosTab: null,
+          windowsPage: null
+        }
+      },
+      bootPolicy: {
+        nonWindowsFirstTarget: "fallback_to_windows"
+      },
+      actionIds: STANDARD_HARDWARE_ACTIONS,
+      firmwareActions: [],
+      windowsActions: [],
+      observationRules: {
+        inspect_monitor: [
+          { when: { path: "operational.power", equals: "off" }, code: "MONITOR_INACTIVE", message: "Layar monitor gelap atau standby." },
+          { when: { path: "operational.display", equals: "desktop" }, code: "MONITOR_DESKTOP", message: "Monitor menampilkan desktop." },
+          { code: "MONITOR_NO_SIGNAL", message: "Monitor menampilkan No Signal." }
+        ],
+        inspect_video: [
+          { when: { path: "physical.videoCableConnected", equals: false }, code: "VIDEO_DISCONNECTED", message: "Kabel video terlepas dari konektor." },
+          { code: "VIDEO_NORMAL", message: "Kabel video terhubung dengan baik." }
+        ],
+        inspect_motherboard_led: [
+          { when: { path: "operational.power", equals: "off" }, code: "DRAM_LED_INACTIVE", message: "Indikator DRAM tidak menyala." },
+          { when: { path: "operational.post", equals: "failed" }, code: "DRAM_LED_FAULT", message: "Indikator DRAM menunjukkan gangguan memori." },
+          { code: "DRAM_LED_NORMAL", message: "Indikator DRAM normal." }
+        ],
+        inspect_ram: [
+          { when: { path: "physical.ramInstalled", equals: false }, code: "RAM_SLOT_EMPTY", message: "Modul RAM tidak ada pada slot DIMM." },
+          { when: { path: "physical.ramSeated", equals: false }, code: "RAM_LOOSE", message: "RAM kendor dan tidak terpasang sempurna pada slot DIMM." },
+          { code: "RAM_SEATED", message: "RAM terpasang dengan benar." }
+        ],
+        inspect_dimm_latch: [
+          { when: { path: "physical.dimmLatchState", equals: "open" }, code: "DIMM_LATCH_OPEN", message: "Pengunci DIMM dalam posisi terbuka." },
+          { when: { path: "physical.dimmLatchState", equals: "loose" }, code: "DIMM_LATCH_LOOSE", message: "Pengunci DIMM tidak rapat." },
+          { code: "DIMM_LATCH_CLOSED", message: "Pengunci DIMM sudah tertutup rapat." }
+        ],
+        inspect_psu: [
+          { when: { path: "physical.psuInstalled", equals: false }, code: "PSU_REMOVED", message: "PSU sedang dilepas dari komputer." },
+          { code: "PSU_NORMAL", message: "PSU dalam kondisi normal dan konektor dayanya terpasang baik." }
+        ],
+        inspect_gpu: [
+          { when: { path: "physical.gpuInstalled", equals: false }, code: "GPU_REMOVED", message: "GPU sedang dilepas dari komputer." },
+          { code: "GPU_NORMAL", message: "GPU terpasang baik pada slot ekspansi dan kondisi fisiknya normal." }
+        ],
+        inspect_ssd: [
+          { when: { path: "physical.ssdInstalled", equals: false }, code: "SSD_REMOVED", message: "SSD sedang dilepas dari komputer." },
+          { code: "SSD_NORMAL", message: "SSD terpasang dan koneksi penyimpanannya dalam kondisi baik." }
+        ],
+        inspect_cpu_cooler: [
+          { when: { path: "physical.cpuCoolerInstalled", equals: false }, code: "CPU_COOLER_REMOVED", message: "CPU Cooler sedang dilepas dari komputer." },
+          { when: { path: "operational.power", equals: "on" }, code: "CPU_COOLER_NORMAL", message: "Kipas CPU Cooler berputar normal dan thermal paste dalam kondisi baik." },
+          { code: "CPU_COOLER_OFF", message: "CPU Cooler terpasang dengan baik; thermal paste dalam kondisi baik. Kipas tidak berputar karena PC mati." }
+        ],
+        inspect_rear_fan: [
+          { when: { path: "physical.rearFanInstalled", equals: false }, code: "REAR_FAN_REMOVED", message: "Kipas belakang sedang dilepas dari komputer." },
+          { code: "REAR_FAN_NORMAL", message: "Kipas ventilasi belakang berfungsi normal." }
+        ],
+        inspect_motherboard: [
+          { code: "MOTHERBOARD_VISUAL_NORMAL", message: "Papan motherboard dan konektornya terlihat normal." }
+        ],
+        inspect_cpu_socket: [
+          { code: "CPU_SOCKET_NORMAL", message: "Area soket prosesor terlihat normal; CPU Cooler menutupi prosesor." }
+        ],
+        inspect_power_inlet: [
+          { code: "POWER_INLET_NORMAL", message: "Soket input daya PSU dalam kondisi fisik normal." }
+        ],
+        inspect_io_ports: [
+          { code: "IO_PORTS_NORMAL", message: "Port I/O motherboard dalam kondisi fisik normal." }
+        ],
+        inspect_usb_ports: [
+          { code: "USB_PORTS_NORMAL", message: "Port USB terlihat normal dan tidak ada kerusakan konektor." }
+        ],
+        inspect_lan_port: [
+          { code: "LAN_PORT_NORMAL", message: "Konektor Ethernet pada rear panel dalam kondisi fisik normal." }
+        ],
+        inspect_monitor_input: [
+          { code: "MONITOR_INPUT_NORMAL", message: "Sumber input monitor sudah sesuai dengan kabel video." }
+        ],
+        inspect_monitor_power: [
+          { code: "MONITOR_POWER_NORMAL", message: "Catu daya monitor dan indikator daya bekerja normal." }
+        ]
+      },
+      successCriteria: {
+        conditions: [
+          { path: "physical.ramInstalled", equals: true },
+          { path: "physical.ramSeated", equals: true },
+          { path: "physical.dimmLatchState", equals: "closed" },
+          { path: "physical.psuInstalled", equals: true },
+          { path: "physical.gpuInstalled", equals: true },
+          { path: "physical.ssdInstalled", equals: true },
+          { path: "physical.cpuCoolerInstalled", equals: true },
+          { path: "physical.rearFanInstalled", equals: true },
+          { path: "physical.videoCableConnected", equals: true },
+          { path: "operational.power", equals: "on" },
+          { path: "operational.post", equals: "success" },
+          { path: "operational.boot", equals: "success" },
+          { path: "operational.display", equals: "desktop" }
+        ],
+        verificationActionId: "verify_boot"
+      },
+      learning: {
+        hints: [
+          "Pisahkan gejala tampilan dari proses POST; catat kapan gangguan mulai muncul.",
+          "Gunakan indikator motherboard dan hasil pemeriksaan fisik untuk menguji beberapa kemungkinan.",
+          "Sebelum menangani komponen internal, matikan PC dan putuskan AC. Pastikan komponen yang diperiksa terpasang aman sebelum pengujian ulang."
+        ],
+        diagnosisOptions: SHARED_HARDWARE_DIAGNOSIS_OPTIONS,
+        diagnosisMatch: "DIA-03",
+        correctDiagnosisFeedback: "Diagnosis sesuai dengan kasus latihan. Cocokkan dugaan ini dengan hasil pemeriksaan RAM/pengunci DIMM, kemudian pastikan pemulihan melalui POST/boot dan verifikasi eksplisit.",
+        incorrectDiagnosisFeedback: "Diagnosis belum sesuai dengan kasus latihan. Periksa lagi hasil observasi, termasuk indikator POST serta kondisi fisik komponen yang relevan.",
+        rootCause: "RAM semula tidak terpasang sempurna dan pengunci DIMM tidak rapat. Mengencangkan pengunci saja tidak cukup jika kedudukan RAM belum diperbaiki.",
+        safeRepair: "Matikan PC, cabut AC, buka casing, periksa RAM dan penguncinya; buka pengunci, lepas lalu pasang RAM dengan benar, kencangkan pengunci, hubungkan AC dan nyalakan PC. Konfirmasikan POST/boot dengan tindakan verifikasi."
+      }
+    },
+
+    "PRAC-02": {
+      displayId: "PRAC-02",
+      caseId: "CASE-002",
+      summaryTitle: "Komputer Menyala, tetapi Monitor Tidak Menampilkan Gambar",
+      resetStatusText: "Skenario direset. PC menyala, monitor menampilkan No Signal, dan casing tertutup.",
+      behavior: {
+        latchFixesLooseRam: true,
+        allowForcedShutdownOnDisconnectAc: false,
+        videoActionUnsafePenalty: true,
+        requirePhysicalRepairEverSucceeded: false
+      },
+      initialState: {
+        physical: {
+          acConnected: true,
+          caseOpen: false,
+          ramInstalled: true,
+          ramSeated: true,
+          dimmLatchState: "closed",
+          psuInstalled: true,
+          gpuInstalled: true,
+          ssdInstalled: true,
+          cpuCoolerInstalled: true,
+          rearFanInstalled: true,
+          videoCableConnected: false,
+          processorAvailableCores: 4,
+          printerUsbConnected: true
+        },
+        firmware: {
+          savedSettings: {
+            activeProcessorCores: "all",
+            virtualizationEnabled: true,
+            bootOption1: "windows_boot_manager"
+          },
+          draftSettings: null
+        },
+        os: {
+          installed: true,
+          networkAdapterEnabled: true,
+          defaultPrinterId: null,
+          printerQueuePaused: false
+        },
+        operational: {
+          power: "on",
+          post: "success",
+          boot: "success",
+          display: "no_signal"
+        },
+        ui: {
+          baseView: "exterior",
+          subView: "none",
+          biosTab: null,
+          windowsPage: null
+        }
+      },
+      bootPolicy: {
+        nonWindowsFirstTarget: "fallback_to_windows"
+      },
+      actionIds: STANDARD_HARDWARE_ACTIONS,
+      firmwareActions: [],
+      windowsActions: [],
+      observationRules: {
+        inspect_monitor: [
+          { when: { path: "operational.display", equals: "no_signal" }, code: "MONITOR_NO_SIGNAL", message: "Monitor menyala, tetapi tidak menerima sinyal video." },
+          { when: { path: "operational.display", equals: "desktop" }, code: "MONITOR_DESKTOP", message: "Monitor berhasil menampilkan desktop Windows." },
+          { code: "MONITOR_INACTIVE", message: "Monitor belum menampilkan desktop." }
+        ],
+        inspect_video: [
+          { when: { path: "physical.videoCableConnected", equals: false }, code: "VIDEO_DISCONNECTED", message: "Kabel video tidak terhubung pada konektor PC." },
+          { code: "VIDEO_NORMAL", message: "Kabel video terhubung dengan baik." }
+        ],
+        inspect_motherboard_led: [
+          { when: { path: "operational.post", equals: "failed" }, code: "POST_WARNING", message: "Indikator diagnostik menunjukkan masalah pada POST." },
+          { code: "INSPECT_MOTHERBOARD_LED_NORMAL", message: "Tidak ditemukan indikasi gangguan memori." }
+        ],
+        inspect_ram: [
+          { when: { path: "physical.ramInstalled", equals: false }, code: "RAM_MISSING", message: "Modul RAM tidak terpasang." },
+          { when: { path: "physical.ramSeated", equals: false }, code: "RAM_LOOSE", message: "RAM belum terpasang sempurna." },
+          { code: "INSPECT_RAM_NORMAL", message: "RAM terpasang dengan benar." }
+        ],
+        inspect_dimm_latch: [
+          { when: { path: "physical.dimmLatchState", equals: "open" }, code: "DIMM_LATCH_OPEN", message: "Pengunci DIMM dalam posisi terbuka." },
+          { when: { path: "physical.dimmLatchState", equals: "loose" }, code: "DIMM_LATCH_LOOSE", message: "Pengunci DIMM belum terkunci sempurna." },
+          { code: "INSPECT_DIMM_LATCH_NORMAL", message: "Pengunci DIMM tertutup dan terpasang dengan baik." }
+        ],
+        inspect_psu: [
+          { when: { path: "physical.psuInstalled", equals: false }, code: "INSPECT_PSU_MISSING", message: "PSU tidak terpasang." },
+          { code: "INSPECT_PSU_NORMAL", message: "PSU terpasang dengan baik." }
+        ],
+        inspect_gpu: [
+          { when: { path: "physical.gpuInstalled", equals: false }, code: "INSPECT_GPU_MISSING", message: "GPU tidak terpasang." },
+          { code: "INSPECT_GPU_NORMAL", message: "GPU terpasang dengan baik." }
+        ],
+        inspect_ssd: [
+          { when: { path: "physical.ssdInstalled", equals: false }, code: "INSPECT_SSD_MISSING", message: "SSD tidak terpasang." },
+          { code: "INSPECT_SSD_NORMAL", message: "SSD terpasang dengan baik." }
+        ],
+        inspect_cpu_cooler: [
+          { when: { path: "physical.cpuCoolerInstalled", equals: false }, code: "INSPECT_CPU_COOLER_MISSING", message: "CPU COOLER tidak terpasang." },
+          { code: "INSPECT_CPU_COOLER_NORMAL", message: "CPU Cooler terpasang dengan baik." }
+        ],
+        inspect_rear_fan: [
+          { when: { path: "physical.rearFanInstalled", equals: false }, code: "INSPECT_REAR_FAN_MISSING", message: "REAR FAN tidak terpasang." },
+          { code: "INSPECT_REAR_FAN_NORMAL", message: "Kipas belakang terpasang dengan baik." }
+        ],
+        inspect_motherboard: [
+          { code: "INSPECT_MOTHERBOARD_NORMAL", message: "Motherboard tampak normal." }
+        ],
+        inspect_cpu_socket: [
+          { code: "INSPECT_CPU_SOCKET_NORMAL", message: "Area soket CPU tampak normal." }
+        ],
+        inspect_power_inlet: [
+          { code: "INSPECT_POWER_INLET_NORMAL", message: "Konektor daya PSU tidak menunjukkan kerusakan fisik." }
+        ],
+        inspect_io_ports: [
+          { code: "INSPECT_IO_PORTS_NORMAL", message: "Port I/O motherboard tidak menunjukkan kerusakan." }
+        ],
+        inspect_usb_ports: [
+          { code: "INSPECT_USB_PORTS_NORMAL", message: "Port USB tampak normal." }
+        ],
+        inspect_lan_port: [
+          { code: "INSPECT_LAN_PORT_NORMAL", message: "Port LAN tampak normal." }
+        ],
+        inspect_monitor_input: [
+          { code: "MONITOR_INPUT_NORMAL", message: "Sumber input monitor sesuai dengan jenis koneksi video yang digunakan." }
+        ],
+        inspect_monitor_power: [
+          { code: "MONITOR_POWER_NORMAL", message: "Daya monitor berfungsi normal." }
+        ]
+      },
+      successCriteria: {
+        conditions: [
+          { path: "physical.videoCableConnected", equals: true },
+          { path: "operational.power", equals: "on" },
+          { path: "operational.post", equals: "success" },
+          { path: "operational.boot", equals: "success" },
+          { path: "operational.display", equals: "desktop" }
+        ],
+        verificationActionId: "verify_boot"
+      },
+      learning: {
+        hints: [
+          "Catat apakah komputer melewati POST dan apakah monitor menerima daya.",
+          "Bandingkan sumber input monitor dengan hasil pemeriksaan pada sisi komputer sebelum menentukan letak gangguan.",
+          "Jika pemeriksaan menunjukkan sambungan eksternal bermasalah, matikan PC dan putuskan AC sebelum memperbaikinya. Uji tampilan kembali setelahnya."
+        ],
+        diagnosisOptions: [
+          { id: "DIA-01", label: "Gangguan pada GPU menghambat keluaran gambar" },
+          { id: "DIA-02", label: "RAM tidak melewati inisialisasi dengan benar" },
+          { id: "DIA-03", label: "Catu daya komponen tidak stabil" },
+          { id: "DIA-05", label: "Monitor menggunakan sumber input yang keliru" },
+          { id: "DIA-04", label: "Jalur koneksi antara komputer dan monitor terputus" }
+        ],
+        diagnosisMatch: "DIA-04",
+        correctDiagnosisFeedback: "Diagnosis sesuai dengan bukti pemeriksaan kabel video dan pemulihan tampilan.",
+        incorrectDiagnosisFeedback: "Diagnosis belum sesuai. Tinjau hubungan antara gejala monitor dan hasil pemeriksaan yang sudah dicatat.",
+        rootCause: "Kabel video PC–monitor terlepas. POST dan Windows tetap berhasil boot, tetapi monitor tidak menerima sinyal.",
+        safeRepair: "Matikan PC, putuskan daya AC, hubungkan kabel video, lalu hubungkan kembali AC, nyalakan PC, dan lakukan verifikasi tampilan."
+      }
+    },
+
+    "PRAC-03": {
+      displayId: "PRAC-03",
+      caseId: "CASE-003",
+      summaryTitle: "Komputer Menyala, tetapi Windows Gagal Boot",
+      resetStatusText: "Skenario direset. PC menyala, tetapi Windows belum dapat boot.",
+      behavior: {
+        latchFixesLooseRam: true,
+        allowForcedShutdownOnDisconnectAc: false,
+        videoActionUnsafePenalty: true,
+        requirePhysicalRepairEverSucceeded: false
+      },
+      initialState: {
+        physical: {
+          acConnected: true,
+          caseOpen: false,
+          ramInstalled: true,
+          ramSeated: true,
+          dimmLatchState: "closed",
+          psuInstalled: true,
+          gpuInstalled: true,
+          ssdInstalled: true,
+          cpuCoolerInstalled: true,
+          rearFanInstalled: true,
+          videoCableConnected: true,
+          processorAvailableCores: 4,
+          printerUsbConnected: true
+        },
+        firmware: {
+          savedSettings: {
+            activeProcessorCores: "all",
+            virtualizationEnabled: true,
+            bootOption1: "network"
+          },
+          draftSettings: null
+        },
+        os: {
+          installed: true,
+          networkAdapterEnabled: true,
+          defaultPrinterId: null,
+          printerQueuePaused: false
+        },
+        operational: {
+          power: "on",
+          post: "success",
+          boot: "failed",
+          display: "boot_error"
+        },
+        ui: {
+          baseView: "exterior",
+          subView: "none",
+          biosTab: null,
+          windowsPage: null
+        }
+      },
+      bootPolicy: {
+        nonWindowsFirstTarget: "blocks_windows"
+      },
+      actionIds: STANDARD_HARDWARE_ACTIONS,
+      firmwareActions: [
+        "enter_bios",
+        "bios_select_tab",
+        "bios_set_active_cores",
+        "bios_set_virtualization",
+        "bios_set_boot_option",
+        "bios_save_exit",
+        "bios_discard_exit"
+      ],
+      windowsActions: [],
+      observationRules: {
+        inspect_monitor: [
+          { when: { path: "operational.display", equals: "boot_error" }, code: "MONITOR_BOOT_ERROR", message: "Monitor menampilkan pesan bahwa Windows tidak dapat dimulai, tanpa keterangan penyebab yang spesifik." },
+          { when: { path: "operational.display", equals: "desktop" }, code: "MONITOR_DESKTOP", message: "Monitor berhasil menampilkan desktop Windows." },
+          { when: { path: "operational.display", equals: "no_signal" }, code: "MONITOR_NO_SIGNAL", message: "Monitor tidak menerima sinyal video." },
+          { code: "MONITOR_INACTIVE", message: "Monitor belum menampilkan desktop Windows." }
+        ],
+        inspect_video: [
+          { when: { path: "physical.videoCableConnected", equals: false }, code: "VIDEO_DISCONNECTED", message: "Kabel video tidak terhubung pada konektor PC." },
+          { code: "VIDEO_NORMAL", message: "Kabel video terhubung dengan baik." }
+        ],
+        inspect_motherboard_led: [
+          { when: { path: "operational.post", equals: "failed" }, code: "POST_WARNING", message: "Indikator diagnostik menunjukkan masalah pada POST." },
+          { code: "INSPECT_MOTHERBOARD_LED_NORMAL", message: "Tidak ditemukan indikasi gangguan memori." }
+        ],
+        inspect_ram: [
+          { when: { path: "physical.ramInstalled", equals: false }, code: "RAM_MISSING", message: "Modul RAM tidak terpasang." },
+          { when: { path: "physical.ramSeated", equals: false }, code: "RAM_LOOSE", message: "RAM belum terpasang sempurna." },
+          { code: "INSPECT_RAM_NORMAL", message: "RAM terpasang dengan benar." }
+        ],
+        inspect_dimm_latch: [
+          { when: { path: "physical.dimmLatchState", equals: "open" }, code: "DIMM_LATCH_OPEN", message: "Pengunci DIMM dalam posisi terbuka." },
+          { when: { path: "physical.dimmLatchState", equals: "loose" }, code: "DIMM_LATCH_LOOSE", message: "Pengunci DIMM belum terkunci sempurna." },
+          { code: "INSPECT_DIMM_LATCH_NORMAL", message: "Pengunci DIMM tertutup dan terpasang dengan baik." }
+        ],
+        inspect_psu: [
+          { when: { path: "physical.psuInstalled", equals: false }, code: "INSPECT_PSU_MISSING", message: "PSU tidak terpasang." },
+          { code: "INSPECT_PSU_NORMAL", message: "PSU terpasang dengan baik." }
+        ],
+        inspect_gpu: [
+          { when: { path: "physical.gpuInstalled", equals: false }, code: "INSPECT_GPU_MISSING", message: "GPU tidak terpasang." },
+          { code: "INSPECT_GPU_NORMAL", message: "GPU terpasang dengan baik." }
+        ],
+        inspect_ssd: [
+          { when: { path: "physical.ssdInstalled", equals: false }, code: "INSPECT_SSD_MISSING", message: "SSD tidak terpasang." },
+          { code: "INSPECT_SSD_NORMAL", message: "SSD terpasang dan terdeteksi secara fisik." }
+        ],
+        inspect_cpu_cooler: [
+          { when: { path: "physical.cpuCoolerInstalled", equals: false }, code: "INSPECT_CPU_COOLER_MISSING", message: "CPU COOLER tidak terpasang." },
+          { code: "INSPECT_CPU_COOLER_NORMAL", message: "CPU Cooler terpasang dengan baik." }
+        ],
+        inspect_rear_fan: [
+          { when: { path: "physical.rearFanInstalled", equals: false }, code: "INSPECT_REAR_FAN_MISSING", message: "REAR FAN tidak terpasang." },
+          { code: "INSPECT_REAR_FAN_NORMAL", message: "Kipas belakang terpasang dengan baik." }
+        ],
+        inspect_motherboard: [
+          { code: "INSPECT_MOTHERBOARD_NORMAL", message: "Motherboard tampak normal." }
+        ],
+        inspect_cpu_socket: [
+          { code: "INSPECT_CPU_SOCKET_NORMAL", message: "Area soket CPU tampak normal." }
+        ],
+        inspect_power_inlet: [
+          { code: "INSPECT_POWER_INLET_NORMAL", message: "Konektor daya PSU tidak menunjukkan kerusakan fisik." }
+        ],
+        inspect_io_ports: [
+          { code: "INSPECT_IO_PORTS_NORMAL", message: "Port I/O motherboard tidak menunjukkan kerusakan." }
+        ],
+        inspect_usb_ports: [
+          { code: "INSPECT_USB_PORTS_NORMAL", message: "Port USB tampak normal." }
+        ],
+        inspect_lan_port: [
+          { code: "INSPECT_LAN_PORT_NORMAL", message: "Port LAN tampak normal." }
+        ],
+        inspect_monitor_input: [
+          { code: "MONITOR_INPUT_NORMAL", message: "Sumber input monitor sesuai dengan jenis koneksi video yang digunakan." }
+        ],
+        inspect_monitor_power: [
+          { code: "MONITOR_POWER_NORMAL", message: "Daya monitor berfungsi normal." }
+        ]
+      },
+      successCriteria: {
+        conditions: [
+          { path: "firmware.savedSettings.bootOption1", equals: "windows_boot_manager" },
+          { path: "operational.power", equals: "on" },
+          { path: "operational.post", equals: "success" },
+          { path: "operational.boot", equals: "success" },
+          { path: "operational.display", equals: "desktop" }
+        ],
+        verificationActionId: "verify_boot"
+      },
+      learning: {
+        hints: [
+          "Pastikan apakah PC gagal pada POST atau setelah proses awal selesai; gunakan pesan layar sebagai bukti, bukan kesimpulan.",
+          "Bandingkan perangkat yang tersedia dengan pilihan startup firmware. Kedua sumber informasi dapat menunjukkan masalah yang berbeda.",
+          "Ubah hanya konfigurasi yang didukung oleh hasil pemeriksaan, simpan perubahan, lalu uji apakah Windows dapat dimulai."
+        ],
+        diagnosisOptions: [
+          { id: "DIA-01", label: "Kegagalan POST membuat sistem belum mencapai tahap startup Windows" },
+          { id: "DIA-02", label: "Berkas startup Windows bermasalah meskipun perangkat tersedia" },
+          { id: "DIA-03", label: "Pilihan target startup firmware tidak sesuai dengan sistem yang tersedia" },
+          { id: "DIA-04", label: "Perangkat penyimpanan utama tidak terdeteksi oleh sistem" },
+          { id: "DIA-05", label: "Keluaran tampilan gagal setelah proses startup berjalan" }
+        ],
+        diagnosisMatch: "DIA-03",
+        correctDiagnosisFeedback: "Diagnosis awal sesuai sebagai dugaan. Lanjutkan pemeriksaan untuk menguji hipotesis sebelum memperbaiki.",
+        incorrectDiagnosisFeedback: "Tinjau hubungan antara tahap startup dan hasil pemeriksaan yang sudah dicatat sebelum menentukan penyebab.",
+        rootCause: "Prioritas boot di BIOS/UEFI diarahkan ke Network Boot (PXE) dan kebijakan simulasi tidak meneruskan ke Windows Boot Manager, sehingga Windows gagal dimuat walaupun SSD terpasang.",
+        safeRepair: "Masuk BIOS, buka tab Boot, pilih Windows Boot Manager (SSD) sebagai Boot Option #1, lalu Save Changes & Exit. Pastikan desktop Windows tampil dan lakukan verifikasi boot."
+      }
+    },
+
+    "PRAC-04": {
+      displayId: "PRAC-04",
+      caseId: "CASE-004",
+      summaryTitle: "Windows Berjalan, tetapi Jaringan Tidak Tersedia",
+      resetStatusText: "Skenario direset. Windows berjalan, tetapi jaringan belum dapat diakses.",
+      behavior: {
+        latchFixesLooseRam: true,
+        allowForcedShutdownOnDisconnectAc: false,
+        videoActionUnsafePenalty: true,
+        requirePhysicalRepairEverSucceeded: false
+      },
+      initialState: {
+        physical: {
+          acConnected: true,
+          caseOpen: false,
+          ramInstalled: true,
+          ramSeated: true,
+          dimmLatchState: "closed",
+          psuInstalled: true,
+          gpuInstalled: true,
+          ssdInstalled: true,
+          cpuCoolerInstalled: true,
+          rearFanInstalled: true,
+          videoCableConnected: true,
+          processorAvailableCores: 4,
+          printerUsbConnected: true
+        },
+        firmware: {
+          savedSettings: {
+            activeProcessorCores: "all",
+            virtualizationEnabled: true,
+            bootOption1: "windows_boot_manager"
+          },
+          draftSettings: null
+        },
+        os: {
+          installed: true,
+          networkAdapterEnabled: false,
+          defaultPrinterId: null,
+          printerQueuePaused: false
+        },
+        operational: {
+          power: "on",
+          post: "success",
+          boot: "success",
+          display: "desktop"
+        },
+        ui: {
+          baseView: "exterior",
+          subView: "none",
+          biosTab: null,
+          windowsPage: null
+        }
+      },
+      bootPolicy: {
+        nonWindowsFirstTarget: "fallback_to_windows"
+      },
+      actionIds: STANDARD_HARDWARE_ACTIONS,
+      firmwareActions: [],
+      windowsActions: [
+        "open_windows",
+        "windows_open_page",
+        "windows_set_network_adapter",
+        "windows_logoff_view",
+        "verify_network"
+      ],
+      observationRules: {
+        inspect_monitor: [
+          { when: { path: "operational.display", equals: "boot_error" }, code: "MONITOR_BOOT_ERROR", message: "Monitor menampilkan pesan bahwa Windows tidak dapat dimulai, tanpa keterangan penyebab yang spesifik." },
+          { when: { path: "operational.display", equals: "desktop" }, code: "MONITOR_DESKTOP", message: "Monitor berhasil menampilkan desktop Windows." },
+          { when: { path: "operational.display", equals: "no_signal" }, code: "MONITOR_NO_SIGNAL", message: "Monitor tidak menerima sinyal video." },
+          { code: "MONITOR_INACTIVE", message: "Monitor belum menampilkan desktop Windows." }
+        ],
+        inspect_video: [
+          { when: { path: "physical.videoCableConnected", equals: false }, code: "VIDEO_DISCONNECTED", message: "Kabel video tidak terhubung pada konektor PC." },
+          { code: "VIDEO_NORMAL", message: "Kabel video terhubung dengan baik." }
+        ],
+        inspect_motherboard_led: [
+          { when: { path: "operational.post", equals: "failed" }, code: "POST_WARNING", message: "Indikator diagnostik menunjukkan masalah pada POST." },
+          { code: "INSPECT_MOTHERBOARD_LED_NORMAL", message: "Tidak ditemukan indikasi gangguan memori." }
+        ],
+        inspect_ram: [
+          { when: { path: "physical.ramInstalled", equals: false }, code: "RAM_MISSING", message: "Modul RAM tidak terpasang." },
+          { when: { path: "physical.ramSeated", equals: false }, code: "RAM_LOOSE", message: "RAM belum terpasang sempurna." },
+          { code: "INSPECT_RAM_NORMAL", message: "RAM terpasang dengan benar." }
+        ],
+        inspect_dimm_latch: [
+          { when: { path: "physical.dimmLatchState", equals: "open" }, code: "DIMM_LATCH_OPEN", message: "Pengunci DIMM dalam posisi terbuka." },
+          { when: { path: "physical.dimmLatchState", equals: "loose" }, code: "DIMM_LATCH_LOOSE", message: "Pengunci DIMM belum terkunci sempurna." },
+          { code: "INSPECT_DIMM_LATCH_NORMAL", message: "Pengunci DIMM tertutup dan terpasang dengan baik." }
+        ],
+        inspect_psu: [
+          { when: { path: "physical.psuInstalled", equals: false }, code: "INSPECT_PSU_MISSING", message: "PSU tidak terpasang." },
+          { code: "INSPECT_PSU_NORMAL", message: "PSU terpasang dengan baik." }
+        ],
+        inspect_gpu: [
+          { when: { path: "physical.gpuInstalled", equals: false }, code: "INSPECT_GPU_MISSING", message: "GPU tidak terpasang." },
+          { code: "INSPECT_GPU_NORMAL", message: "GPU terpasang dengan baik." }
+        ],
+        inspect_ssd: [
+          { when: { path: "physical.ssdInstalled", equals: false }, code: "INSPECT_SSD_MISSING", message: "SSD tidak terpasang." },
+          { code: "INSPECT_SSD_NORMAL", message: "SSD terpasang dan terdeteksi secara fisik." }
+        ],
+        inspect_cpu_cooler: [
+          { when: { path: "physical.cpuCoolerInstalled", equals: false }, code: "INSPECT_CPU_COOLER_MISSING", message: "CPU COOLER tidak terpasang." },
+          { code: "INSPECT_CPU_COOLER_NORMAL", message: "CPU Cooler terpasang dengan baik." }
+        ],
+        inspect_rear_fan: [
+          { when: { path: "physical.rearFanInstalled", equals: false }, code: "INSPECT_REAR_FAN_MISSING", message: "REAR FAN tidak terpasang." },
+          { code: "INSPECT_REAR_FAN_NORMAL", message: "Kipas belakang terpasang dengan baik." }
+        ],
+        inspect_motherboard: [
+          { code: "INSPECT_MOTHERBOARD_NORMAL", message: "Motherboard tampak normal." }
+        ],
+        inspect_cpu_socket: [
+          { code: "INSPECT_CPU_SOCKET_NORMAL", message: "Area soket CPU tampak normal." }
+        ],
+        inspect_power_inlet: [
+          { code: "INSPECT_POWER_INLET_NORMAL", message: "Konektor daya PSU tidak menunjukkan kerusakan fisik." }
+        ],
+        inspect_io_ports: [
+          { code: "INSPECT_IO_PORTS_NORMAL", message: "Port I/O motherboard tidak menunjukkan kerusakan." }
+        ],
+        inspect_usb_ports: [
+          { code: "INSPECT_USB_PORTS_NORMAL", message: "Port USB tampak normal." }
+        ],
+        inspect_lan_port: [
+          { code: "INSPECT_LAN_PORT_NORMAL", message: "Port LAN dan koneksi kabel tampak normal. Pemeriksaan ini belum memastikan status adapter di Windows." }
+        ],
+        inspect_monitor_input: [
+          { code: "MONITOR_INPUT_NORMAL", message: "Sumber input monitor sesuai dengan jenis koneksi video yang digunakan." }
+        ],
+        inspect_monitor_power: [
+          { code: "MONITOR_POWER_NORMAL", message: "Daya monitor berfungsi normal." }
+        ]
+      },
+      successCriteria: {
+        conditions: [
+          { path: "os.networkAdapterEnabled", equals: true },
+          { path: "operational.power", equals: "on" },
+          { path: "operational.post", equals: "success" },
+          { path: "operational.boot", equals: "success" },
+          { path: "operational.display", equals: "desktop" }
+        ],
+        verificationActionId: "verify_boot"
+      },
+      learning: {
+        hints: [
+          "Tentukan apakah gangguan terjadi pada koneksi fisik, perangkat jaringan di Windows, atau konfigurasi jaringan.",
+          "Bandingkan pemeriksaan port dengan status koneksi pada Network Connections; hasil normal di satu lapisan belum memastikan lapisan lain.",
+          "Gunakan status adapter dan detailnya untuk memilih perubahan yang didukung bukti. Verifikasi konektivitas, kembali ke Exterior, lalu verifikasi boot."
+        ],
+        diagnosisOptions: [
+          { id: "DIA-01", label: "Kabel LAN tidak terhubung dengan benar" },
+          { id: "DIA-03", label: "Konfigurasi IP atau gateway salah" },
+          { id: "DIA-02", label: "Network adapter di Windows dinonaktifkan" },
+          { id: "DIA-04", label: "Router atau perangkat jaringan mengalami gangguan" },
+          { id: "DIA-05", label: "Network interface mengalami kerusakan hardware" }
+        ],
+        diagnosisMatch: "DIA-02",
+        correctDiagnosisFeedback: "Diagnosis awal sesuai sebagai dugaan. Lanjutkan pemeriksaan untuk menguji hipotesis sebelum memperbaiki.",
+        incorrectDiagnosisFeedback: "Bandingkan bukti dari beberapa lapisan jaringan dan pastikan diagnosis menjelaskan gejala yang dilaporkan.",
+        rootCause: "Network adapter Ethernet dalam keadaan Disabled pada konfigurasi Windows sehingga konektivitas tidak tersedia meskipun Windows berhasil boot dan koneksi fisik normal.",
+        safeRepair: "Masuk Windows, buka Control Panel kemudian Network Connections, aktifkan adapter Ethernet, lakukan Verifikasi Koneksi, kembali ke Exterior, lalu lakukan Verifikasi Boot."
+      }
+    }
+  };
+
+  const virtualizationChallenge = structuredClone(CASES["PRAC-03"]);
+  virtualizationChallenge.displayId = "PRAC-07";
+  virtualizationChallenge.caseId = "CASE-005";
+  virtualizationChallenge.summaryTitle = "Aplikasi Mesin Virtual Tidak Dapat Dimulai";
+  virtualizationChallenge.resetStatusText = "Skenario direset. PC dapat boot, tetapi perangkat lunak mesin virtual tidak dapat digunakan.";
+  virtualizationChallenge.initialState.firmware.savedSettings.bootOption1 = "windows_boot_manager";
+  virtualizationChallenge.initialState.firmware.savedSettings.virtualizationEnabled = false;
+  virtualizationChallenge.initialState.operational.boot = "success";
+  virtualizationChallenge.initialState.operational.display = "desktop";
+  virtualizationChallenge.successCriteria.conditions = [
+    { path: "firmware.savedSettings.virtualizationEnabled", equals: true },
+    { path: "operational.power", equals: "on" },
+    { path: "operational.post", equals: "success" },
+    { path: "operational.boot", equals: "success" },
+    { path: "operational.display", equals: "desktop" }
+  ];
+  virtualizationChallenge.learning = {
+    hints: [
+      "Gejala tidak mengganggu startup biasa; cari pengaturan yang berkaitan dengan kebutuhan aplikasi.",
+      "Tinjau konfigurasi CPU di firmware dan bandingkan statusnya dengan kebutuhan hypervisor.",
+      "Jika fitur yang dibutuhkan tidak aktif, ubah pengaturan itu saja, simpan, lalu uji kembali aplikasi dan boot."
+    ],
+    diagnosisOptions: [
+      { id: "DIA-01", label: "Mode startup firmware mencegah hypervisor dimuat" },
+      { id: "DIA-03", label: "Dukungan hardware untuk mesin virtual tidak diaktifkan pada konfigurasi sistem" },
+      { id: "DIA-02", label: "Komponen perangkat lunak hypervisor tidak tersedia di Windows" }
+    ],
+    diagnosisMatch: "DIA-03",
+    correctDiagnosisFeedback: "Diagnosis sesuai dengan bukti konfigurasi CPU dan kebutuhan perangkat lunak mesin virtual.",
+    incorrectDiagnosisFeedback: "Tinjau kembali gejala aplikasi dan informasi sistem yang sudah dikumpulkan.",
+    rootCause: "Virtualization Technology dinonaktifkan pada konfigurasi BIOS/UEFI.",
+    safeRepair: "Masuk BIOS/UEFI, buka CPU Configuration, aktifkan Virtualization Technology, simpan perubahan, lalu verifikasi boot."
+  };
+  CASES["PRAC-05"] = virtualizationChallenge;
+
+  const windowsInstallChallenge = structuredClone(CASES["PRAC-03"]);
+  windowsInstallChallenge.displayId = "PRAC-06";
+  windowsInstallChallenge.caseId = "CASE-006";
+  windowsInstallChallenge.summaryTitle = "PC Berhenti Sebelum Mencapai Desktop";
+  windowsInstallChallenge.resetStatusText = "Skenario direset. PC menyala, tetapi startup belum mencapai desktop.";
+  windowsInstallChallenge.initialState.firmware.savedSettings.bootOption1 = "usb";
+  windowsInstallChallenge.initialState.os.installed = false;
+  windowsInstallChallenge.initialState.operational.boot = "failed";
+  windowsInstallChallenge.initialState.operational.display = "boot_error";
+  windowsInstallChallenge.learning = {
+    hints: [
+      "Periksa pesan startup dan tentukan apakah sistem memiliki lingkungan yang dapat dijalankan.",
+      "Pilih jalur pemulihan berdasarkan kondisi yang ditemukan; tinjau pilihan instalasi dan partisi dengan cermat.",
+      "Setelah pemulihan selesai, pastikan perangkat memulai dari sistem yang benar dan mencapai desktop."
+    ],
+    diagnosisOptions: [
+      { id: "DIA-01", label: "Firmware memilih target startup yang tidak sesuai" },
+      { id: "DIA-02", label: "Drive sistem belum memiliki lingkungan Windows yang dapat dijalankan" },
+      { id: "DIA-03", label: "Berkas startup Windows rusak pada drive yang berisi sistem" },
+      { id: "DIA-04", label: "Perangkat penyimpanan tidak terdeteksi dengan benar" }
+    ],
+    diagnosisMatch: "DIA-02",
+    correctDiagnosisFeedback: "Diagnosis sesuai dengan kondisi drive sistem dan hasil pemeriksaan startup.",
+    incorrectDiagnosisFeedback: "Tinjau pesan startup dan hasil pemeriksaan sistem sebelum menentukan jalur pemulihan.",
+    rootCause: "Windows belum terpasang pada perangkat penyimpanan.",
+    safeRepair: "Boot dari media USB Windows Setup, setujui lisensi, pilih Custom installation dan partisi utama. Setelah instalasi, verifikasi boot."
+  };
+  CASES["PRAC-06"] = windowsInstallChallenge;
+
+  const multiFaultAssemblyChallenge = structuredClone(CASES["PRAC-01"]);
+  multiFaultAssemblyChallenge.displayId = "PRAC-08";
+  multiFaultAssemblyChallenge.caseId = "CASE-007";
+  multiFaultAssemblyChallenge.summaryTitle = "PC Rakitan Tidak Menampilkan Desktop";
+  multiFaultAssemblyChallenge.resetStatusText = "Skenario direset. PC menyala, tetapi belum menampilkan desktop.";
+  multiFaultAssemblyChallenge.behavior.allowForcedShutdownOnDisconnectAc = false;
+  multiFaultAssemblyChallenge.behavior.keyEvidenceCodes = [
+    "DRAM_LED_FAULT",
+    "RAM_LOOSE",
+    "INSPECT_GPU_MISSING",
+    "INSPECT_SSD_MISSING"
+  ];
+  multiFaultAssemblyChallenge.initialState.physical.gpuInstalled = false;
+  multiFaultAssemblyChallenge.initialState.physical.ssdInstalled = false;
+  multiFaultAssemblyChallenge.learning = {
+    hints: [
+      "Pisahkan gejala saat POST dari gejala yang hanya muncul setelah sistem melewati POST.",
+      "Gunakan indikator dan inventarisasi komponen untuk mengetahui apakah satu atau beberapa subsistem berkontribusi.",
+      "Selesaikan semua temuan yang terkonfirmasi dengan PC mati dan AC terputus; tutup casing sebelum pengujian ulang."
+    ],
+    diagnosisOptions: [
+      { id: "DIA-01", label: "Gangguan gabungan pada daya sistem dan konfigurasi motherboard" },
+      { id: "DIA-03", label: "Masalah komponen yang memengaruhi POST dan kesiapan startup" },
+      { id: "DIA-02", label: "Gangguan jalur tampilan disertai masalah pada inisialisasi memori" },
+      { id: "DIA-04", label: "Masalah media penyimpanan bersama konfigurasi startup" }
+    ],
+    diagnosisMatch: "DIA-03",
+    correctDiagnosisFeedback: "Diagnosis mencakup beberapa temuan independen. Pulihkan seluruh masalah sebelum menyimpulkan sistem sudah normal.",
+    incorrectDiagnosisFeedback: "Cocokkan diagnosis dengan seluruh indikator dan hasil pemeriksaan; jangan menyimpulkan dari satu gejala saja.",
+    rootCause: "RAM longgar menyebabkan POST gagal; GPU dan SSD yang tidak terpasang akan tetap menghalangi pemulihan setelah POST berhasil.",
+    safeRepair: "Matikan PC, cabut AC, buka casing, lepaskan dan pasang ulang RAM, pasang GPU serta SSD, tutup casing, hubungkan AC, nyalakan PC, lalu verifikasi POST/boot."
+  };
+  CASES["PRAC-07"] = multiFaultAssemblyChallenge;
+
+  const multiFaultBootChallenge = structuredClone(CASES["PRAC-03"]);
+  multiFaultBootChallenge.displayId = "PRAC-09";
+  multiFaultBootChallenge.caseId = "CASE-008";
+  multiFaultBootChallenge.summaryTitle = "PC Melewati POST tetapi Tidak Memulai Windows";
+  multiFaultBootChallenge.resetStatusText = "Skenario direset. POST berhasil, tetapi startup belum mencapai Windows.";
+  multiFaultBootChallenge.initialState.physical.ssdInstalled = false;
+  multiFaultBootChallenge.learning = {
+    hints: [
+      "POST berhasil; lanjutkan penelusuran pada tahap startup berikutnya sebelum membuka casing.",
+      "Bandingkan inventaris perangkat dengan pilihan startup firmware. Jangan menganggap satu temuan menjelaskan semuanya.",
+      "Jika bukti menunjukkan masalah pada lebih dari satu lapisan, atasi tiap temuan dengan urutan aman dan uji kembali."
+    ],
+    diagnosisOptions: [
+      { id: "DIA-01", label: "Sistem operasi tersedia, tetapi berkas startup Windows mengalami kerusakan" },
+      { id: "DIA-03", label: "Gangguan POST mencegah sistem mencapai tahap pemuatan Windows" },
+      { id: "DIA-04", label: "Hanya pemilihan target startup yang keliru; perangkat tersedia dan terdeteksi" },
+      { id: "DIA-02", label: "Masalah gabungan pada ketersediaan perangkat dan pemilihan target startup" }
+    ],
+    diagnosisMatch: "DIA-02",
+    correctDiagnosisFeedback: "Bukti menunjukkan bahwa pemulihan memerlukan penanganan pada perangkat dan konfigurasi startup.",
+    incorrectDiagnosisFeedback: "Bandingkan semua hasil pemeriksaan sistem dan pastikan diagnosis menjelaskan seluruh temuan.",
+    rootCause: "SSD tidak terpasang secara fisik sementara Boot Option #1 menunjuk Network/PXE, sehingga tidak ada target Windows yang dapat dijalankan.",
+    safeRepair: "Catat kondisi BIOS, ubah dan simpan Windows Boot Manager, lalu matikan PC dan cabut AC. Pasang SSD dengan aman, tutup casing, hubungkan AC, nyalakan dan verifikasi boot."
+  };
+  CASES["PRAC-08"] = multiFaultBootChallenge;
+
+  const rearFanRepairChallenge = structuredClone(CASES["PRAC-03"]);
+  rearFanRepairChallenge.displayId = "PRAC-10";
+  rearFanRepairChallenge.caseId = "CASE-009";
+  rearFanRepairChallenge.summaryTitle = "Keluhan Suhu dan Aliran Udara PC";
+  rearFanRepairChallenge.resetStatusText = "Skenario direset. PC mati setelah pengguna melaporkan kenaikan suhu yang tidak biasa.";
+  rearFanRepairChallenge.initialState.physical.rearFanInstalled = false;
+  rearFanRepairChallenge.initialState.firmware.savedSettings.bootOption1 = "windows_boot_manager";
+  rearFanRepairChallenge.initialState.operational.power = "off";
+  rearFanRepairChallenge.initialState.operational.post = "not_running";
+  rearFanRepairChallenge.initialState.operational.boot = "not_started";
+  rearFanRepairChallenge.initialState.operational.display = "inactive";
+  rearFanRepairChallenge.actionIds = [
+    "inspect_rear_fan",
+    "power_off",
+    "disconnect_ac",
+    "open_case",
+    "install_rear_fan",
+    "close_case",
+    "connect_ac",
+    "power_on",
+    "verify_boot"
+  ];
+  rearFanRepairChallenge.firmwareActions = [];
+  rearFanRepairChallenge.windowsActions = [];
+  rearFanRepairChallenge.bootPolicy = { nonWindowsFirstTarget: "fallback_to_windows" };
+  rearFanRepairChallenge.successCriteria = {
+    conditions: [
+      { path: "physical.rearFanInstalled", equals: true },
+      { path: "operational.power", equals: "on" },
+      { path: "operational.post", equals: "success" },
+      { path: "operational.boot", equals: "success" },
+      { path: "operational.display", equals: "desktop" }
+    ],
+    verificationActionId: "verify_boot"
+  };
+  rearFanRepairChallenge.learning = {
+    hints: [
+      "Bedakan gangguan pendinginan komponen dengan masalah aliran udara di dalam casing.",
+      "Periksa kondisi sistem pendingin dan aliran udara sebelum menentukan komponen yang perlu ditangani.",
+      "Jika pemeriksaan mengarah pada kipas casing, matikan PC dan putuskan AC sebelum memperbaiki. Tutup casing sebelum pengujian."
+    ],
+    diagnosisOptions: [
+      { id: "DIA-02", label: "Aliran udara casing tidak memadai" },
+      { id: "DIA-01", label: "Pendingin prosesor tidak membuang panas secara efektif" },
+      { id: "DIA-03", label: "Pembacaan suhu sistem tidak sesuai dengan kondisi sebenarnya" }
+    ],
+    diagnosisMatch: "DIA-02",
+    correctDiagnosisFeedback: "Diagnosis sesuai dengan temuan pada sistem aliran udara casing.",
+    incorrectDiagnosisFeedback: "Bandingkan keluhan awal dengan hasil pemeriksaan sistem pendingin sebelum menetapkan penyebab.",
+    rootCause: "Kipas belakang belum terpasang, sehingga airflow casing tidak memadai dan sistem belum aman untuk digunakan.",
+    safeRepair: "Matikan PC dan cabut AC, buka casing, pasang kipas belakang, tutup casing, sambungkan AC, nyalakan PC, lalu verifikasi boot."
+  };
+  CASES["PRAC-10"] = rearFanRepairChallenge;
+
+  const usbPortAuditChallenge = structuredClone(CASES["PRAC-03"]);
+  usbPortAuditChallenge.displayId = "PRAC-11";
+  usbPortAuditChallenge.caseId = "CASE-010";
+  usbPortAuditChallenge.summaryTitle = "Perangkat Eksternal Tidak Dikenali";
+  usbPortAuditChallenge.resetStatusText = "Skenario direset. PC berfungsi normal, tetapi sebuah perangkat USB tidak dikenali.";
+  usbPortAuditChallenge.initialState.physical.usbPortDamage = true;
+  usbPortAuditChallenge.initialState.physical.usbDevicePort = "damaged";
+  usbPortAuditChallenge.initialState.firmware.savedSettings.bootOption1 = "windows_boot_manager";
+  usbPortAuditChallenge.initialState.operational.power = "on";
+  usbPortAuditChallenge.initialState.operational.post = "success";
+  usbPortAuditChallenge.initialState.operational.boot = "success";
+  usbPortAuditChallenge.initialState.operational.display = "desktop";
+  usbPortAuditChallenge.actionIds = ["inspect_io_ports", "inspect_usb_ports", "move_usb_device", "verify_boot"];
+  usbPortAuditChallenge.firmwareActions = [];
+  usbPortAuditChallenge.windowsActions = [];
+  usbPortAuditChallenge.successCriteria = {
+    conditions: [
+      { path: "physical.usbDevicePort", equals: "working" },
+      { path: "operational.power", equals: "on" },
+      { path: "operational.post", equals: "success" },
+      { path: "operational.boot", equals: "success" },
+      { path: "operational.display", equals: "desktop" }
+    ],
+    verificationActionId: "verify_boot"
+  };
+  usbPortAuditChallenge.observationRules.inspect_usb_ports = [
+    {
+      when: { path: "physical.usbPortDamage", equals: true },
+      code: "USB_PORT_DAMAGED",
+      message: "Satu port USB menunjukkan kerusakan fisik pada konektornya; port I/O lainnya tampak normal."
+    },
+    { code: "INSPECT_USB_PORTS_NORMAL", message: "Port USB tampak normal." }
+  ];
+  usbPortAuditChallenge.learning = {
+    hints: [
+      "PC berhasil boot. Tentukan apakah gangguan mengikuti perangkat, koneksi, atau komputer.",
+      "Bandingkan pemeriksaan umum I/O dengan pemeriksaan koneksi yang digunakan perangkat.",
+      "Jika inspeksi menunjukkan kerusakan fisik lokal, pindahkan perangkat ke port lain yang berfungsi. Setelah itu verifikasi boot."
+    ],
+    diagnosisOptions: [
+      { id: "DIA-03", label: "Sambungan USB pada komputer mengalami kerusakan fisik lokal" },
+      { id: "DIA-01", label: "Perangkat USB atau kabelnya mengalami gangguan" },
+      { id: "DIA-02", label: "Pengendali atau driver USB di sistem operasi bermasalah" },
+    ],
+    diagnosisMatch: "DIA-03",
+    correctDiagnosisFeedback: "Diagnosis sesuai dengan bukti inspeksi. Pindahkan perangkat dari konektor yang bermasalah sebelum verifikasi boot.",
+    incorrectDiagnosisFeedback: "Bandingkan hasil inspeksi dengan gejala perangkat dan tentukan di bagian mana gangguan berada.",
+    rootCause: "Konektor pada satu port USB mengalami kerusakan fisik, sementara sistem operasi dan port I/O lainnya berfungsi.",
+    safeRepair: "Pindahkan perangkat dari port yang rusak ke port USB yang berfungsi, lalu lakukan Verifikasi Boot."
+  };
+  CASES["PRAC-11"] = usbPortAuditChallenge;
+
+  global.PCSim = global.PCSim || {};
+  global.PCSim.ACTION_META = ACTION_META;
+  global.PCSim.getTargetActions = getTargetActions;
+  global.PCSim.CASES = CASES;
+})(window);

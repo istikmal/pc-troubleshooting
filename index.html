@@ -1,6 +1,842 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Simulasi interaktif troubleshooting perangkat keras PC untuk latihan dan asesmen."><title>PC Troubleshooting Simulator | Sahirul Alam</title><link rel="stylesheet" href="/_astro/index.CCKP2Z6l.css"><link rel="stylesheet" href="/_astro/BaseLayout.Cxa9poie.css"></head><body><header class="site-header" data-astro-cid-nen7h5rs><div class="container header-inner" data-astro-cid-nen7h5rs><a href="/" class="brand" data-astro-cid-nen7h5rs>Sahirul Alam</a><nav aria-label="Main navigation" data-astro-cid-nen7h5rs><a href="/" data-astro-cid-nen7h5rs>Home</a><a href="/about" data-astro-cid-nen7h5rs>About</a><a href="/publications" data-astro-cid-nen7h5rs>Publications</a><a href="/teaching" data-astro-cid-nen7h5rs>Teaching</a><a href="/tools" data-astro-cid-nen7h5rs>Learning Tools</a><a href="/resources" data-astro-cid-nen7h5rs>Resources</a><a href="/projects" data-astro-cid-nen7h5rs>Projects</a><a href="/blog" data-astro-cid-nen7h5rs>Blog</a><a href="/contact" data-astro-cid-nen7h5rs>Contact</a></nav></div></header><main id="main-content"><section class="pcs-page" aria-labelledby="pcs-page-title" data-astro-cid-hxmohbja><div class="container" data-astro-cid-hxmohbja><nav class="pcs-breadcrumb" aria-label="Breadcrumb" data-astro-cid-hxmohbja><a href="/tools/" data-astro-cid-hxmohbja>Learning Tools</a><span aria-hidden="true" data-astro-cid-hxmohbja>/</span><span aria-current="page" data-astro-cid-hxmohbja>PC Troubleshooting Simulator</span></nav><header class="pcs-heading" data-astro-cid-hxmohbja><div data-astro-cid-hxmohbja><p class="pcs-eyebrow" data-astro-cid-hxmohbja>Learning Tools / Hardware</p><h1 id="pcs-page-title" data-astro-cid-hxmohbja>PC Troubleshooting Simulator</h1><p class="pcs-intro" data-astro-cid-hxmohbja>Pelajari proses diagnosis masalah PC melalui visualisasi komponen, pemeriksaan, dan pencatatan observasi.</p></div><div class="pcs-mode-switch" role="group" aria-label="Mode simulator" data-astro-cid-hxmohbja><button type="button" class="pcs-mode-button is-current" aria-pressed="true" disabled title="Mode latihan yang sedang ditampilkan" data-astro-cid-hxmohbja>Practice Mode</button><a href="/quiz/" class="pcs-mode-button" title="Masuk ke Quiz Mode" data-astro-cid-hxmohbja>Quiz Mode</a></div></header><section class="pcs-quick-guide" aria-labelledby="pcs-quick-guide-heading" data-astro-cid-5zom65rc><div class="pcs-quick-guide-head" data-astro-cid-5zom65rc><div class="pcs-quick-guide-title" data-astro-cid-5zom65rc><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-astro-cid-5zom65rc><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z" data-astro-cid-5zom65rc></path><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 11h6" data-astro-cid-5zom65rc></path></svg><h2 id="pcs-quick-guide-heading" data-astro-cid-5zom65rc>Panduan Singkat Simulator</h2></div><p data-astro-cid-5zom65rc>Kenali navigasi dan aturan keselamatan sebelum mencoba simulasi.</p></div><ol class="pcs-quick-guide-list" data-astro-cid-5zom65rc><li data-astro-cid-5zom65rc><span class="pcs-quick-guide-number" aria-hidden="true" data-astro-cid-5zom65rc>1</span><span data-astro-cid-5zom65rc>Gunakan tab <strong data-astro-cid-5zom65rc>Exterior</strong>, <strong data-astro-cid-5zom65rc>Interior</strong>, atau <strong data-astro-cid-5zom65rc>Rear Panel</strong> untuk melihat bagian PC.</span></li><li data-astro-cid-5zom65rc><span class="pcs-quick-guide-number" aria-hidden="true" data-astro-cid-5zom65rc>2</span><span data-astro-cid-5zom65rc>Klik komponen pada gambar untuk melihat informasi dan tindakan yang tersedia.</span></li><li data-astro-cid-5zom65rc><span class="pcs-quick-guide-number" aria-hidden="true" data-astro-cid-5zom65rc>3</span><span data-astro-cid-5zom65rc>Untuk membuka casing, matikan PC terlebih dahulu melalui kontrol daya dan casing.</span></li><li data-astro-cid-5zom65rc><span class="pcs-quick-guide-number" aria-hidden="true" data-astro-cid-5zom65rc>4</span><span data-astro-cid-5zom65rc>Sebelum memeriksa komponen internal dan melakukan penanganan, putuskan sambungan listrik AC.</span></li></ol></section><section class="pcs-case-picker" aria-labelledby="pcs-case-picker-heading" data-astro-cid-hxmohbja><h2 id="pcs-case-picker-heading" data-astro-cid-hxmohbja>Pilih Kasus Latihan</h2><p data-astro-cid-hxmohbja>Selamat datang di mode latihan. Silakan pilih kasus yang anda inginkan.</p><div class="pcs-case-picker-buttons" role="group" aria-label="Pilih ID kasus latihan" data-astro-cid-hxmohbja><button type="button" data-pcs-select-case="PRAC-01" aria-pressed="true" class="is-active" data-astro-cid-hxmohbja>PRAC-01</button><button type="button" data-pcs-select-case="PRAC-02" aria-pressed="false" data-astro-cid-hxmohbja>PRAC-02</button><button type="button" data-pcs-select-case="PRAC-03" aria-pressed="false" data-astro-cid-hxmohbja>PRAC-03</button><button type="button" data-pcs-select-case="PRAC-04" aria-pressed="false" data-astro-cid-hxmohbja>PRAC-04</button></div></section><section class="pcs-case-summary" aria-label="Informasi kasus" data-astro-cid-hxmohbja><div data-astro-cid-hxmohbja><p class="pcs-label" data-astro-cid-hxmohbja>Kasus Troubleshooting</p><h2 data-astro-cid-hxmohbja>Komputer Menyala, tetapi Monitor Tidak Menampilkan Gambar</h2><div class="pcs-troubleshooting-state" data-pcs-troubleshooting-state role="status" aria-live="polite" data-astro-cid-hxmohbja><strong data-pcs-troubleshooting-text data-astro-cid-hxmohbja>Status: Belum terselesaikan</strong></div><p data-pcs-case-description="PRAC-01" data-astro-cid-hxmohbja>PC menyala dan kipas berputar. Terdengar bunyi bip berulang dari PC, tetapi monitor menampilkan <strong data-astro-cid-hxmohbja>No Signal</strong>. Sebelumnya komputer berfungsi normal.</p><p data-pcs-case-description="PRAC-02" hidden data-astro-cid-hxmohbja>PC menyala dan kipas berputar, tetapi monitor menampilkan<strong data-astro-cid-hxmohbja>No Signal</strong>. Sebelumnya komputer berfungsi normal.</p><p data-pcs-case-description="PRAC-03" hidden data-astro-cid-hxmohbja>PC menyala dan monitor berfungsi, tetapi saat startup muncul<strong data-astro-cid-hxmohbja>pesan kegagalan boot</strong> sehingga Windows tidak dapat dijalankan. Sebelumnya komputer berfungsi normal.</p><p data-pcs-case-description="PRAC-04" hidden data-astro-cid-hxmohbja>Komputer berhasil dinyalakan dan Windows dapat digunakan secara normal. Namun, komputer tidak dapat mengakses jaringan maupun internet. Lakukan pemeriksaan untuk menemukan penyebab masalah, perbaiki konfigurasi yang diperlukan, kemudian verifikasi konektivitas.</p></div><div class="pcs-case-side" data-astro-cid-hxmohbja><div class="pcs-case-meta" aria-label="Identitas tampilan latihan" data-astro-cid-hxmohbja><span data-pcs-practice-display-id data-astro-cid-hxmohbja>PRAC-01</span><span data-astro-cid-hxmohbja>Practice Mode</span></div><section class="pcs-practice-controls" aria-label="Alur latihan" data-astro-cid-hxmohbja><p class="pcs-practice-status" data-pcs-practice-status role="status" aria-live="polite" data-astro-cid-hxmohbja>Latihan belum dimulai.</p><div class="pcs-practice-buttons" data-astro-cid-hxmohbja><button type="button" data-pcs-practice-start data-astro-cid-hxmohbja>Mulai Latihan</button><button type="button" data-pcs-practice-finish hidden data-astro-cid-hxmohbja>Akhiri Latihan</button><button type="button" data-pcs-practice-restart hidden data-astro-cid-hxmohbja>Ulangi Latihan</button></div><p class="pcs-practice-note" data-pcs-practice-note data-astro-cid-hxmohbja>Mulai latihan untuk menggunakan simulator. Tidak memerlukan identitas.</p></section></div></section><div class="pcs-workspace" data-astro-cid-hxmohbja><section class="pcs-panel pcs-visual-panel" aria-labelledby="pcs-visual-heading" data-astro-cid-hxmohbja><div class="pcs-panel-header" data-astro-cid-hxmohbja><div data-astro-cid-hxmohbja><p class="pcs-label" data-astro-cid-hxmohbja>Visual simulator</p><h2 id="pcs-visual-heading" data-astro-cid-hxmohbja>PC Workspace</h2></div><button type="button" class="pcs-reset-scenario" data-pcs-preview-control="reset" data-astro-cid-hxmohbja><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-astro-cid-hxmohbja><path d="M4 9V4h5" data-astro-cid-hxmohbja></path><path d="M4.8 9a8 8 0 1 1-.6 6" data-astro-cid-hxmohbja></path></svg><span data-pcs-control-label data-astro-cid-hxmohbja>Reset skenario</span></button></div><section class="pcs-views" data-pcs-view-stage aria-label="Navigasi tiga tampilan PC" data-astro-cid-kajucpkh><div class="pcs-condition-feedback" aria-labelledby="pcs-condition-feedback-heading" data-astro-cid-kajucpkh><strong id="pcs-condition-feedback-heading" data-astro-cid-kajucpkh>Status Perubahan Kondisi PC</strong><p class="access-message" data-pcs-access-message role="status" aria-live="polite" data-astro-cid-kajucpkh>Interior terkunci: casing tertutup. Matikan PC sebelum membuka casing.</p></div><div class="pcs-view-workspace" data-astro-cid-kajucpkh><div class="pcs-view-tabs" role="group" aria-label="Pilih tampilan komputer" data-astro-cid-kajucpkh><button type="button" data-pcs-view-target="exterior" aria-pressed="true" class="is-active" data-astro-cid-kajucpkh>Exterior</button><button type="button" data-pcs-view-target="interior" aria-pressed="false" data-astro-cid-kajucpkh>Interior <span data-pcs-lock-icon aria-hidden="true" data-astro-cid-kajucpkh>🔒</span></button><button type="button" data-pcs-view-target="rear" aria-pressed="false" data-astro-cid-kajucpkh>Rear Panel</button></div><div class="pcs-view-content" data-astro-cid-kajucpkh><div data-pcs-scene-panel="exterior" data-astro-cid-kajucpkh><div data-pcs-exterior-physical data-astro-cid-kajucpkh><div data-pcs-exterior-on data-astro-cid-kajucpkh><div class="scene-card" data-astro-cid-gpwntcvj><div class="scene-stage" role="group" aria-label="PC desktop dengan monitor, keyboard, dan mouse. Power ON. Monitor No Signal." data-astro-cid-gpwntcvj><img class="scene-base" src="/_astro/pc-exterior-base.nCIalm5g.webp" width="838" height="495" loading="eager" decoding="async" alt="" data-astro-cid-gpwntcvj><!-- The open-side image preserves the scene geometry outside the tower.
-         Its visibility follows physical.caseOpen, not the current view or diagnosis. --><img class="scene-base scene-case-open" data-pcs-exterior-case-open src="/_astro/pc-exterior-case-open.Gf8pMo12.webp" width="838" height="495" decoding="async" alt="" aria-hidden="true" hidden data-astro-cid-gpwntcvj><!-- Overlay proporsional: koordinat relatif terhadap aset 838 x 495. --><svg class="scene-overlay" viewBox="0 0 838 495" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" data-astro-cid-gpwntcvj><defs data-astro-cid-gpwntcvj><linearGradient id="pc-desktop-wallpaper" x1="0" y1="0" x2="1" y2="1" data-astro-cid-gpwntcvj><stop offset="0%" stop-color="#1868bc" data-astro-cid-gpwntcvj></stop><stop offset="100%" stop-color="#081b5f" data-astro-cid-gpwntcvj></stop></linearGradient><filter id="pc-led-glow" x="-90%" y="-90%" width="280%" height="280%" data-astro-cid-gpwntcvj><feGaussianBlur stdDeviation="4" data-astro-cid-gpwntcvj></feGaussianBlur></filter></defs><g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" data-astro-cid-gpwntcvj><rect x="215" y="158" width="230" height="96" rx="12" fill="#0b1529" fill-opacity="0.72" stroke="#869bb7" stroke-opacity="0.65" data-astro-cid-gpwntcvj></rect><rect x="314" y="172" width="32" height="22" rx="3" fill="none" stroke="#fff" stroke-width="2" data-astro-cid-gpwntcvj></rect><path d="M330 194v5m-11 0h22" stroke="#fff" stroke-width="2" stroke-linecap="round" data-astro-cid-gpwntcvj></path><text x="330" y="224" font-size="24" font-weight="700" fill="#fff" data-astro-cid-gpwntcvj>NO SIGNAL</text><text x="330" y="242" font-size="12" fill="#cbd5e1" data-astro-cid-gpwntcvj>Check cable connection</text></g><g data-astro-cid-gpwntcvj><circle cx="761" cy="174" r="18" fill="#16a34a" opacity="0.5" filter="url(#pc-led-glow)" data-astro-cid-gpwntcvj></circle><circle cx="761" cy="174" r="12" fill="#14532d" stroke="#4ade80" stroke-width="2" data-astro-cid-gpwntcvj></circle><path d="M761 166v8 M755 170a9 9 0 1 0 12 0" stroke="#dcfce7" stroke-width="2.5" fill="none" stroke-linecap="round" data-astro-cid-gpwntcvj></path></g></svg><!-- Hotspot monitor memilih komponen saja, tidak menjalankan inspeksi. --><button type="button" class="scene-monitor-hotspot" data-exterior-hotspot="monitor" data-hotspot-label="Monitor" data-hotspot-description="Layar monitor dan status tampilan PC; memilihnya belum termasuk inspeksi." aria-label="Pilih Monitor (belum inspeksi)" title="Pilih Monitor" aria-pressed="false" data-astro-cid-gpwntcvj><span class="monitor-hotspot-label" aria-hidden="true" data-astro-cid-gpwntcvj>Monitor</span></button><!-- Tombol transparan tepat di atas power button tower (koordinat aset 838x495). --><button type="button" class="scene-power-button" data-pcs-demo-power aria-label="Matikan PC" title="Matikan PC" data-astro-cid-gpwntcvj></button></div><div class="scene-meta" aria-label="Status komputer" data-astro-cid-gpwntcvj><div class="chips-primary" data-astro-cid-gpwntcvj><span class="chip chip-on" data-astro-cid-gpwntcvj>Power: On</span><span class="chip" data-astro-cid-gpwntcvj>Casing: <span data-pcs-casing-status data-astro-cid-gpwntcvj>Tertutup</span></span><span class="chip" data-astro-cid-gpwntcvj>Listrik AC: <span data-pcs-ac-status data-astro-cid-gpwntcvj>Terhubung</span></span></div><div class="chips-monitor" data-astro-cid-gpwntcvj><span class="chip chip-monitor" data-astro-cid-gpwntcvj>Monitor: <span data-pcs-monitor-status data-astro-cid-gpwntcvj>No Signal</span></span></div></div></div></div><div data-pcs-exterior-desktop hidden data-astro-cid-kajucpkh><div class="scene-card" data-astro-cid-gpwntcvj><div class="scene-stage" role="group" aria-label="PC desktop dengan monitor, keyboard, dan mouse. Power ON. Monitor Desktop." data-astro-cid-gpwntcvj><img class="scene-base" src="/_astro/pc-exterior-base.nCIalm5g.webp" width="838" height="495" loading="eager" decoding="async" alt="" data-astro-cid-gpwntcvj><!-- The open-side image preserves the scene geometry outside the tower.
-         Its visibility follows physical.caseOpen, not the current view or diagnosis. --><img class="scene-base scene-case-open" data-pcs-exterior-case-open src="/_astro/pc-exterior-case-open.Gf8pMo12.webp" width="838" height="495" decoding="async" alt="" aria-hidden="true" hidden data-astro-cid-gpwntcvj><!-- Overlay proporsional: koordinat relatif terhadap aset 838 x 495. --><svg class="scene-overlay" viewBox="0 0 838 495" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" data-astro-cid-gpwntcvj><defs data-astro-cid-gpwntcvj><linearGradient id="pc-desktop-wallpaper" x1="0" y1="0" x2="1" y2="1" data-astro-cid-gpwntcvj><stop offset="0%" stop-color="#1868bc" data-astro-cid-gpwntcvj></stop><stop offset="100%" stop-color="#081b5f" data-astro-cid-gpwntcvj></stop></linearGradient><filter id="pc-led-glow" x="-90%" y="-90%" width="280%" height="280%" data-astro-cid-gpwntcvj><feGaussianBlur stdDeviation="4" data-astro-cid-gpwntcvj></feGaussianBlur></filter></defs><g data-astro-cid-gpwntcvj><rect x="118" y="80" width="423" height="232" rx="2" fill="url(#pc-desktop-wallpaper)" data-astro-cid-gpwntcvj></rect><path d="M410 99L510 149L432 235L355 184Z" fill="#78baff" opacity="0.17" data-astro-cid-gpwntcvj></path><rect x="118" y="286" width="423" height="26" fill="#0f274b" opacity="0.92" data-astro-cid-gpwntcvj></rect><rect x="131" y="294" width="13" height="12" rx="2" fill="#e2e8f0" data-astro-cid-gpwntcvj></rect><rect x="149" y="294" width="13" height="12" rx="2" fill="#e2e8f0" opacity="0.7" data-astro-cid-gpwntcvj></rect><rect x="168" y="294" width="66" height="12" rx="4" fill="#e2e8f0" opacity="0.25" data-astro-cid-gpwntcvj></rect><rect x="135" y="99" width="28" height="31" rx="4" fill="#e2e8f0" opacity="0.85" data-astro-cid-gpwntcvj></rect><rect x="135" y="152" width="28" height="31" rx="4" fill="#e2e8f0" opacity="0.65" data-astro-cid-gpwntcvj></rect></g><g data-astro-cid-gpwntcvj><circle cx="761" cy="174" r="18" fill="#16a34a" opacity="0.5" filter="url(#pc-led-glow)" data-astro-cid-gpwntcvj></circle><circle cx="761" cy="174" r="12" fill="#14532d" stroke="#4ade80" stroke-width="2" data-astro-cid-gpwntcvj></circle><path d="M761 166v8 M755 170a9 9 0 1 0 12 0" stroke="#dcfce7" stroke-width="2.5" fill="none" stroke-linecap="round" data-astro-cid-gpwntcvj></path></g></svg><!-- Hotspot monitor memilih komponen saja, tidak menjalankan inspeksi. --><button type="button" class="scene-monitor-hotspot" data-exterior-hotspot="monitor" data-hotspot-label="Monitor" data-hotspot-description="Layar monitor dan status tampilan PC; memilihnya belum termasuk inspeksi." aria-label="Pilih Monitor (belum inspeksi)" title="Pilih Monitor" aria-pressed="false" data-astro-cid-gpwntcvj><span class="monitor-hotspot-label" aria-hidden="true" data-astro-cid-gpwntcvj>Monitor</span></button><!-- Tombol transparan tepat di atas power button tower (koordinat aset 838x495). --><button type="button" class="scene-power-button" data-pcs-demo-power aria-label="Matikan PC" title="Matikan PC" data-astro-cid-gpwntcvj></button></div><div class="scene-meta" aria-label="Status komputer" data-astro-cid-gpwntcvj><div class="chips-primary" data-astro-cid-gpwntcvj><span class="chip chip-on" data-astro-cid-gpwntcvj>Power: On</span><span class="chip" data-astro-cid-gpwntcvj>Casing: <span data-pcs-casing-status data-astro-cid-gpwntcvj>Tertutup</span></span><span class="chip" data-astro-cid-gpwntcvj>Listrik AC: <span data-pcs-ac-status data-astro-cid-gpwntcvj>Terhubung</span></span></div><div class="chips-monitor" data-astro-cid-gpwntcvj><span class="chip chip-monitor" data-astro-cid-gpwntcvj>Monitor: <span data-pcs-monitor-status data-astro-cid-gpwntcvj>Desktop</span></span></div></div></div></div><div data-pcs-exterior-off hidden data-astro-cid-kajucpkh><div class="scene-card" data-astro-cid-gpwntcvj><div class="scene-stage" role="group" aria-label="PC desktop dengan monitor, keyboard, dan mouse. Power OFF. Monitor Inactive." data-astro-cid-gpwntcvj><img class="scene-base" src="/_astro/pc-exterior-base.nCIalm5g.webp" width="838" height="495" loading="eager" decoding="async" alt="" data-astro-cid-gpwntcvj><!-- The open-side image preserves the scene geometry outside the tower.
-         Its visibility follows physical.caseOpen, not the current view or diagnosis. --><img class="scene-base scene-case-open" data-pcs-exterior-case-open src="/_astro/pc-exterior-case-open.Gf8pMo12.webp" width="838" height="495" decoding="async" alt="" aria-hidden="true" hidden data-astro-cid-gpwntcvj><!-- Overlay proporsional: koordinat relatif terhadap aset 838 x 495. --><svg class="scene-overlay" viewBox="0 0 838 495" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" data-astro-cid-gpwntcvj><defs data-astro-cid-gpwntcvj><linearGradient id="pc-desktop-wallpaper" x1="0" y1="0" x2="1" y2="1" data-astro-cid-gpwntcvj><stop offset="0%" stop-color="#1868bc" data-astro-cid-gpwntcvj></stop><stop offset="100%" stop-color="#081b5f" data-astro-cid-gpwntcvj></stop></linearGradient><filter id="pc-led-glow" x="-90%" y="-90%" width="280%" height="280%" data-astro-cid-gpwntcvj><feGaussianBlur stdDeviation="4" data-astro-cid-gpwntcvj></feGaussianBlur></filter></defs><rect x="118" y="80" width="423" height="232" rx="2" fill="#090e19" data-astro-cid-gpwntcvj></rect></svg><!-- Hotspot monitor memilih komponen saja, tidak menjalankan inspeksi. --><button type="button" class="scene-monitor-hotspot" data-exterior-hotspot="monitor" data-hotspot-label="Monitor" data-hotspot-description="Layar monitor dan status tampilan PC; memilihnya belum termasuk inspeksi." aria-label="Pilih Monitor (belum inspeksi)" title="Pilih Monitor" aria-pressed="false" data-astro-cid-gpwntcvj><span class="monitor-hotspot-label" aria-hidden="true" data-astro-cid-gpwntcvj>Monitor</span></button><!-- Tombol transparan tepat di atas power button tower (koordinat aset 838x495). --><button type="button" class="scene-power-button" data-pcs-demo-power aria-label="Nyalakan PC" title="Nyalakan PC" data-astro-cid-gpwntcvj></button></div><div class="scene-meta" aria-label="Status komputer" data-astro-cid-gpwntcvj><div class="chips-primary" data-astro-cid-gpwntcvj><span class="chip chip-off" data-astro-cid-gpwntcvj>Power: Off</span><span class="chip" data-astro-cid-gpwntcvj>Casing: <span data-pcs-casing-status data-astro-cid-gpwntcvj>Tertutup</span></span><span class="chip" data-astro-cid-gpwntcvj>Listrik AC: <span data-pcs-ac-status data-astro-cid-gpwntcvj>Terhubung</span></span></div><div class="chips-monitor" data-astro-cid-gpwntcvj><span class="chip chip-monitor" data-astro-cid-gpwntcvj>Monitor: <span data-pcs-monitor-status data-astro-cid-gpwntcvj>Inactive</span></span></div></div></div></div><div data-pcs-exterior-boot-error hidden data-astro-cid-kajucpkh><div class="scene-card" data-astro-cid-gpwntcvj><div class="scene-stage" role="group" aria-label="PC desktop dengan monitor, keyboard, dan mouse. Power ON. Monitor Boot Error." data-astro-cid-gpwntcvj><img class="scene-base" src="/_astro/pc-exterior-base.nCIalm5g.webp" width="838" height="495" loading="eager" decoding="async" alt="" data-astro-cid-gpwntcvj><!-- The open-side image preserves the scene geometry outside the tower.
-         Its visibility follows physical.caseOpen, not the current view or diagnosis. --><img class="scene-base scene-case-open" data-pcs-exterior-case-open src="/_astro/pc-exterior-case-open.Gf8pMo12.webp" width="838" height="495" decoding="async" alt="" aria-hidden="true" hidden data-astro-cid-gpwntcvj><!-- Overlay proporsional: koordinat relatif terhadap aset 838 x 495. --><svg class="scene-overlay" viewBox="0 0 838 495" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" data-astro-cid-gpwntcvj><defs data-astro-cid-gpwntcvj><linearGradient id="pc-desktop-wallpaper" x1="0" y1="0" x2="1" y2="1" data-astro-cid-gpwntcvj><stop offset="0%" stop-color="#1868bc" data-astro-cid-gpwntcvj></stop><stop offset="100%" stop-color="#081b5f" data-astro-cid-gpwntcvj></stop></linearGradient><filter id="pc-led-glow" x="-90%" y="-90%" width="280%" height="280%" data-astro-cid-gpwntcvj><feGaussianBlur stdDeviation="4" data-astro-cid-gpwntcvj></feGaussianBlur></filter></defs><g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" data-astro-cid-gpwntcvj><rect x="118" y="80" width="423" height="232" rx="2" fill="#080e1d" data-astro-cid-gpwntcvj></rect><text x="330" y="157" font-size="20" font-weight="700" fill="#f8fafc" data-astro-cid-gpwntcvj>Boot Error</text><text x="330" y="188" font-size="15" fill="#fde68a" data-astro-cid-gpwntcvj>No bootable operating system found.</text><text x="330" y="211" font-size="13" fill="#cbd5e1" data-astro-cid-gpwntcvj>Please check the system and restart.</text></g><g data-astro-cid-gpwntcvj><circle cx="761" cy="174" r="18" fill="#16a34a" opacity="0.5" filter="url(#pc-led-glow)" data-astro-cid-gpwntcvj></circle><circle cx="761" cy="174" r="12" fill="#14532d" stroke="#4ade80" stroke-width="2" data-astro-cid-gpwntcvj></circle><path d="M761 166v8 M755 170a9 9 0 1 0 12 0" stroke="#dcfce7" stroke-width="2.5" fill="none" stroke-linecap="round" data-astro-cid-gpwntcvj></path></g></svg><!-- Hotspot monitor memilih komponen saja, tidak menjalankan inspeksi. --><button type="button" class="scene-monitor-hotspot" data-exterior-hotspot="monitor" data-hotspot-label="Monitor" data-hotspot-description="Layar monitor dan status tampilan PC; memilihnya belum termasuk inspeksi." aria-label="Pilih Monitor (belum inspeksi)" title="Pilih Monitor" aria-pressed="false" data-astro-cid-gpwntcvj><span class="monitor-hotspot-label" aria-hidden="true" data-astro-cid-gpwntcvj>Monitor</span></button><!-- Tombol transparan tepat di atas power button tower (koordinat aset 838x495). --><button type="button" class="scene-power-button" data-pcs-demo-power aria-label="Matikan PC" title="Matikan PC" data-astro-cid-gpwntcvj></button></div><div class="scene-meta" aria-label="Status komputer" data-astro-cid-gpwntcvj><div class="chips-primary" data-astro-cid-gpwntcvj><span class="chip chip-on" data-astro-cid-gpwntcvj>Power: On</span><span class="chip" data-astro-cid-gpwntcvj>Casing: <span data-pcs-casing-status data-astro-cid-gpwntcvj>Tertutup</span></span><span class="chip" data-astro-cid-gpwntcvj>Listrik AC: <span data-pcs-ac-status data-astro-cid-gpwntcvj>Terhubung</span></span></div><div class="chips-monitor" data-astro-cid-gpwntcvj><span class="chip chip-monitor" data-astro-cid-gpwntcvj>Monitor: <span data-pcs-monitor-status data-astro-cid-gpwntcvj>Boot Error</span></span></div></div></div></div></div><section class="pcs-bios" data-pcs-bios-view aria-label="BIOS Setup Utility" hidden data-astro-cid-4vdgup5x><header class="pcs-bios-header" data-astro-cid-4vdgup5x><strong data-astro-cid-4vdgup5x>BIOS Setup Utility</strong><span data-astro-cid-4vdgup5x>UEFI • Simulasi</span></header><div class="pcs-bios-tabs" role="group" aria-label="Menu BIOS" data-astro-cid-4vdgup5x><button type="button" data-pcs-bios-tab-target="main" class="is-current" aria-pressed="true" data-astro-cid-4vdgup5x>Main</button><button type="button" data-pcs-bios-tab-target="cpu_configuration" aria-pressed="false" data-astro-cid-4vdgup5x>CPU Configuration</button><button type="button" data-pcs-bios-tab-target="boot" aria-pressed="false" data-astro-cid-4vdgup5x>Boot</button><button type="button" data-pcs-bios-tab-target="save_exit" aria-pressed="false" data-astro-cid-4vdgup5x>Save &amp; Exit</button></div><div class="pcs-bios-body" data-astro-cid-4vdgup5x><section data-pcs-bios-page="main" aria-label="Informasi sistem BIOS" data-astro-cid-4vdgup5x><h3 data-astro-cid-4vdgup5x>System Information</h3><dl class="pcs-bios-info" data-astro-cid-4vdgup5x><div data-astro-cid-4vdgup5x><dt data-astro-cid-4vdgup5x>System Mode</dt><dd data-astro-cid-4vdgup5x>UEFI</dd></div><div data-astro-cid-4vdgup5x><dt data-astro-cid-4vdgup5x>Processor</dt><dd data-pcs-bios-processor data-astro-cid-4vdgup5x>4 Cores</dd></div><div data-astro-cid-4vdgup5x><dt data-astro-cid-4vdgup5x>Installed Memory</dt><dd data-pcs-bios-memory data-astro-cid-4vdgup5x>8 GB</dd></div><div data-astro-cid-4vdgup5x><dt data-astro-cid-4vdgup5x>Storage Detection</dt><dd data-pcs-bios-storage data-astro-cid-4vdgup5x>SSD Detected</dd></div></dl></section><section data-pcs-bios-page="cpu_configuration" aria-label="CPU Configuration" hidden data-astro-cid-4vdgup5x><h3 data-astro-cid-4vdgup5x>CPU Configuration</h3><label for="pcs-bios-cores" data-astro-cid-4vdgup5x>Active Processor Cores</label><select id="pcs-bios-cores" data-pcs-bios-cores data-astro-cid-4vdgup5x><option value="all" data-astro-cid-4vdgup5x>All</option><option value="1" data-astro-cid-4vdgup5x>1</option><option value="2" data-astro-cid-4vdgup5x>2</option><option value="4" data-astro-cid-4vdgup5x>4</option></select><label for="pcs-bios-virtualization" data-astro-cid-4vdgup5x>Virtualization Technology</label><select id="pcs-bios-virtualization" data-pcs-bios-virtualization data-astro-cid-4vdgup5x><option value="enabled" data-astro-cid-4vdgup5x>Enabled</option><option value="disabled" data-astro-cid-4vdgup5x>Disabled</option></select><p class="pcs-bios-helper" data-astro-cid-4vdgup5x>Perubahan berlaku setelah Save Changes &amp; Exit.</p></section><section data-pcs-bios-page="boot" aria-label="Boot Configuration" hidden data-astro-cid-4vdgup5x><h3 data-astro-cid-4vdgup5x>Boot Configuration</h3><label for="pcs-bios-boot" data-astro-cid-4vdgup5x>Boot Option #1</label><select id="pcs-bios-boot" data-pcs-bios-boot data-astro-cid-4vdgup5x><option value="network" data-astro-cid-4vdgup5x>Network Boot (PXE)</option><option value="windows_boot_manager" data-astro-cid-4vdgup5x>Windows Boot Manager (SSD)</option><option value="usb" data-astro-cid-4vdgup5x>USB Drive</option></select><p class="pcs-bios-helper" data-astro-cid-4vdgup5x>Konfigurasi yang diubah baru berlaku setelah Save Changes &amp; Exit.</p></section><section data-pcs-bios-page="save_exit" aria-label="Save &amp; Exit" hidden data-astro-cid-4vdgup5x><h3 data-astro-cid-4vdgup5x>Save &amp; Exit</h3><p data-astro-cid-4vdgup5x>Anda dapat menyimpan atau membatalkan perubahan konfigurasi BIOS.</p><div class="pcs-bios-exit-actions" data-astro-cid-4vdgup5x><button type="button" data-pcs-bios-exit="save" data-astro-cid-4vdgup5x>Save Changes &amp; Exit</button><button type="button" data-pcs-bios-exit="discard" data-astro-cid-4vdgup5x>Discard Changes &amp; Exit</button></div></section></div><footer class="pcs-bios-footer" data-astro-cid-4vdgup5x>Simulasi BIOS untuk latihan. Pengaturan hanya memengaruhi PC virtual.</footer></section><section class="pcs-windows" data-pcs-windows-view aria-label="Windows Desktop" hidden data-astro-cid-iufplb6j><div class="pcs-win-workspace" data-astro-cid-iufplb6j><section class="pcs-win-desktop" data-pcs-windows-page="desktop" aria-label="Windows Desktop" data-astro-cid-iufplb6j><button type="button" class="pcs-win-desktop-shortcut" data-pcs-windows-nav="control_panel" data-astro-cid-iufplb6j><span class="pcs-win-shortcut-icon" aria-hidden="true" data-astro-cid-iufplb6j><svg viewBox="0 0 48 48" fill="none" focusable="false" data-astro-cid-iufplb6j><rect x="7" y="9" width="34" height="27" rx="2" fill="#eaf3fc" stroke="#24507f" stroke-width="2" data-astro-cid-iufplb6j></rect><rect x="12" y="14" width="24" height="7" rx="1" fill="#4aa3e8" data-astro-cid-iufplb6j></rect><circle cx="17" cy="28" r="3" fill="#2780c7" data-astro-cid-iufplb6j></circle><path d="M24 28h11M24 32h9" stroke="#6e95b4" stroke-width="2" stroke-linecap="round" data-astro-cid-iufplb6j></path><path d="M16 39h16" stroke="#d6e9fb" stroke-width="3" stroke-linecap="round" data-astro-cid-iufplb6j></path></svg></span><span data-astro-cid-iufplb6j>Control Panel</span></button></section><section class="pcs-win-window pcs-win-control-panel" data-pcs-windows-page="control_panel" aria-label="Control Panel" hidden data-astro-cid-iufplb6j><header class="pcs-win-titlebar" data-astro-cid-iufplb6j><span class="pcs-win-title" data-astro-cid-iufplb6j><span aria-hidden="true" data-astro-cid-iufplb6j>⚙</span> Control Panel</span><button type="button" class="pcs-win-window-close" data-pcs-windows-nav="desktop" aria-label="Tutup Control Panel" title="Tutup Control Panel" data-astro-cid-iufplb6j>×</button></header><div class="pcs-win-toolbar" data-astro-cid-iufplb6j>Control Panel <span aria-hidden="true" data-astro-cid-iufplb6j>›</span> All Control Panel Items</div><div class="pcs-win-window-content" data-astro-cid-iufplb6j><div class="pcs-win-control-grid" data-astro-cid-iufplb6j><button type="button" class="pcs-win-control-tile" data-pcs-windows-nav="network_connections" data-astro-cid-iufplb6j><span class="pcs-win-feature-icon" aria-hidden="true" data-astro-cid-iufplb6j>🌐</span><strong data-astro-cid-iufplb6j>Network and Internet</strong></button><button type="button" class="pcs-win-control-tile" data-pcs-windows-nav="devices_printers" data-astro-cid-iufplb6j><span class="pcs-win-feature-icon" aria-hidden="true" data-astro-cid-iufplb6j>🖨</span><strong data-astro-cid-iufplb6j>Devices and Printers</strong></button></div></div></section><section class="pcs-win-window pcs-win-network" data-pcs-windows-page="network_connections" aria-label="Network Connections" hidden data-astro-cid-iufplb6j><header class="pcs-win-titlebar" data-astro-cid-iufplb6j><span class="pcs-win-title" data-astro-cid-iufplb6j><span aria-hidden="true" data-astro-cid-iufplb6j>🌐</span> Network Connections</span><button type="button" class="pcs-win-window-close" data-pcs-windows-nav="control_panel" aria-label="Tutup Network Connections" title="Tutup jendela" data-astro-cid-iufplb6j>×</button></header><div class="pcs-win-toolbar" data-astro-cid-iufplb6j>Control Panel <span aria-hidden="true" data-astro-cid-iufplb6j>›</span> Network and Internet <span aria-hidden="true" data-astro-cid-iufplb6j>›</span> Network Connections</div><div class="pcs-win-window-content" data-astro-cid-iufplb6j><p class="pcs-win-section-heading" data-astro-cid-iufplb6j>Network adapters</p><div class="pcs-win-adapter-list" data-astro-cid-iufplb6j><button type="button" class="pcs-win-adapter" data-pcs-windows-adapter-open="ethernet" data-astro-cid-iufplb6j><span class="pcs-win-adapter-symbol" aria-hidden="true" data-astro-cid-iufplb6j>🖧</span><span class="pcs-win-adapter-details" data-astro-cid-iufplb6j><strong data-astro-cid-iufplb6j>Ethernet (Network cable)</strong><span data-pcs-windows-adapter-status data-astro-cid-iufplb6j>Disabled</span></span></button><button type="button" class="pcs-win-adapter" data-pcs-windows-adapter-open="host_only" data-astro-cid-iufplb6j><span class="pcs-win-adapter-symbol" aria-hidden="true" data-astro-cid-iufplb6j>🖧</span><span class="pcs-win-adapter-details" data-astro-cid-iufplb6j><strong data-astro-cid-iufplb6j>Ethernet 2</strong><span data-astro-cid-iufplb6j>Enabled</span><small data-astro-cid-iufplb6j>VirtualBox Host-Only Ethernet Adapter</small></span></button></div></div></section><section class="pcs-win-window pcs-win-printers" data-pcs-windows-page="devices_printers" aria-label="Devices and Printers" hidden data-astro-cid-iufplb6j><header class="pcs-win-titlebar" data-astro-cid-iufplb6j><span class="pcs-win-title" data-astro-cid-iufplb6j><span aria-hidden="true" data-astro-cid-iufplb6j>🖨</span> Devices and Printers</span><button type="button" class="pcs-win-window-close" data-pcs-windows-nav="control_panel" aria-label="Tutup Devices and Printers" title="Tutup jendela" data-astro-cid-iufplb6j>×</button></header><div class="pcs-win-toolbar" data-astro-cid-iufplb6j>Control Panel <span aria-hidden="true" data-astro-cid-iufplb6j>›</span> Devices and Printers</div><div class="pcs-win-window-content" data-astro-cid-iufplb6j><p data-astro-cid-iufplb6j>Perangkat printer dapat diperiksa melalui menu ini. Pengaturan printer tidak diperlukan untuk PRAC-04.</p></div></section><!-- This dialog is presentation state only. Enable and Verify call the Windows runtime. --><div class="pcs-win-dialog-layer" data-pcs-windows-status-window hidden data-astro-cid-iufplb6j><section class="pcs-win-status-dialog" role="dialog" aria-modal="true" aria-labelledby="pcs-win-status-title" data-astro-cid-iufplb6j><header class="pcs-win-titlebar" data-astro-cid-iufplb6j><strong class="pcs-win-title" id="pcs-win-status-title" data-pcs-windows-status-title data-astro-cid-iufplb6j>Ethernet Status</strong><button type="button" class="pcs-win-window-close" data-pcs-windows-status-close aria-label="Tutup Ethernet Status" title="Tutup jendela" data-astro-cid-iufplb6j>×</button></header><div class="pcs-win-status-content" data-astro-cid-iufplb6j><div class="pcs-win-status-tab" data-astro-cid-iufplb6j>General</div><fieldset class="pcs-win-status-fieldset" data-astro-cid-iufplb6j><legend data-astro-cid-iufplb6j>Connection</legend><dl data-astro-cid-iufplb6j><div data-astro-cid-iufplb6j><dt data-astro-cid-iufplb6j>IPv4 Connectivity</dt><dd data-pcs-windows-ipv4 data-astro-cid-iufplb6j>No network access</dd></div><div data-astro-cid-iufplb6j><dt data-astro-cid-iufplb6j>IPv6 Connectivity</dt><dd data-pcs-windows-ipv6 data-astro-cid-iufplb6j>No network access</dd></div><div data-astro-cid-iufplb6j><dt data-astro-cid-iufplb6j>Media State</dt><dd data-pcs-windows-media-state data-astro-cid-iufplb6j>Disabled</dd></div><div data-astro-cid-iufplb6j><dt data-astro-cid-iufplb6j>Duration</dt><dd data-astro-cid-iufplb6j>—</dd></div><div data-astro-cid-iufplb6j><dt data-astro-cid-iufplb6j>Speed</dt><dd data-pcs-windows-speed data-astro-cid-iufplb6j>—</dd></div></dl></fieldset><fieldset class="pcs-win-status-fieldset pcs-win-activity" data-astro-cid-iufplb6j><legend data-astro-cid-iufplb6j>Activity</legend><div class="pcs-win-activity-visual" aria-hidden="true" data-astro-cid-iufplb6j>⇧ <span data-astro-cid-iufplb6j>🖥</span> ⇩</div><dl data-astro-cid-iufplb6j><div data-astro-cid-iufplb6j><dt data-astro-cid-iufplb6j>Sent</dt><dd data-astro-cid-iufplb6j>—</dd></div><div data-astro-cid-iufplb6j><dt data-astro-cid-iufplb6j>Received</dt><dd data-astro-cid-iufplb6j>—</dd></div></dl></fieldset><p class="pcs-win-verification-message" data-pcs-windows-verification-status role="status" aria-live="polite" data-astro-cid-iufplb6j>Koneksi belum diverifikasi.</p><div class="pcs-win-status-actions" data-pcs-windows-primary-actions data-astro-cid-iufplb6j><button type="button" data-pcs-windows-adapter-toggle data-astro-cid-iufplb6j>Enable</button><button type="button" class="pcs-win-verify" data-pcs-windows-verify data-astro-cid-iufplb6j>Verify Connection</button></div><p class="pcs-win-host-note" data-pcs-windows-host-note hidden data-astro-cid-iufplb6j>Adapter VirtualBox Host-Only digunakan untuk jaringan virtual lokal. Pengaturannya tidak diperlukan untuk kasus ini.</p><div class="pcs-win-dialog-close-row" data-astro-cid-iufplb6j><button type="button" data-pcs-windows-status-close data-astro-cid-iufplb6j>Close</button></div></div></section></div></div><footer class="pcs-win-taskbar" data-astro-cid-iufplb6j><span class="pcs-win-windows-mark" role="img" aria-label="Windows" data-astro-cid-iufplb6j><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true" focusable="false" data-astro-cid-iufplb6j><path d="M3 6l15-2v15H3V6Zm18-2L37 2v17H21V4ZM3 22h15v15L3 35V22Zm18 0h16v17l-16-2V22Z" data-astro-cid-iufplb6j></path></svg></span><span class="pcs-win-taskbar-spacer" aria-hidden="true" data-astro-cid-iufplb6j></span><button type="button" class="pcs-win-logoff" data-pcs-windows-logoff data-astro-cid-iufplb6j>Log Off (kembali ke Eksterior)</button></footer></section></div><div data-pcs-scene-panel="interior" hidden data-astro-cid-kajucpkh><section class="interior-scene" data-pcs-interior aria-label="Tampilan bagian dalam komputer" data-astro-cid-mrufe6yl><div class="interior-stage" data-astro-cid-mrufe6yl><img src="/_astro/pc-interior-base.BEJ32eSA.webp" width="863" height="512" alt="Bagian dalam casing PC dengan motherboard, satu modul RAM pada slot DIMM, GPU, PSU, dan SSD." decoding="async" loading="eager" data-astro-cid-mrufe6yl><!-- All visible badges use one style. The artwork's old icons are covered
-         by opaque HTML labels; hotspots and their hitboxes are unchanged. --><div class="hotspot-badges" aria-hidden="true" data-astro-cid-mrufe6yl><span class="hotspot-badge" style="left:16.3%;top:5.5%;width:11.8%;height:10.9%;" data-astro-cid-mrufe6yl>PSU</span><span class="hotspot-badge" style="left:24.35%;top:50%;width:19.7%;height:10.6%;" data-astro-cid-mrufe6yl>Motherboard</span><span class="hotspot-badge" style="left:66.1%;top:35.9%;width:20.5%;height:11.2%;" data-astro-cid-mrufe6yl>RAM (DIMM)</span><span class="hotspot-badge" style="left:23%;top:75.4%;width:12.6%;height:11.5%;" data-astro-cid-mrufe6yl>GPU</span><span class="hotspot-badge" style="left:78.3%;top:75%;width:12.8%;height:11.7%;" data-astro-cid-mrufe6yl>SSD</span><span class="hotspot-badge" style="left:39.5%;top:29.5%;width:15.2%;height:12%;" data-astro-cid-mrufe6yl>CPU Cooler</span><span class="hotspot-badge" style="left:59.9%;top:60.6%;width:19.2%;height:8.3%;" data-astro-cid-mrufe6yl>Pengunci DIMM</span></div><div class="hotspot-layer" aria-label="Hotspot komponen PC" data-astro-cid-mrufe6yl><button type="button" class="hotspot" data-interior-hotspot="psu" data-hotspot-label="PSU" data-hotspot-description="Power Supply Unit (PSU) mengubah listrik AC menjadi tegangan DC yang digunakan komponen-komponen komputer." aria-label="Pilih PSU" aria-pressed="false" title="Pilih PSU" style="left:16.1%;top:6.1%;width:11.6%;height:9.4%;" data-astro-cid-mrufe6yl><span class="screen-reader-only" data-astro-cid-mrufe6yl>PSU</span></button><button type="button" class="hotspot" data-interior-hotspot="motherboard" data-hotspot-label="Motherboard" data-hotspot-description="Motherboard adalah papan sirkuit utama yang menghubungkan prosesor, RAM, penyimpanan, dan perangkat lain agar dapat saling berkomunikasi." aria-label="Pilih Motherboard" aria-pressed="false" title="Pilih Motherboard" style="left:24.1%;top:50.7%;width:19.5%;height:9.5%;" data-astro-cid-mrufe6yl><span class="screen-reader-only" data-astro-cid-mrufe6yl>Motherboard</span></button><button type="button" class="hotspot" data-interior-hotspot="cpu_cooler" data-hotspot-label="CPU Cooler" data-hotspot-description="CPU Cooler membuang panas dari prosesor menggunakan heatsink dan kipas. Thermal paste membantu perpindahan panas dari CPU ke heatsink." aria-label="Pilih CPU Cooler" aria-pressed="false" title="Pilih CPU Cooler" style="left:39.5%;top:29.5%;width:15.2%;height:12%;" data-astro-cid-mrufe6yl><span class="screen-reader-only" data-astro-cid-mrufe6yl>CPU Cooler</span></button><button type="button" class="hotspot" data-interior-hotspot="ram" data-hotspot-label="RAM (DIMM)" data-hotspot-description="Random Access Memory (RAM) menyimpan data dan instruksi yang sedang digunakan sementara oleh prosesor. Modul RAM dipasang pada slot DIMM di motherboard." aria-label="Pilih RAM (DIMM)" aria-pressed="false" title="Pilih RAM (DIMM)" style="left:62.6%;top:35.1%;width:22.5%;height:11.8%;" data-astro-cid-mrufe6yl><span class="screen-reader-only" data-astro-cid-mrufe6yl>RAM (DIMM)</span></button><button type="button" class="hotspot" data-interior-hotspot="gpu" data-hotspot-label="GPU" data-hotspot-description="Graphics Processing Unit (GPU) mengolah data grafis dan menghasilkan tampilan gambar yang dikirim ke monitor." aria-label="Pilih GPU" aria-pressed="false" title="Pilih GPU" style="left:23.4%;top:74.4%;width:12.4%;height:10%;" data-astro-cid-mrufe6yl><span class="screen-reader-only" data-astro-cid-mrufe6yl>GPU</span></button><button type="button" class="hotspot" data-interior-hotspot="ssd" data-hotspot-label="SSD" data-hotspot-description="Solid-State Drive (SSD) menyimpan sistem operasi, aplikasi, dan berkas secara permanen menggunakan memori flash." aria-label="Pilih SSD" aria-pressed="false" title="Pilih SSD" style="left:74.5%;top:73.9%;width:15.1%;height:11.1%;" data-astro-cid-mrufe6yl><span class="screen-reader-only" data-astro-cid-mrufe6yl>SSD</span></button><button type="button" class="hotspot hotspot-latch" data-interior-hotspot="dimm_latch" data-hotspot-label="Pengunci DIMM" data-hotspot-description="Pengunci DIMM adalah mekanisme pada ujung slot RAM yang membantu menahan modul memori secara mekanis saat terpasang." aria-label="Pilih Pengunci DIMM" aria-pressed="false" title="Pilih Pengunci DIMM" style="left:59.9%;top:60.6%;width:19.2%;height:8.3%;" data-astro-cid-mrufe6yl><span class="screen-reader-only" data-astro-cid-mrufe6yl>Pengunci DIMM</span></button></div></div><div class="component-chooser" aria-label="Daftar komponen interior" data-astro-cid-mrufe6yl><button type="button" data-interior-hotspot="psu" data-hotspot-label="PSU" data-hotspot-description="Power Supply Unit (PSU) mengubah listrik AC menjadi tegangan DC yang digunakan komponen-komponen komputer." aria-pressed="false" data-astro-cid-mrufe6yl>PSU</button><button type="button" data-interior-hotspot="motherboard" data-hotspot-label="Motherboard" data-hotspot-description="Motherboard adalah papan sirkuit utama yang menghubungkan prosesor, RAM, penyimpanan, dan perangkat lain agar dapat saling berkomunikasi." aria-pressed="false" data-astro-cid-mrufe6yl>Motherboard</button><button type="button" data-interior-hotspot="cpu_cooler" data-hotspot-label="CPU Cooler" data-hotspot-description="CPU Cooler membuang panas dari prosesor menggunakan heatsink dan kipas. Thermal paste membantu perpindahan panas dari CPU ke heatsink." aria-pressed="false" data-astro-cid-mrufe6yl>CPU Cooler</button><button type="button" data-interior-hotspot="ram" data-hotspot-label="RAM (DIMM)" data-hotspot-description="Random Access Memory (RAM) menyimpan data dan instruksi yang sedang digunakan sementara oleh prosesor. Modul RAM dipasang pada slot DIMM di motherboard." aria-pressed="false" data-astro-cid-mrufe6yl>RAM (DIMM)</button><button type="button" data-interior-hotspot="gpu" data-hotspot-label="GPU" data-hotspot-description="Graphics Processing Unit (GPU) mengolah data grafis dan menghasilkan tampilan gambar yang dikirim ke monitor." aria-pressed="false" data-astro-cid-mrufe6yl>GPU</button><button type="button" data-interior-hotspot="ssd" data-hotspot-label="SSD" data-hotspot-description="Solid-State Drive (SSD) menyimpan sistem operasi, aplikasi, dan berkas secara permanen menggunakan memori flash." aria-pressed="false" data-astro-cid-mrufe6yl>SSD</button><button type="button" data-interior-hotspot="dimm_latch" data-hotspot-label="Pengunci DIMM" data-hotspot-description="Pengunci DIMM adalah mekanisme pada ujung slot RAM yang membantu menahan modul memori secara mekanis saat terpasang." aria-pressed="false" data-astro-cid-mrufe6yl>Pengunci DIMM</button></div><div class="component-detail" aria-live="polite" aria-atomic="true" data-astro-cid-mrufe6yl><strong data-selected-label data-astro-cid-mrufe6yl>Belum ada komponen dipilih</strong><p data-selected-description data-astro-cid-mrufe6yl>Pilih komponen pada gambar atau daftar untuk mempelajari fungsi dan perannya dalam komputer.</p></div></section><script type="module" src="/scripts/pc-interior-scene.js"></script></div><div data-pcs-scene-panel="rear" hidden data-astro-cid-kajucpkh><section class="rear-scene" data-pcs-rear aria-label="Visual panel belakang PC" data-astro-cid-3hcph33i><div class="rear-stage" data-astro-cid-3hcph33i><img src="/_astro/pc-rear-base.Bq8vV4l2.webp" width="863" height="512" alt="Ilustrasi tampak belakang tower PC dengan soket PSU, panel I/O motherboard, kipas belakang, dan slot kartu ekspansi." loading="lazy" decoding="async" data-astro-cid-3hcph33i><div class="rear-hotspot-layer" aria-label="Area komponen rear panel" data-astro-cid-3hcph33i><button type="button" class="rear-hotspot" data-rear-hotspot="psu_inlet" data-hotspot-label="Input daya PSU" data-hotspot-description="Input daya PSU merupakan soket untuk menghubungkan kabel listrik AC dari sumber daya ke power supply komputer." aria-label="Pilih Input daya PSU" aria-pressed="false" title="Pilih Input daya PSU" style="left:38.4%;top:12.5%;width:8%;height:16%;" data-astro-cid-3hcph33i><span class="screen-reader-only" data-astro-cid-3hcph33i>Input daya PSU</span></button><button type="button" class="rear-hotspot" data-rear-hotspot="motherboard_io" data-hotspot-label="Port I/O motherboard" data-hotspot-description="Port I/O motherboard menghubungkan komputer dengan perangkat eksternal, seperti USB, jaringan Ethernet, audio, dan beberapa jenis keluaran video." aria-label="Pilih Port I/O motherboard" aria-pressed="false" title="Pilih Port I/O motherboard" style="left:38%;top:34%;width:8%;height:35%;" data-astro-cid-3hcph33i><span class="screen-reader-only" data-astro-cid-3hcph33i>Port I/O motherboard</span></button><button type="button" class="rear-hotspot" data-rear-hotspot="rear_fan" data-hotspot-label="Ventilasi belakang" data-hotspot-description="Ventilasi belakang menyediakan jalur aliran udara agar panas dari komponen di dalam casing dapat dibuang ke luar." aria-label="Pilih Ventilasi belakang" aria-pressed="false" title="Pilih Ventilasi belakang" style="left:47.8%;top:35.5%;width:15.3%;height:28%;" data-astro-cid-3hcph33i><span class="screen-reader-only" data-astro-cid-3hcph33i>Ventilasi belakang</span></button><button type="button" class="rear-hotspot" data-rear-hotspot="video_connector" data-hotspot-label="Area kabel video" data-hotspot-description="Area kabel video menyediakan konektor tampilan, seperti HDMI atau DisplayPort, untuk menghubungkan keluaran grafis PC ke monitor." aria-label="Pilih Area kabel video" aria-pressed="false" title="Pilih Area kabel video" style="left:38.1%;top:72.5%;width:22%;height:13%;" data-astro-cid-3hcph33i><span class="screen-reader-only" data-astro-cid-3hcph33i>Area kabel video</span></button></div></div><div class="rear-chooser" aria-label="Daftar area rear panel" data-astro-cid-3hcph33i><button type="button" data-rear-hotspot="psu_inlet" data-hotspot-label="Input daya PSU" data-hotspot-description="Input daya PSU merupakan soket untuk menghubungkan kabel listrik AC dari sumber daya ke power supply komputer." aria-pressed="false" data-astro-cid-3hcph33i>Input daya PSU</button><button type="button" data-rear-hotspot="motherboard_io" data-hotspot-label="Port I/O motherboard" data-hotspot-description="Port I/O motherboard menghubungkan komputer dengan perangkat eksternal, seperti USB, jaringan Ethernet, audio, dan beberapa jenis keluaran video." aria-pressed="false" data-astro-cid-3hcph33i>Port I/O motherboard</button><button type="button" data-rear-hotspot="rear_fan" data-hotspot-label="Ventilasi belakang" data-hotspot-description="Ventilasi belakang menyediakan jalur aliran udara agar panas dari komponen di dalam casing dapat dibuang ke luar." aria-pressed="false" data-astro-cid-3hcph33i>Ventilasi belakang</button><button type="button" data-rear-hotspot="video_connector" data-hotspot-label="Area kabel video" data-hotspot-description="Area kabel video menyediakan konektor tampilan, seperti HDMI atau DisplayPort, untuk menghubungkan keluaran grafis PC ke monitor." aria-pressed="false" data-astro-cid-3hcph33i>Area kabel video</button></div><div class="rear-detail" aria-live="polite" aria-atomic="true" data-astro-cid-3hcph33i><strong data-rear-label data-astro-cid-3hcph33i>Belum ada komponen dipilih</strong><p data-rear-description data-astro-cid-3hcph33i>Pilih komponen pada gambar atau daftar untuk mempelajari fungsi dan perannya dalam komputer.</p></div></section><script type="module" src="/scripts/pc-rear-scene.js"></script></div></div></div></section><section class="pcs-visual-hints" data-pcs-practice-hint-panel aria-label="Hint latihan" hidden data-astro-cid-hxmohbja><h3 data-astro-cid-hxmohbja>Hint bertingkat</h3><p data-astro-cid-hxmohbja>Gunakan bantuan bertingkat jika diperlukan.</p><button type="button" class="pcs-hint-action" data-pcs-practice-hint hidden data-astro-cid-hxmohbja>Buka Hint 1</button><ol class="pcs-practice-hints" data-pcs-practice-hints aria-label="Hint yang telah dibuka" data-astro-cid-hxmohbja></ol></section></section><aside class="pcs-panel pcs-interaction-panel" aria-labelledby="pcs-interaction-heading" data-astro-cid-hxmohbja><div class="pcs-panel-header" data-astro-cid-hxmohbja><div data-astro-cid-hxmohbja><p class="pcs-label" data-astro-cid-hxmohbja>Troubleshooting</p><h2 id="pcs-interaction-heading" data-astro-cid-hxmohbja>Panel Interaksi</h2></div></div><section class="action-workbench" data-pcs-action-panel aria-label="Panel tindakan simulasi lokal" data-astro-cid-fagqceyh><section class="pcs-power-controls" role="group" aria-label="Kontrol Cepat (Daya dan Casing)" data-astro-cid-5m4gsddo><div class="pcs-control-heading" data-astro-cid-5m4gsddo><strong data-astro-cid-5m4gsddo>Kontrol Cepat (Daya dan Casing)</strong><span data-pcs-demo-summary data-astro-cid-5m4gsddo>PC ON · AC terhubung · Casing tertutup</span></div><div class="pcs-power-actions" data-astro-cid-5m4gsddo><button type="button" data-pcs-preview-control="power" data-astro-cid-5m4gsddo><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-astro-cid-5m4gsddo><path d="M12 3v9" data-astro-cid-5m4gsddo></path><path d="M7 6a8 8 0 1 0 10 0" data-astro-cid-5m4gsddo></path></svg><span data-pcs-control-label data-astro-cid-5m4gsddo>Matikan PC</span></button><button type="button" data-pcs-preview-control="ac" data-astro-cid-5m4gsddo><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-astro-cid-5m4gsddo><path d="M8 3v6M16 3v6M6 9h12v3a6 6 0 0 1-12 0V9ZM12 18v3" data-astro-cid-5m4gsddo></path></svg><span data-pcs-control-label data-astro-cid-5m4gsddo>Cabut AC</span></button><button type="button" data-pcs-preview-control="case" data-astro-cid-5m4gsddo><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-astro-cid-5m4gsddo><rect x="4" y="3" width="16" height="18" rx="2" data-astro-cid-5m4gsddo></rect><path d="M10 3v18M14 9h2" data-astro-cid-5m4gsddo></path></svg><span data-pcs-control-label data-astro-cid-5m4gsddo>Buka Casing</span></button><button type="button" data-pcs-preview-control="verify" data-astro-cid-5m4gsddo><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-astro-cid-5m4gsddo><circle cx="12" cy="12" r="9" data-astro-cid-5m4gsddo></circle><path d="m8 12 2.5 2.5L16 9" data-astro-cid-5m4gsddo></path></svg><span data-pcs-control-label data-astro-cid-5m4gsddo>Verifikasi Boot</span></button></div></section><section class="workbench-section pcs-component-actions" aria-labelledby="pcs-actions-heading" data-astro-cid-fagqceyh><h3 id="pcs-actions-heading" data-astro-cid-fagqceyh>Tindakan Sesuai Komponen</h3><div class="pcs-component-choice" aria-labelledby="pcs-selection-heading" data-astro-cid-fagqceyh><h4 id="pcs-selection-heading" data-astro-cid-fagqceyh>Komponen terpilih</h4><p class="selected-label is-empty" data-pcs-selected-label data-astro-cid-fagqceyh>Belum ada komponen yang dipilih.</p></div><label for="pcs-action-example" data-astro-cid-fagqceyh>Pilihan tindakan</label><select id="pcs-action-example" data-pcs-action-select disabled data-astro-cid-fagqceyh><option value="" data-astro-cid-fagqceyh>Pilih komponen terlebih dahulu</option></select><p class="action-readiness" data-pcs-action-status role="status" aria-live="polite" data-astro-cid-fagqceyh>Belum ada tindakan dipilih.</p><button class="demo-action" type="button" data-pcs-demo-action disabled data-astro-cid-fagqceyh>Jalankan tindakan</button></section><section class="workbench-section" aria-labelledby="pcs-diagnosis-heading" data-astro-cid-fagqceyh><h3 id="pcs-diagnosis-heading" data-astro-cid-fagqceyh>Diagnosis</h3><p class="muted-detail" data-astro-cid-fagqceyh>Pilih diagnosis berdasarkan hasil pemeriksaan. Feedback pembelajaran tersedia dalam Practice Mode, tanpa nilai akademik.</p><label for="pcs-diagnosis-option" data-astro-cid-fagqceyh>Pilihan diagnosis</label><select id="pcs-diagnosis-option" data-pcs-diagnosis-select data-astro-cid-fagqceyh><option value="" data-astro-cid-fagqceyh>-- Pilih diagnosis --</option><option value="DIA-01" data-astro-cid-fagqceyh>Kabel video monitor tidak terhubung dengan benar</option><option value="DIA-02" data-astro-cid-fagqceyh>GPU mengalami gangguan</option><option value="DIA-03" data-astro-cid-fagqceyh>RAM tidak terpasang sempurna</option><option value="DIA-04" data-astro-cid-fagqceyh>Suplai daya PSU ke komponen mengalami gangguan</option><option value="DIA-05" data-astro-cid-fagqceyh>Sumber input monitor tidak sesuai</option></select><button class="demo-action" data-pcs-submit-diagnosis type="button" disabled data-astro-cid-fagqceyh>Ajukan Diagnosis</button><p class="muted-detail" data-pcs-diagnosis-status role="status" aria-live="polite" data-astro-cid-fagqceyh>Belum ada diagnosis diajukan.</p></section></section></aside></div><section class="pcs-learning-diagnosis" aria-label="Feedback diagnosis Practice" data-pcs-learning-diagnosis role="status" aria-live="polite" hidden data-astro-cid-hxmohbja></section><section class="pcs-panel pcs-log-panel" aria-labelledby="pcs-log-heading" data-astro-cid-hxmohbja><div class="pcs-panel-header" data-astro-cid-hxmohbja><div data-astro-cid-hxmohbja><p class="pcs-label" data-astro-cid-hxmohbja>Activity &amp; evidence</p><h2 id="pcs-log-heading" data-astro-cid-hxmohbja>Diagnostic Log</h2></div><span class="pcs-panel-tag" data-pcs-event-count data-astro-cid-hxmohbja>0 Events</span></div><div class="pcs-demo-log" data-pcs-case-log data-astro-cid-kih27tkq><p class="notice" data-astro-cid-kih27tkq>Riwayat tindakan dan observasi simulasi lokal. Bukan audit atau nilai Class Quiz resmi.</p><p class="empty" data-pcs-log-empty data-astro-cid-kih27tkq>Belum ada tindakan. Memilih hotspot saja tidak membuat event atau evidence.</p><ol class="entries" data-pcs-log-entries aria-live="polite" aria-relevant="additions" data-astro-cid-kih27tkq></ol></div></section><section class="pcs-practice-finish-summary" data-pcs-practice-result aria-label="Pembahasan akhir Practice" tabindex="-1" hidden data-astro-cid-hxmohbja></section></div></section><script type="module" src="/_astro/index.astro_astro_type_script_index_0_lang.DwzDDqPB.js"></script></main><footer class="site-footer" data-astro-cid-jo6i4kqk><div class="container footer-inner" data-astro-cid-jo6i4kqk><p data-astro-cid-jo6i4kqk>© 2026 Sahirul Alam. All rights reserved.</p><p data-astro-cid-jo6i4kqk>Built with Astro.</p></div></footer><!-- Cloudflare Pages Analytics --><!-- Cloudflare Pages Analytics --></body></html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Simulasi interaktif troubleshooting perangkat keras PC untuk latihan dan asesmen." />
+  <title>PC Troubleshooting Simulator</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#main-content" class="brand">PC Troubleshooting Simulator</a>
+      <nav aria-label="Main navigation">
+        <a href="#main-content" aria-current="page">Learning Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="pcs-page" aria-labelledby="pcs-page-title">
+      <div class="container">
+        <nav class="pcs-breadcrumb" aria-label="Breadcrumb">
+          <a href="#main-content">Learning Tools</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">PC Troubleshooting Simulator</span>
+        </nav>
+
+        <header class="pcs-heading">
+          <div>
+            <p class="pcs-eyebrow">Learning Tools / Hardware</p>
+            <h1 id="pcs-page-title">PC Troubleshooting Simulator</h1>
+            <p class="pcs-intro">Hadapi simulasi troubleshooting bertingkat: analisis gejala, pemeriksaan terarah, tindakan sesuai SOP, dan verifikasi.</p>
+          </div>
+          <div class="pcs-mode-switch" role="group" aria-label="Mode simulator">
+            <button type="button" class="pcs-mode-button is-current" aria-pressed="true" disabled title="Mode latihan yang sedang ditampilkan">Practice Mode</button>
+            <button type="button" class="pcs-mode-button" aria-pressed="false" disabled title="Quiz Mode belum tersedia">Quiz Mode</button>
+          </div>
+        </header>
+
+        <section class="pcs-quick-guide" aria-labelledby="pcs-quick-guide-heading">
+          <div class="pcs-quick-guide-head">
+            <div class="pcs-quick-guide-title">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"></path>
+                <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 11h6"></path>
+              </svg>
+              <h2 id="pcs-quick-guide-heading">Panduan Singkat Simulator</h2>
+            </div>
+            <p>Kenali navigasi dan aturan keselamatan sebelum mencoba simulasi.</p>
+          </div>
+          <ol class="pcs-quick-guide-list">
+            <li>
+              <span class="pcs-quick-guide-number" aria-hidden="true">1</span>
+              <span>Gunakan tab <strong>Exterior</strong>, <strong>Interior</strong>, atau <strong>Rear Panel</strong> untuk melihat bagian PC.</span>
+            </li>
+            <li>
+              <span class="pcs-quick-guide-number" aria-hidden="true">2</span>
+              <span>Klik komponen pada gambar untuk melihat informasi dan tindakan yang tersedia.</span>
+            </li>
+            <li>
+              <span class="pcs-quick-guide-number" aria-hidden="true">3</span>
+              <span>Untuk membuka casing, matikan PC terlebih dahulu melalui kontrol daya dan casing.</span>
+            </li>
+            <li>
+              <span class="pcs-quick-guide-number" aria-hidden="true">4</span>
+              <span>Sebelum memeriksa komponen internal dan melakukan penanganan, putuskan sambungan listrik AC.</span>
+            </li>
+            <li>
+              <span class="pcs-quick-guide-number" aria-hidden="true">5</span>
+              <span>Ajukan diagnosis awal, lanjutkan pemeriksaan sebagai bukti, perbaiki dengan SOP, lalu verifikasi boot. Bukti wajib tetap diperlukan untuk menuntaskan challenge.</span>
+            </li>
+          </ol>
+        </section>
+
+        <section class="pcs-case-picker" aria-labelledby="pcs-case-picker-heading">
+          <div class="pcs-challenge-picker-heading">
+            <div>
+              <h2 id="pcs-case-picker-heading">Pilih Challenge</h2>
+              <p>Tantangan melatih penalaran gejala, pengumpulan bukti, perbaikan sesuai SOP, dan verifikasi. Progres tersimpan di browser ini.</p>
+            </div>
+            <span class="pcs-challenge-progress" data-pcs-challenge-progress>0/10 challenge selesai</span>
+          </div>
+          <div class="pcs-challenge-units">
+            <section class="pcs-challenge-unit" aria-labelledby="unit-1-heading">
+              <div class="pcs-challenge-unit-heading">
+                <h3 id="unit-1-heading">Unit 1 – Pengenalan dan Perakitan Komponen Komputer</h3>
+                <span>Activities: 4</span>
+              </div>
+              <div class="pcs-challenge-grid">
+                <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-01" aria-pressed="false">
+                  <span class="pcs-challenge-number">Challenge 01</span><strong>Investigasi PC Rakitan</strong>
+                  <span>Ajukan diagnosis dari gejala awal, kumpulkan bukti yang relevan, dan pulihkan sistem dengan SOP.</span>
+                  <small data-challenge-status>Belum selesai</small>
+                </button>
+                <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-02" aria-pressed="false">
+                  <span class="pcs-challenge-number">Challenge 02</span><strong>Investigasi Gejala Startup</strong>
+                  <span>Bandingkan indikasi POST dengan hasil pemeriksaan, lalu pilih perbaikan yang didukung bukti.</span>
+                  <small data-challenge-status>Belum selesai</small>
+                </button>
+                <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-03" aria-pressed="false">
+                  <span class="pcs-challenge-number">Challenge 03</span><strong>Investigasi Gangguan Tampilan</strong>
+                  <span>Bandingkan gejala monitor dengan hasil pemeriksaan, lakukan perbaikan yang sesuai, lalu validasi.</span>
+                  <small data-challenge-status>Belum selesai</small>
+                </button>
+                <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-04" aria-pressed="false">
+                  <span class="pcs-challenge-number">Challenge 04</span><strong>Investigasi Suhu dan Aliran Udara</strong>
+                  <span>Telusuri gejala pendinginan, periksa komponen terkait, lalu lakukan perbaikan dengan SOP.</span>
+                  <small data-challenge-status>Belum selesai</small>
+                </button>
+              </div>
+            </section>
+            <section class="pcs-challenge-unit" aria-labelledby="unit-2-heading">
+              <div class="pcs-challenge-unit-heading">
+                <h3 id="unit-2-heading">Unit 2 – Pengujian dan Konfigurasi BIOS</h3>
+                <span>Activities: 3</span>
+              </div>
+              <div class="pcs-challenge-grid">
+                <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-05" aria-pressed="false">
+                  <span class="pcs-challenge-number">Challenge 05</span><strong>Pemulihan Prioritas Boot</strong>
+                  <span>Diagnosis masalah target startup, perbaiki prioritas boot, lalu verifikasi boot.</span>
+                  <small data-challenge-status>Belum selesai</small>
+                </button>
+                <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-06" aria-pressed="false">
+                  <span class="pcs-challenge-number">Challenge 06</span><strong>Analisis Proses Startup</strong>
+                  <span>Kumpulkan bukti yang cukup untuk menetapkan diagnosis dan lakukan pemulihan dengan urutan aman.</span>
+                  <small data-challenge-status>Belum selesai</small>
+                </button>
+                <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-07" aria-pressed="false">
+                  <span class="pcs-challenge-number">Challenge 07</span><strong>Investigasi Fitur Mesin Virtual</strong>
+                  <span>Periksa konfigurasi sistem yang relevan dengan gejala dan validasi perubahan yang diperlukan.</span>
+                  <small data-challenge-status>Belum selesai</small>
+                </button>
+              </div>
+            </section>
+            <section class="pcs-challenge-unit" aria-labelledby="unit-3-heading">
+              <div class="pcs-challenge-unit-heading">
+                <h3 id="unit-3-heading">Unit 3 – Sistem Operasi dan Instalasi Windows</h3>
+                <span>Activities: 3</span>
+              </div>
+              <div class="pcs-challenge-grid">
+                <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-08" aria-pressed="false">
+                  <span class="pcs-challenge-number">Challenge 08</span><strong>Pemulihan Konektivitas</strong>
+                  <span>Gunakan bukti jaringan untuk memperbaiki konfigurasi, verifikasi konektivitas, lalu verifikasi boot.</span>
+                  <small data-challenge-status>Belum selesai</small>
+                </button>
+                <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-09" aria-pressed="false">
+                  <span class="pcs-challenge-number">Challenge 09</span><strong>Pemulihan Koneksi USB</strong>
+                  <span>Gunakan bukti I/O untuk memilih tindakan, pindahkan perangkat ke port berfungsi, lalu verifikasi boot.</span>
+                  <small data-challenge-status>Belum selesai</small>
+                </button>
+                <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-10" aria-pressed="false">
+                  <span class="pcs-challenge-number">Challenge 10</span><strong>Pemulihan Proses Startup</strong>
+                  <span>Ajukan diagnosis, ikuti alur pemulihan, lindungi partisi lain, lalu verifikasi hasil.</span>
+                  <small data-challenge-status>Belum selesai</small>
+                </button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="pcs-case-summary" aria-label="Informasi kasus">
+          <div>
+            <p class="pcs-label">Kasus Troubleshooting</p>
+            <h2 data-pcs-case-title>Komputer Menyala, tetapi Monitor Tidak Menampilkan Gambar</h2>
+            <div class="pcs-troubleshooting-state" data-pcs-troubleshooting-state role="status" aria-live="polite">
+              <strong data-pcs-troubleshooting-text>Status: Belum terselesaikan</strong>
+            </div>
+            <p data-pcs-case-description="PRAC-01">PC menyala dan kipas berputar, tetapi monitor menampilkan <strong>No Signal</strong>. Saat startup terdengar bunyi bip; sebelumnya komputer berfungsi normal.</p>
+            <p data-pcs-case-description="PRAC-02" hidden>PC menyala dan kipas berputar, tetapi monitor menampilkan <strong>No Signal</strong>. Sebelumnya komputer berfungsi normal.</p>
+            <p data-pcs-case-description="PRAC-03" hidden>PC menyala dan monitor berfungsi, tetapi saat startup muncul <strong>pesan kegagalan boot</strong> sehingga Windows tidak dapat dijalankan. Sebelumnya komputer berfungsi normal.</p>
+            <p data-pcs-case-description="PRAC-04" hidden>Komputer berhasil dinyalakan dan Windows dapat digunakan secara normal. Namun, komputer tidak dapat mengakses jaringan maupun internet. Ajukan diagnosis, perbaiki konfigurasi yang didukung bukti, verifikasi konektivitas, lalu verifikasi boot.</p>
+            <p data-pcs-case-description="PRAC-05" hidden>PC berfungsi normal untuk penggunaan biasa, tetapi aplikasi mesin virtual gagal memulai sebuah guest. Belum ada perubahan aplikasi yang dilaporkan.</p>
+            <p data-pcs-case-description="PRAC-06" hidden>PC menyala, tetapi startup berhenti sebelum mencapai desktop. Informasi sebelumnya tentang konfigurasi sistem tidak tersedia.</p>
+            <p data-pcs-case-description="PRAC-07" hidden>PC rakitan menyala, tetapi monitor belum menampilkan desktop. Riwayat dan indikator startup belum diperiksa.</p>
+            <p data-pcs-case-description="PRAC-08" hidden>PC berhasil melewati POST, tetapi Windows tidak terbuka. Belum ada hasil pemeriksaan hardware maupun konfigurasi startup.</p>
+            <p data-pcs-case-description="PRAC-10" hidden>PC pada meja servis dalam keadaan mati setelah pengguna melaporkan kenaikan suhu yang tidak biasa saat digunakan.</p>
+            <p data-pcs-case-description="PRAC-11" hidden>PC dapat boot dengan normal, tetapi sebuah perangkat USB tidak dikenali. Belum diketahui apakah gangguan berasal dari perangkat, koneksi, atau komputer.</p>
+            <p class="pcs-active-challenge" data-pcs-challenge-objective></p>
+          </div>
+          <div class="pcs-case-side">
+            <div class="pcs-case-meta" aria-label="Identitas tampilan latihan">
+              <span data-pcs-practice-display-id>PRAC-01</span>
+              <span>Practice Mode</span>
+            </div>
+            <section class="pcs-practice-controls" aria-label="Alur latihan">
+              <p class="pcs-practice-status" data-pcs-practice-status role="status" aria-live="polite">Latihan belum dimulai.</p>
+              <p class="pcs-score" data-pcs-score role="status" aria-live="polite">100/100 poin</p>
+              <div class="pcs-practice-buttons">
+                <button type="button" data-pcs-practice-start>Mulai Latihan</button>
+                <button type="button" data-pcs-practice-finish hidden>Akhiri Latihan</button>
+                <button type="button" data-pcs-practice-restart hidden>Ulangi Latihan</button>
+              </div>
+              <p class="pcs-practice-note" data-pcs-practice-note>Mulai latihan untuk menggunakan simulator. Tidak memerlukan identitas.</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="pcs-windows-installer" data-pcs-windows-installer aria-labelledby="pcs-installer-heading" hidden>
+          <div class="pcs-windows-installer-heading">
+            <div>
+              <p class="pcs-label">Challenge 10 · Sistem Operasi</p>
+              <h2 id="pcs-installer-heading">Simulasi Windows Setup</h2>
+            </div>
+            <span class="pcs-panel-tag">Latihan berpandu</span>
+          </div>
+          <p data-pcs-installer-step></p>
+          <p class="muted-detail" data-pcs-installer-context></p>
+          <label for="pcs-installer-select">Pilihan instalasi</label>
+          <select id="pcs-installer-select" data-pcs-installer-select>
+            <option value="">-- Pilih tindakan --</option>
+          </select>
+          <button type="button" class="demo-action" data-pcs-installer-next disabled>Lanjutkan</button>
+          <p class="muted-detail" data-pcs-installer-status role="status" aria-live="polite">Ikuti langkah instalasi Windows secara berurutan.</p>
+        </section>
+
+        <div class="pcs-workspace">
+          <section class="pcs-panel pcs-visual-panel" aria-labelledby="pcs-visual-heading">
+            <div class="pcs-panel-header">
+              <div>
+                <p class="pcs-label">Visual simulator</p>
+                <h2 id="pcs-visual-heading">PC Workspace</h2>
+              </div>
+              <button type="button" class="pcs-reset-scenario" data-pcs-preview-control="reset">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M4 9V4h5"></path>
+                  <path d="M4.8 9a8 8 0 1 1-.6 6"></path>
+                </svg>
+                <span data-pcs-control-label>Reset skenario</span>
+              </button>
+            </div>
+
+            <section class="pcs-views" data-pcs-view-stage aria-label="Navigasi tiga tampilan PC">
+              <div class="pcs-condition-feedback" aria-labelledby="pcs-condition-feedback-heading">
+                <strong id="pcs-condition-feedback-heading">Status Perubahan Kondisi PC</strong>
+                <p class="access-message" data-pcs-access-message role="status" aria-live="polite">Interior terkunci: casing tertutup. Matikan PC sebelum membuka casing.</p>
+              </div>
+
+              <div class="pcs-view-workspace">
+                <div class="pcs-view-tabs" role="group" aria-label="Pilih tampilan komputer">
+                  <button type="button" data-pcs-view-target="exterior" aria-pressed="true" class="is-active">Exterior</button>
+                  <button type="button" data-pcs-view-target="interior" aria-pressed="false">Interior <span data-pcs-lock-icon aria-hidden="true">🔒</span></button>
+                  <button type="button" data-pcs-view-target="rear" aria-pressed="false">Rear Panel</button>
+                </div>
+
+                <div class="pcs-view-content">
+                  <!-- EXTERIOR PANEL -->
+                  <div data-pcs-scene-panel="exterior">
+                    <div data-pcs-exterior-physical>
+                      <!-- State: ON + NO SIGNAL -->
+                      <div data-pcs-exterior-on>
+                        <div class="scene-card">
+                          <div class="scene-stage" role="group" aria-label="PC desktop dengan monitor, keyboard, dan mouse. Power ON. Monitor No Signal.">
+                            <img class="scene-base" src="./assets/pc-exterior-base.webp" width="838" height="495" loading="eager" decoding="async" alt="" />
+                            <img class="scene-base scene-case-open" data-pcs-exterior-case-open src="./assets/pc-exterior-case-open.webp" width="838" height="495" decoding="async" alt="" aria-hidden="true" hidden />
+                            <svg class="scene-overlay" viewBox="0 0 838 495" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                              <defs>
+                                <filter id="pc-led-glow-on" x="-90%" y="-90%" width="280%" height="280%">
+                                  <feGaussianBlur stdDeviation="4"></feGaussianBlur>
+                                </filter>
+                              </defs>
+                              <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+                                <rect x="215" y="158" width="230" height="96" rx="12" fill="#0b1529" fill-opacity="0.72" stroke="#869bb7" stroke-opacity="0.65"></rect>
+                                <rect x="314" y="172" width="32" height="22" rx="3" fill="none" stroke="#fff" stroke-width="2"></rect>
+                                <path d="M330 194v5m-11 0h22" stroke="#fff" stroke-width="2" stroke-linecap="round"></path>
+                                <text x="330" y="224" font-size="24" font-weight="700" fill="#fff">NO SIGNAL</text>
+                                <text x="330" y="242" font-size="12" fill="#cbd5e1">Check cable connection</text>
+                              </g>
+                              <g>
+                                <circle cx="761" cy="174" r="18" fill="#16a34a" opacity="0.5" filter="url(#pc-led-glow-on)"></circle>
+                                <circle cx="761" cy="174" r="12" fill="#14532d" stroke="#4ade80" stroke-width="2"></circle>
+                                <path d="M761 166v8 M755 170a9 9 0 1 0 12 0" stroke="#dcfce7" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+                              </g>
+                            </svg>
+                            <button type="button" class="scene-monitor-hotspot" data-exterior-hotspot="monitor" data-hotspot-label="Monitor" data-hotspot-description="Layar monitor dan status tampilan PC; memilihnya belum termasuk inspeksi." aria-label="Pilih Monitor (belum inspeksi)" title="Pilih Monitor" aria-pressed="false">
+                              <span class="monitor-hotspot-label" aria-hidden="true">Monitor</span>
+                            </button>
+                            <button type="button" class="scene-power-button" data-pcs-demo-power aria-label="Matikan PC" title="Matikan PC"></button>
+                          </div>
+                          <div class="scene-meta" aria-label="Status komputer">
+                            <div class="chips-primary">
+                              <span class="chip chip-on">Power: On</span>
+                              <span class="chip">Casing: <span data-pcs-casing-status>Tertutup</span></span>
+                              <span class="chip">Listrik AC: <span data-pcs-ac-status>Terhubung</span></span>
+                            </div>
+                            <div class="chips-monitor">
+                              <span class="chip chip-monitor">Monitor: <span data-pcs-monitor-status>No Signal</span></span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- State: ON + DESKTOP -->
+                      <div data-pcs-exterior-desktop hidden>
+                        <div class="scene-card">
+                          <div class="scene-stage" role="group" aria-label="PC desktop dengan monitor, keyboard, dan mouse. Power ON. Monitor Desktop.">
+                            <img class="scene-base" src="./assets/pc-exterior-base.webp" width="838" height="495" loading="eager" decoding="async" alt="" />
+                            <img class="scene-base scene-case-open" data-pcs-exterior-case-open src="./assets/pc-exterior-case-open.webp" width="838" height="495" decoding="async" alt="" aria-hidden="true" hidden />
+                            <svg class="scene-overlay" viewBox="0 0 838 495" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                              <defs>
+                                <linearGradient id="pc-desktop-wallpaper" x1="0" y1="0" x2="1" y2="1">
+                                  <stop offset="0%" stop-color="#1868bc"></stop>
+                                  <stop offset="100%" stop-color="#081b5f"></stop>
+                                </linearGradient>
+                                <filter id="pc-led-glow-desktop" x="-90%" y="-90%" width="280%" height="280%">
+                                  <feGaussianBlur stdDeviation="4"></feGaussianBlur>
+                                </filter>
+                              </defs>
+                              <g>
+                                <rect x="118" y="80" width="423" height="232" rx="2" fill="url(#pc-desktop-wallpaper)"></rect>
+                                <path d="M410 99L510 149L432 235L355 184Z" fill="#78baff" opacity="0.17"></path>
+                                <rect x="118" y="286" width="423" height="26" fill="#0f274b" opacity="0.92"></rect>
+                                <rect x="131" y="294" width="13" height="12" rx="2" fill="#e2e8f0"></rect>
+                                <rect x="149" y="294" width="13" height="12" rx="2" fill="#e2e8f0" opacity="0.7"></rect>
+                                <rect x="168" y="294" width="66" height="12" rx="4" fill="#e2e8f0" opacity="0.25"></rect>
+                                <rect x="135" y="99" width="28" height="31" rx="4" fill="#e2e8f0" opacity="0.85"></rect>
+                                <rect x="135" y="152" width="28" height="31" rx="4" fill="#e2e8f0" opacity="0.65"></rect>
+                              </g>
+                              <g>
+                                <circle cx="761" cy="174" r="18" fill="#16a34a" opacity="0.5" filter="url(#pc-led-glow-desktop)"></circle>
+                                <circle cx="761" cy="174" r="12" fill="#14532d" stroke="#4ade80" stroke-width="2"></circle>
+                                <path d="M761 166v8 M755 170a9 9 0 1 0 12 0" stroke="#dcfce7" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+                              </g>
+                            </svg>
+                            <button type="button" class="scene-monitor-hotspot" data-exterior-hotspot="monitor" data-hotspot-label="Monitor" data-hotspot-description="Layar monitor dan status tampilan PC; memilihnya belum termasuk inspeksi." aria-label="Pilih Monitor (belum inspeksi)" title="Pilih Monitor" aria-pressed="false">
+                              <span class="monitor-hotspot-label" aria-hidden="true">Monitor</span>
+                            </button>
+                            <button type="button" class="scene-power-button" data-pcs-demo-power aria-label="Matikan PC" title="Matikan PC"></button>
+                          </div>
+                          <div class="scene-meta" aria-label="Status komputer">
+                            <div class="chips-primary">
+                              <span class="chip chip-on">Power: On</span>
+                              <span class="chip">Casing: <span data-pcs-casing-status>Tertutup</span></span>
+                              <span class="chip">Listrik AC: <span data-pcs-ac-status>Terhubung</span></span>
+                            </div>
+                            <div class="chips-monitor">
+                              <span class="chip chip-monitor">Monitor: <span data-pcs-monitor-status>Desktop</span></span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- State: OFF + INACTIVE -->
+                      <div data-pcs-exterior-off hidden>
+                        <div class="scene-card">
+                          <div class="scene-stage" role="group" aria-label="PC desktop dengan monitor, keyboard, dan mouse. Power OFF. Monitor Inactive.">
+                            <img class="scene-base" src="./assets/pc-exterior-base.webp" width="838" height="495" loading="eager" decoding="async" alt="" />
+                            <img class="scene-base scene-case-open" data-pcs-exterior-case-open src="./assets/pc-exterior-case-open.webp" width="838" height="495" decoding="async" alt="" aria-hidden="true" hidden />
+                            <svg class="scene-overlay" viewBox="0 0 838 495" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                              <rect x="118" y="80" width="423" height="232" rx="2" fill="#090e19"></rect>
+                            </svg>
+                            <button type="button" class="scene-monitor-hotspot" data-exterior-hotspot="monitor" data-hotspot-label="Monitor" data-hotspot-description="Layar monitor dan status tampilan PC; memilihnya belum termasuk inspeksi." aria-label="Pilih Monitor (belum inspeksi)" title="Pilih Monitor" aria-pressed="false">
+                              <span class="monitor-hotspot-label" aria-hidden="true">Monitor</span>
+                            </button>
+                            <button type="button" class="scene-power-button" data-pcs-demo-power aria-label="Nyalakan PC" title="Nyalakan PC"></button>
+                          </div>
+                          <div class="scene-meta" aria-label="Status komputer">
+                            <div class="chips-primary">
+                              <span class="chip chip-off">Power: Off</span>
+                              <span class="chip">Casing: <span data-pcs-casing-status>Tertutup</span></span>
+                              <span class="chip">Listrik AC: <span data-pcs-ac-status>Terhubung</span></span>
+                            </div>
+                            <div class="chips-monitor">
+                              <span class="chip chip-monitor">Monitor: <span data-pcs-monitor-status>Inactive</span></span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- State: ON + BOOT ERROR -->
+                      <div data-pcs-exterior-boot-error hidden>
+                        <div class="scene-card">
+                          <div class="scene-stage" role="group" aria-label="PC desktop dengan monitor, keyboard, dan mouse. Power ON. Monitor Boot Error.">
+                            <img class="scene-base" src="./assets/pc-exterior-base.webp" width="838" height="495" loading="eager" decoding="async" alt="" />
+                            <img class="scene-base scene-case-open" data-pcs-exterior-case-open src="./assets/pc-exterior-case-open.webp" width="838" height="495" decoding="async" alt="" aria-hidden="true" hidden />
+                            <svg class="scene-overlay" viewBox="0 0 838 495" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                              <defs>
+                                <filter id="pc-led-glow-booterr" x="-90%" y="-90%" width="280%" height="280%">
+                                  <feGaussianBlur stdDeviation="4"></feGaussianBlur>
+                                </filter>
+                              </defs>
+                              <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+                                <rect x="118" y="80" width="423" height="232" rx="2" fill="#080e1d"></rect>
+                                <text x="330" y="157" font-size="20" font-weight="700" fill="#f8fafc">Boot Error</text>
+                                <text x="330" y="188" font-size="15" fill="#fde68a">Windows startup could not continue.</text>
+                                <text x="330" y="211" font-size="13" fill="#cbd5e1">Review the system and try again.</text>
+                              </g>
+                              <g>
+                                <circle cx="761" cy="174" r="18" fill="#16a34a" opacity="0.5" filter="url(#pc-led-glow-booterr)"></circle>
+                                <circle cx="761" cy="174" r="12" fill="#14532d" stroke="#4ade80" stroke-width="2"></circle>
+                                <path d="M761 166v8 M755 170a9 9 0 1 0 12 0" stroke="#dcfce7" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+                              </g>
+                            </svg>
+                            <button type="button" class="scene-monitor-hotspot" data-exterior-hotspot="monitor" data-hotspot-label="Monitor" data-hotspot-description="Layar monitor dan status tampilan PC; memilihnya belum termasuk inspeksi." aria-label="Pilih Monitor (belum inspeksi)" title="Pilih Monitor" aria-pressed="false">
+                              <span class="monitor-hotspot-label" aria-hidden="true">Monitor</span>
+                            </button>
+                            <button type="button" class="scene-power-button" data-pcs-demo-power aria-label="Matikan PC" title="Matikan PC"></button>
+                          </div>
+                          <div class="scene-meta" aria-label="Status komputer">
+                            <div class="chips-primary">
+                              <span class="chip chip-on">Power: On</span>
+                              <span class="chip">Casing: <span data-pcs-casing-status>Tertutup</span></span>
+                              <span class="chip">Listrik AC: <span data-pcs-ac-status>Terhubung</span></span>
+                            </div>
+                            <div class="chips-monitor">
+                              <span class="chip chip-monitor">Monitor: <span data-pcs-monitor-status>Boot Error</span></span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- BIOS SUBVIEW -->
+                    <section class="pcs-bios" data-pcs-bios-view aria-label="BIOS Setup Utility" hidden>
+                      <header class="pcs-bios-header">
+                        <strong>BIOS Setup Utility</strong>
+                        <span>UEFI • Simulasi</span>
+                      </header>
+                      <p class="pcs-bios-helper" data-pcs-bios-readonly-note hidden>Audit read-only: dropdown dapat dibuka untuk meninjau opsi, tetapi perubahan konfigurasi tidak diterapkan.</p>
+                      <div class="pcs-bios-tabs" role="group" aria-label="Menu BIOS">
+                        <button type="button" data-pcs-bios-tab-target="main" class="is-current" aria-pressed="true">Main</button>
+                        <button type="button" data-pcs-bios-tab-target="cpu_configuration" aria-pressed="false">CPU Configuration</button>
+                        <button type="button" data-pcs-bios-tab-target="boot" aria-pressed="false">Boot</button>
+                        <button type="button" data-pcs-bios-tab-target="save_exit" aria-pressed="false">Save &amp; Exit</button>
+                      </div>
+                      <div class="pcs-bios-body">
+                        <section data-pcs-bios-page="main" aria-label="Informasi sistem BIOS">
+                          <h3>System Information</h3>
+                          <dl class="pcs-bios-info">
+                            <div>
+                              <dt>System Mode</dt>
+                              <dd>UEFI</dd>
+                            </div>
+                            <div>
+                              <dt>Processor</dt>
+                              <dd data-pcs-bios-processor>4 Cores</dd>
+                            </div>
+                            <div>
+                              <dt>Installed Memory</dt>
+                              <dd data-pcs-bios-memory>8 GB</dd>
+                            </div>
+                            <div>
+                              <dt>Storage Detection</dt>
+                              <dd data-pcs-bios-storage>SSD Detected</dd>
+                            </div>
+                          </dl>
+                        </section>
+                        <section data-pcs-bios-page="cpu_configuration" aria-label="CPU Configuration" hidden>
+                          <h3>CPU Configuration</h3>
+                          <label for="pcs-bios-cores">Active Processor Cores</label>
+                          <select id="pcs-bios-cores" data-pcs-bios-cores>
+                            <option value="all">All</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="4">4</option>
+                          </select>
+                          <label for="pcs-bios-virtualization">Virtualization Technology</label>
+                          <select id="pcs-bios-virtualization" data-pcs-bios-virtualization>
+                            <option value="enabled">Enabled</option>
+                            <option value="disabled">Disabled</option>
+                          </select>
+                          <p class="pcs-bios-helper">Perubahan berlaku setelah Save Changes &amp; Exit.</p>
+                        </section>
+                        <section data-pcs-bios-page="boot" aria-label="Boot Configuration" hidden>
+                          <h3>Boot Configuration</h3>
+                          <label for="pcs-bios-boot">Boot Option #1</label>
+                          <select id="pcs-bios-boot" data-pcs-bios-boot>
+                            <option value="network">Network Boot (PXE)</option>
+                            <option value="windows_boot_manager">Windows Boot Manager (SSD)</option>
+                            <option value="usb">USB Drive</option>
+                          </select>
+                          <p class="pcs-bios-helper">Konfigurasi yang diubah baru berlaku setelah Save Changes &amp; Exit.</p>
+                        </section>
+                        <section data-pcs-bios-page="save_exit" aria-label="Save &amp; Exit" hidden>
+                          <h3>Save &amp; Exit</h3>
+                          <p>Anda dapat menyimpan atau membatalkan perubahan konfigurasi BIOS.</p>
+                          <div class="pcs-bios-exit-actions">
+                            <button type="button" data-pcs-bios-exit="save">Save Changes &amp; Exit</button>
+                            <button type="button" data-pcs-bios-exit="discard">Discard Changes &amp; Exit</button>
+                          </div>
+                        </section>
+                      </div>
+                      <footer class="pcs-bios-footer">Simulasi BIOS untuk latihan. Pengaturan hanya memengaruhi PC virtual.</footer>
+                    </section>
+
+                    <!-- WINDOWS SUBVIEW -->
+                    <section class="pcs-windows" data-pcs-windows-view aria-label="Windows Desktop" hidden>
+                      <div class="pcs-win-workspace">
+                        <section class="pcs-win-desktop" data-pcs-windows-page="desktop" aria-label="Windows Desktop">
+                          <button type="button" class="pcs-win-desktop-shortcut" data-pcs-windows-nav="control_panel">
+                            <span class="pcs-win-shortcut-icon" aria-hidden="true">
+                              <svg viewBox="0 0 48 48" fill="none" focusable="false">
+                                <rect x="7" y="9" width="34" height="27" rx="2" fill="#eaf3fc" stroke="#24507f" stroke-width="2"></rect>
+                                <rect x="12" y="14" width="24" height="7" rx="1" fill="#4aa3e8"></rect>
+                                <circle cx="17" cy="28" r="3" fill="#2780c7"></circle>
+                                <path d="M24 28h11M24 32h9" stroke="#6e95b4" stroke-width="2" stroke-linecap="round"></path>
+                                <path d="M16 39h16" stroke="#d6e9fb" stroke-width="3" stroke-linecap="round"></path>
+                              </svg>
+                            </span>
+                            <span>Control Panel</span>
+                          </button>
+                        </section>
+
+                        <section class="pcs-win-window pcs-win-control-panel" data-pcs-windows-page="control_panel" aria-label="Control Panel" hidden>
+                          <header class="pcs-win-titlebar">
+                            <span class="pcs-win-title"><span aria-hidden="true">⚙</span> Control Panel</span>
+                            <button type="button" class="pcs-win-window-close" data-pcs-windows-nav="desktop" aria-label="Tutup Control Panel" title="Tutup Control Panel">×</button>
+                          </header>
+                          <div class="pcs-win-toolbar">Control Panel <span aria-hidden="true">›</span> All Control Panel Items</div>
+                          <div class="pcs-win-window-content">
+                            <div class="pcs-win-control-grid">
+                              <button type="button" class="pcs-win-control-tile" data-pcs-windows-nav="network_connections">
+                                <span class="pcs-win-feature-icon" aria-hidden="true">🌐</span>
+                                <strong>Network and Internet</strong>
+                              </button>
+                              <button type="button" class="pcs-win-control-tile" data-pcs-windows-nav="devices_printers">
+                                <span class="pcs-win-feature-icon" aria-hidden="true">🖨</span>
+                                <strong>Devices and Printers</strong>
+                              </button>
+                            </div>
+                          </div>
+                        </section>
+
+                        <section class="pcs-win-window pcs-win-network" data-pcs-windows-page="network_connections" aria-label="Network Connections" hidden>
+                          <header class="pcs-win-titlebar">
+                            <span class="pcs-win-title"><span aria-hidden="true">🌐</span> Network Connections</span>
+                            <button type="button" class="pcs-win-window-close" data-pcs-windows-nav="control_panel" aria-label="Tutup Network Connections" title="Tutup jendela">×</button>
+                          </header>
+                          <div class="pcs-win-toolbar">Control Panel <span aria-hidden="true">›</span> Network and Internet <span aria-hidden="true">›</span> Network Connections</div>
+                          <div class="pcs-win-window-content">
+                            <p class="pcs-win-section-heading">Network adapters</p>
+                            <div class="pcs-win-adapter-list">
+                              <button type="button" class="pcs-win-adapter" data-pcs-windows-adapter-open="ethernet">
+                                <span class="pcs-win-adapter-symbol" aria-hidden="true">🖧</span>
+                                <span class="pcs-win-adapter-details">
+                                  <strong>Ethernet (Network cable)</strong>
+                                  <span data-pcs-windows-adapter-status>Disabled</span>
+                                </span>
+                              </button>
+                              <button type="button" class="pcs-win-adapter" data-pcs-windows-adapter-open="host_only">
+                                <span class="pcs-win-adapter-symbol" aria-hidden="true">🖧</span>
+                                <span class="pcs-win-adapter-details">
+                                  <strong>Ethernet 2</strong>
+                                  <span>Enabled</span>
+                                  <small>VirtualBox Host-Only Ethernet Adapter</small>
+                                </span>
+                              </button>
+                            </div>
+                          </div>
+                        </section>
+
+                        <section class="pcs-win-window pcs-win-printers" data-pcs-windows-page="devices_printers" aria-label="Devices and Printers" hidden>
+                          <header class="pcs-win-titlebar">
+                            <span class="pcs-win-title"><span aria-hidden="true">🖨</span> Devices and Printers</span>
+                            <button type="button" class="pcs-win-window-close" data-pcs-windows-nav="control_panel" aria-label="Tutup Devices and Printers" title="Tutup jendela">×</button>
+                          </header>
+                          <div class="pcs-win-toolbar">Control Panel <span aria-hidden="true">›</span> Devices and Printers</div>
+                          <div class="pcs-win-window-content">
+                            <p>Perangkat printer dapat diperiksa melalui menu ini. Pengaturan printer tidak diperlukan untuk PRAC-04.</p>
+                          </div>
+                        </section>
+
+                        <div class="pcs-win-dialog-layer" data-pcs-windows-status-window hidden>
+                          <section class="pcs-win-status-dialog" role="dialog" aria-modal="true" aria-labelledby="pcs-win-status-title">
+                            <header class="pcs-win-titlebar">
+                              <strong class="pcs-win-title" id="pcs-win-status-title" data-pcs-windows-status-title>Ethernet Status</strong>
+                              <button type="button" class="pcs-win-window-close" data-pcs-windows-status-close aria-label="Tutup Ethernet Status" title="Tutup jendela">×</button>
+                            </header>
+                            <div class="pcs-win-status-content">
+                              <div class="pcs-win-status-tab">General</div>
+                              <fieldset class="pcs-win-status-fieldset">
+                                <legend>Connection</legend>
+                                <dl>
+                                  <div>
+                                    <dt>IPv4 Connectivity</dt>
+                                    <dd data-pcs-windows-ipv4>No network access</dd>
+                                  </div>
+                                  <div>
+                                    <dt>IPv6 Connectivity</dt>
+                                    <dd data-pcs-windows-ipv6>No network access</dd>
+                                  </div>
+                                  <div>
+                                    <dt>Media State</dt>
+                                    <dd data-pcs-windows-media-state>Disabled</dd>
+                                  </div>
+                                  <div>
+                                    <dt>Duration</dt>
+                                    <dd>—</dd>
+                                  </div>
+                                  <div>
+                                    <dt>Speed</dt>
+                                    <dd data-pcs-windows-speed>—</dd>
+                                  </div>
+                                </dl>
+                              </fieldset>
+                              <fieldset class="pcs-win-status-fieldset pcs-win-activity">
+                                <legend>Activity</legend>
+                                <div class="pcs-win-activity-visual" aria-hidden="true">⇧ <span>🖥</span> ⇩</div>
+                                <dl>
+                                  <div>
+                                    <dt>Sent</dt>
+                                    <dd>—</dd>
+                                  </div>
+                                  <div>
+                                    <dt>Received</dt>
+                                    <dd>—</dd>
+                                  </div>
+                                </dl>
+                              </fieldset>
+                              <p class="pcs-win-verification-message" data-pcs-windows-verification-status role="status" aria-live="polite">Koneksi belum diverifikasi.</p>
+                              <div class="pcs-win-status-actions" data-pcs-windows-primary-actions>
+                                <button type="button" data-pcs-windows-adapter-toggle>Enable</button>
+                                <button type="button" class="pcs-win-verify" data-pcs-windows-verify>Verify Connection</button>
+                              </div>
+                              <p class="pcs-win-host-note" data-pcs-windows-host-note hidden>Adapter VirtualBox Host-Only digunakan untuk jaringan virtual lokal. Pengaturannya tidak diperlukan untuk kasus ini.</p>
+                              <div class="pcs-win-dialog-close-row">
+                                <button type="button" data-pcs-windows-status-close>Close</button>
+                              </div>
+                            </div>
+                          </section>
+                        </div>
+                      </div>
+
+                      <footer class="pcs-win-taskbar">
+                        <span class="pcs-win-windows-mark" role="img" aria-label="Windows">
+                          <svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true" focusable="false">
+                            <path d="M3 6l15-2v15H3V6Zm18-2L37 2v17H21V4ZM3 22h15v15L3 35V22Zm18 0h16v17l-16-2V22Z"></path>
+                          </svg>
+                        </span>
+                        <span class="pcs-win-taskbar-spacer" aria-hidden="true"></span>
+                        <button type="button" class="pcs-win-logoff" data-pcs-windows-logoff>Log Off (kembali ke Eksterior)</button>
+                      </footer>
+                    </section>
+                  </div>
+
+                  <!-- INTERIOR PANEL -->
+                  <div data-pcs-scene-panel="interior" hidden>
+                    <section class="interior-scene" data-pcs-interior aria-label="Tampilan bagian dalam komputer">
+                      <div class="interior-stage">
+                        <img src="./assets/pc-interior-base.webp" width="863" height="512" alt="Bagian dalam casing PC dengan motherboard, satu modul RAM pada slot DIMM, GPU, PSU, dan SSD." decoding="async" loading="eager" />
+                        <div class="hotspot-badges" aria-hidden="true">
+                          <span class="hotspot-badge" style="left:16.3%;top:5.5%;width:11.8%;height:10.9%;">PSU</span>
+                          <span class="hotspot-badge" style="left:24.35%;top:50%;width:19.7%;height:10.6%;">Motherboard</span>
+                          <span class="hotspot-badge" style="left:66.1%;top:35.9%;width:20.5%;height:11.2%;">RAM (DIMM)</span>
+                          <span class="hotspot-badge" style="left:23%;top:75.4%;width:12.6%;height:11.5%;">GPU</span>
+                          <span class="hotspot-badge" style="left:78.3%;top:75%;width:12.8%;height:11.7%;">SSD</span>
+                          <span class="hotspot-badge" style="left:39.5%;top:29.5%;width:15.2%;height:12%;">CPU Cooler</span>
+                          <span class="hotspot-badge" style="left:59.9%;top:60.6%;width:19.2%;height:8.3%;">Pengunci DIMM</span>
+                        </div>
+                        <div class="hotspot-layer" aria-label="Hotspot komponen PC">
+                          <button type="button" class="hotspot" data-interior-hotspot="psu" data-hotspot-label="PSU" data-hotspot-description="Power Supply Unit (PSU) mengubah listrik AC menjadi tegangan DC yang digunakan komponen-komponen komputer." aria-label="Pilih PSU" aria-pressed="false" title="Pilih PSU" style="left:16.1%;top:6.1%;width:11.6%;height:9.4%;">
+                            <span class="screen-reader-only">PSU</span>
+                          </button>
+                          <button type="button" class="hotspot" data-interior-hotspot="motherboard" data-hotspot-label="Motherboard" data-hotspot-description="Motherboard adalah papan sirkuit utama yang menghubungkan prosesor, RAM, penyimpanan, dan perangkat lain agar dapat saling berkomunikasi." aria-label="Pilih Motherboard" aria-pressed="false" title="Pilih Motherboard" style="left:24.1%;top:50.7%;width:19.5%;height:9.5%;">
+                            <span class="screen-reader-only">Motherboard</span>
+                          </button>
+                          <button type="button" class="hotspot" data-interior-hotspot="cpu_cooler" data-hotspot-label="CPU Cooler" data-hotspot-description="CPU Cooler membuang panas dari prosesor menggunakan heatsink dan kipas. Thermal paste membantu perpindahan panas dari CPU ke heatsink." aria-label="Pilih CPU Cooler" aria-pressed="false" title="Pilih CPU Cooler" style="left:39.5%;top:29.5%;width:15.2%;height:12%;">
+                            <span class="screen-reader-only">CPU Cooler</span>
+                          </button>
+                          <button type="button" class="hotspot" data-interior-hotspot="ram" data-hotspot-label="RAM (DIMM)" data-hotspot-description="Random Access Memory (RAM) menyimpan data dan instruksi yang sedang digunakan sementara oleh prosesor. Modul RAM dipasang pada slot DIMM di motherboard." aria-label="Pilih RAM (DIMM)" aria-pressed="false" title="Pilih RAM (DIMM)" style="left:62.6%;top:35.1%;width:22.5%;height:11.8%;">
+                            <span class="screen-reader-only">RAM (DIMM)</span>
+                          </button>
+                          <button type="button" class="hotspot" data-interior-hotspot="gpu" data-hotspot-label="GPU" data-hotspot-description="Graphics Processing Unit (GPU) mengolah data grafis dan menghasilkan tampilan gambar yang dikirim ke monitor." aria-label="Pilih GPU" aria-pressed="false" title="Pilih GPU" style="left:23.4%;top:74.4%;width:12.4%;height:10%;">
+                            <span class="screen-reader-only">GPU</span>
+                          </button>
+                          <button type="button" class="hotspot" data-interior-hotspot="ssd" data-hotspot-label="SSD" data-hotspot-description="Solid-State Drive (SSD) menyimpan sistem operasi, aplikasi, dan berkas secara permanen menggunakan memori flash." aria-label="Pilih SSD" aria-pressed="false" title="Pilih SSD" style="left:74.5%;top:73.9%;width:15.1%;height:11.1%;">
+                            <span class="screen-reader-only">SSD</span>
+                          </button>
+                          <button type="button" class="hotspot hotspot-latch" data-interior-hotspot="dimm_latch" data-hotspot-label="Pengunci DIMM" data-hotspot-description="Pengunci DIMM adalah mekanisme pada ujung slot RAM yang membantu menahan modul memori secara mekanis saat terpasang." aria-label="Pilih Pengunci DIMM" aria-pressed="false" title="Pilih Pengunci DIMM" style="left:59.9%;top:60.6%;width:19.2%;height:8.3%;">
+                            <span class="screen-reader-only">Pengunci DIMM</span>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="component-chooser" aria-label="Daftar komponen interior">
+                        <button type="button" data-interior-hotspot="psu" data-hotspot-label="PSU" data-hotspot-description="Power Supply Unit (PSU) mengubah listrik AC menjadi tegangan DC yang digunakan komponen-komponen komputer." aria-pressed="false">PSU</button>
+                        <button type="button" data-interior-hotspot="motherboard" data-hotspot-label="Motherboard" data-hotspot-description="Motherboard adalah papan sirkuit utama yang menghubungkan prosesor, RAM, penyimpanan, dan perangkat lain agar dapat saling berkomunikasi." aria-pressed="false">Motherboard</button>
+                        <button type="button" data-interior-hotspot="cpu_cooler" data-hotspot-label="CPU Cooler" data-hotspot-description="CPU Cooler membuang panas dari prosesor menggunakan heatsink dan kipas. Thermal paste membantu perpindahan panas dari CPU ke heatsink." aria-pressed="false">CPU Cooler</button>
+                        <button type="button" data-interior-hotspot="ram" data-hotspot-label="RAM (DIMM)" data-hotspot-description="Random Access Memory (RAM) menyimpan data dan instruksi yang sedang digunakan sementara oleh prosesor. Modul RAM dipasang pada slot DIMM di motherboard." aria-pressed="false">RAM (DIMM)</button>
+                        <button type="button" data-interior-hotspot="gpu" data-hotspot-label="GPU" data-hotspot-description="Graphics Processing Unit (GPU) mengolah data grafis dan menghasilkan tampilan gambar yang dikirim ke monitor." aria-pressed="false">GPU</button>
+                        <button type="button" data-interior-hotspot="ssd" data-hotspot-label="SSD" data-hotspot-description="Solid-State Drive (SSD) menyimpan sistem operasi, aplikasi, dan berkas secara permanen menggunakan memori flash." aria-pressed="false">SSD</button>
+                        <button type="button" data-interior-hotspot="dimm_latch" data-hotspot-label="Pengunci DIMM" data-hotspot-description="Pengunci DIMM adalah mekanisme pada ujung slot RAM yang membantu menahan modul memori secara mekanis saat terpasang." aria-pressed="false">Pengunci DIMM</button>
+                      </div>
+                      <div class="component-detail" aria-live="polite" aria-atomic="true">
+                        <strong data-selected-label>Belum ada komponen dipilih</strong>
+                        <p data-selected-description>Pilih komponen pada gambar atau daftar untuk mempelajari fungsi dan perannya dalam komputer.</p>
+                      </div>
+                    </section>
+                  </div>
+
+                  <!-- REAR PANEL -->
+                  <div data-pcs-scene-panel="rear" hidden>
+                    <section class="rear-scene" data-pcs-rear aria-label="Visual panel belakang PC">
+                      <div class="rear-stage">
+                        <img src="./assets/pc-rear-base.webp" width="863" height="512" alt="Ilustrasi tampak belakang tower PC dengan soket PSU, panel I/O motherboard, kipas belakang, dan slot kartu ekspansi." loading="eager" decoding="async" />
+                        <div class="rear-hotspot-layer" aria-label="Area komponen rear panel">
+                          <button type="button" class="rear-hotspot" data-rear-hotspot="psu_inlet" data-hotspot-label="Input daya PSU" data-hotspot-description="Input daya PSU merupakan soket untuk menghubungkan kabel listrik AC dari sumber daya ke power supply komputer." aria-label="Pilih Input daya PSU" aria-pressed="false" title="Pilih Input daya PSU" style="left:38.4%;top:12.5%;width:8%;height:16%;">
+                            <span class="screen-reader-only">Input daya PSU</span>
+                          </button>
+                          <button type="button" class="rear-hotspot" data-rear-hotspot="motherboard_io" data-hotspot-label="Port I/O motherboard" data-hotspot-description="Port I/O motherboard menghubungkan komputer dengan perangkat eksternal, seperti USB, jaringan Ethernet, audio, dan beberapa jenis keluaran video." aria-label="Pilih Port I/O motherboard" aria-pressed="false" title="Pilih Port I/O motherboard" style="left:38%;top:34%;width:8%;height:35%;">
+                            <span class="screen-reader-only">Port I/O motherboard</span>
+                          </button>
+                          <button type="button" class="rear-hotspot" data-rear-hotspot="rear_fan" data-hotspot-label="Ventilasi belakang" data-hotspot-description="Ventilasi belakang menyediakan jalur aliran udara agar panas dari komponen di dalam casing dapat dibuang ke luar." aria-label="Pilih Ventilasi belakang" aria-pressed="false" title="Pilih Ventilasi belakang" style="left:47.8%;top:35.5%;width:15.3%;height:28%;">
+                            <span class="screen-reader-only">Ventilasi belakang</span>
+                          </button>
+                          <button type="button" class="rear-hotspot" data-rear-hotspot="video_connector" data-hotspot-label="Area kabel video" data-hotspot-description="Area kabel video menyediakan konektor tampilan, seperti HDMI atau DisplayPort, untuk menghubungkan keluaran grafis PC ke monitor." aria-label="Pilih Area kabel video" aria-pressed="false" title="Pilih Area kabel video" style="left:38.1%;top:72.5%;width:22%;height:13%;">
+                            <span class="screen-reader-only">Area kabel video</span>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="rear-chooser" aria-label="Daftar area rear panel">
+                        <button type="button" data-rear-hotspot="psu_inlet" data-hotspot-label="Input daya PSU" data-hotspot-description="Input daya PSU merupakan soket untuk menghubungkan kabel listrik AC dari sumber daya ke power supply komputer." aria-pressed="false">Input daya PSU</button>
+                        <button type="button" data-rear-hotspot="motherboard_io" data-hotspot-label="Port I/O motherboard" data-hotspot-description="Port I/O motherboard menghubungkan komputer dengan perangkat eksternal, seperti USB, jaringan Ethernet, audio, dan beberapa jenis keluaran video." aria-pressed="false">Port I/O motherboard</button>
+                        <button type="button" data-rear-hotspot="rear_fan" data-hotspot-label="Ventilasi belakang" data-hotspot-description="Ventilasi belakang menyediakan jalur aliran udara agar panas dari komponen di dalam casing dapat dibuang ke luar." aria-pressed="false">Ventilasi belakang</button>
+                        <button type="button" data-rear-hotspot="video_connector" data-hotspot-label="Area kabel video" data-hotspot-description="Area kabel video menyediakan konektor tampilan, seperti HDMI atau DisplayPort, untuk menghubungkan keluaran grafis PC ke monitor." aria-pressed="false">Area kabel video</button>
+                      </div>
+                      <div class="rear-detail" aria-live="polite" aria-atomic="true">
+                        <strong data-rear-label>Belum ada komponen dipilih</strong>
+                        <p data-rear-description>Pilih komponen pada gambar atau daftar untuk mempelajari fungsi dan perannya dalam komputer.</p>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="pcs-visual-hints" data-pcs-practice-hint-panel aria-label="Hint latihan" hidden>
+              <h3>Hint bertingkat</h3>
+              <p>Gunakan bantuan bertingkat jika diperlukan.</p>
+              <button type="button" class="pcs-hint-action" data-pcs-practice-hint hidden>Buka Hint 1</button>
+              <ol class="pcs-practice-hints" data-pcs-practice-hints aria-label="Hint yang telah dibuka"></ol>
+            </section>
+          </section>
+
+          <aside class="pcs-panel pcs-interaction-panel" aria-labelledby="pcs-interaction-heading">
+            <div class="pcs-panel-header">
+              <div>
+                <p class="pcs-label">Troubleshooting</p>
+                <h2 id="pcs-interaction-heading">Panel Interaksi</h2>
+              </div>
+            </div>
+
+            <section class="action-workbench" data-pcs-action-panel aria-label="Panel tindakan simulasi lokal">
+              <section class="pcs-power-controls" role="group" aria-label="Kontrol Cepat (Daya dan Casing)">
+                <div class="pcs-control-heading">
+                  <strong>Kontrol Cepat (Daya dan Casing)</strong>
+                  <span data-pcs-demo-summary>PC ON · AC terhubung · Casing tertutup</span>
+                </div>
+                <div class="pcs-power-actions">
+                  <button type="button" data-pcs-preview-control="power">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M12 3v9"></path>
+                      <path d="M7 6a8 8 0 1 0 10 0"></path>
+                    </svg>
+                    <span data-pcs-control-label>Matikan PC</span>
+                  </button>
+                  <button type="button" data-pcs-preview-control="ac">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M8 3v6M16 3v6M6 9h12v3a6 6 0 0 1-12 0V9ZM12 18v3"></path>
+                    </svg>
+                    <span data-pcs-control-label>Cabut AC</span>
+                  </button>
+                  <button type="button" data-pcs-preview-control="case">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+                      <path d="M10 3v18M14 9h2"></path>
+                    </svg>
+                    <span data-pcs-control-label>Buka Casing</span>
+                  </button>
+                  <button type="button" data-pcs-preview-control="verify">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="m8 12 2.5 2.5L16 9"></path>
+                    </svg>
+                    <span data-pcs-control-label>Verifikasi Boot</span>
+                  </button>
+                </div>
+              </section>
+
+              <section class="workbench-section pcs-component-actions" aria-labelledby="pcs-actions-heading">
+                <h3 id="pcs-actions-heading">Tindakan Sesuai Komponen</h3>
+                <div class="pcs-component-choice" aria-labelledby="pcs-selection-heading">
+                  <h4 id="pcs-selection-heading">Komponen terpilih</h4>
+                  <p class="selected-label is-empty" data-pcs-selected-label>Belum ada komponen yang dipilih.</p>
+                </div>
+                <label for="pcs-action-example">Pilihan tindakan</label>
+                <select id="pcs-action-example" data-pcs-action-select disabled>
+                  <option value="">Pilih komponen terlebih dahulu</option>
+                </select>
+                <p class="action-readiness" data-pcs-action-status role="status" aria-live="polite">Belum ada tindakan dipilih.</p>
+                <button class="demo-action" type="button" data-pcs-demo-action disabled>Jalankan tindakan</button>
+              </section>
+
+              <section class="workbench-section" aria-labelledby="pcs-diagnosis-heading">
+                <h3 id="pcs-diagnosis-heading">Diagnosis</h3>
+                <p class="muted-detail">Ajukan diagnosis awal kapan saja; pemeriksaan dapat dilakukan sesudahnya dan tidak mengurangi poin. Jangan melakukan tindakan perbaikan sebelum diagnosis. Diagnosis yang salah, tindakan/perbaikan yang tidak sesuai, atau urutan yang salah mengurangi 10 poin. Pelanggaran SOP keselamatan mengurangi 25 poin. Bukti wajib challenge tetap harus lengkap untuk menuntaskannya.</p>
+                <label for="pcs-diagnosis-option">Pilihan diagnosis</label>
+                <select id="pcs-diagnosis-option" data-pcs-diagnosis-select>
+                  <option value="">-- Pilih diagnosis --</option>
+                </select>
+                <p class="muted-detail" data-pcs-investigation-status role="status" aria-live="polite"></p>
+                <button class="demo-action" data-pcs-submit-diagnosis type="button" disabled>Ajukan Diagnosis</button>
+                <p class="muted-detail" data-pcs-diagnosis-status role="status" aria-live="polite">Belum ada diagnosis diajukan.</p>
+              </section>
+            </section>
+          </aside>
+        </div>
+
+        <section class="pcs-learning-diagnosis" aria-label="Feedback diagnosis Practice" data-pcs-learning-diagnosis role="status" aria-live="polite" hidden></section>
+
+        <section class="pcs-panel pcs-log-panel" aria-labelledby="pcs-log-heading">
+          <div class="pcs-panel-header">
+            <div>
+              <p class="pcs-label">Activity &amp; evidence</p>
+              <h2 id="pcs-log-heading">Diagnostic Log</h2>
+            </div>
+            <span class="pcs-panel-tag" data-pcs-event-count>0 Events</span>
+          </div>
+          <div class="pcs-demo-log" data-pcs-case-log>
+            <p class="notice">Riwayat tindakan dan observasi simulasi lokal. Bukan audit atau nilai Class Quiz resmi.</p>
+            <p class="empty" data-pcs-log-empty>Belum ada tindakan. Memilih hotspot saja tidak membuat event atau evidence.</p>
+            <ol class="entries" data-pcs-log-entries aria-live="polite" aria-relevant="additions"></ol>
+          </div>
+        </section>
+
+        <section class="pcs-practice-finish-summary" data-pcs-practice-result aria-label="Pembahasan akhir Practice" tabindex="-1" hidden></section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>PC Troubleshooting Simulator</p>
+      <p>Practice Mode — Simulasi Hardware, BIOS/UEFI &amp; Windows</p>
+    </div>
+  </footer>
+
+  <script defer src="./scripts/cases.js"></script>
+  <script defer src="./scripts/engine.js"></script>
+  <script defer src="./scripts/scenes.js"></script>
+  <script defer src="./scripts/app.js"></script>
+</body>
+</html>
