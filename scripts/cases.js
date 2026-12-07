@@ -60,36 +60,7 @@
   };
 
   function getTargetActions(targetId) {
-    switch (targetId) {
-      case "monitor":
-        return ["inspect_monitor", "inspect_monitor_input", "inspect_monitor_power"];
-      case "pc_system":
-        return ["power_off", "disconnect_ac", "open_case", "connect_ac", "power_on", "verify_boot"];
-      case "video_connector":
-        return ["inspect_video", "disconnect_video", "connect_video"];
-      case "psu_inlet":
-        return ["inspect_power_inlet", "disconnect_ac", "connect_ac"];
-      case "motherboard":
-        return ["inspect_motherboard", "inspect_motherboard_led", "inspect_cpu_socket"];
-      case "motherboard_io":
-        return ["inspect_io_ports", "inspect_usb_ports", "move_usb_device", "inspect_lan_port"];
-      case "rear_fan":
-        return ["inspect_rear_fan", "remove_rear_fan", "install_rear_fan"];
-      case "psu":
-        return ["inspect_psu", "remove_psu", "install_psu"];
-      case "gpu":
-        return ["inspect_gpu", "remove_gpu", "install_gpu"];
-      case "ssd":
-        return ["inspect_ssd", "remove_ssd", "install_ssd"];
-      case "cpu_cooler":
-        return ["inspect_cpu_cooler", "remove_cpu_cooler", "install_cpu_cooler"];
-      case "ram":
-        return ["inspect_ram", "remove_ram", "install_ram"];
-      case "dimm_latch":
-        return ["inspect_dimm_latch", "open_dimm_latch", "close_dimm_latch"];
-      default:
-        return [];
-    }
+    return Object.keys(ACTION_META).filter((id) => ACTION_META[id].targetId === targetId);
   }
 
   const STANDARD_HARDWARE_ACTIONS = [
@@ -1284,6 +1255,384 @@
     safeRepair: "Masuk Windows, buka Device Manager, klik Update Driver pada adapter grafis bermasalah, Log Off, lalu Verifikasi Boot."
   };
   CASES["PRAC-17"] = driverRecoveryChallenge;
+
+  function mergeDeep(target, source) {
+    for (const [key, value] of Object.entries(source)) {
+      if (value && typeof value === "object" && !Array.isArray(value) && target[key] && typeof target[key] === "object" && !Array.isArray(target[key])) {
+        mergeDeep(target[key], value);
+      } else {
+        target[key] = value;
+      }
+    }
+    return target;
+  }
+
+  function extendCase(baseId, patch) {
+    const cloned = structuredClone(CASES[baseId]);
+    return mergeDeep(cloned, patch);
+  }
+
+  // CH-17: Konfigurasi IPv4 & Gateway Jaringan
+  CASES["PRAC-18"] = extendCase("PRAC-04", {
+    displayId: "PRAC-18",
+    caseId: "CASE-017",
+    summaryTitle: "Ethernet Aktif, tetapi IPv4 & Gateway Salah Konfigurasi",
+    resetStatusText: "Skenario direset. Adapter Ethernet aktif, tetapi konfigurasi IPv4 statis salah subnet/gateway.",
+    initialState: {
+      os: {
+        networkAdapterEnabled: true,
+        ipv4Mode: "static",
+        ipv4Address: "10.0.0.55",
+        ipv4Subnet: "255.255.255.0",
+        ipv4Gateway: "192.168.1.99",
+        ipv4Dns: "8.8.8.8",
+        ipv4Valid: false
+      }
+    },
+    windowsActions: [
+      "open_windows",
+      "windows_open_page",
+      "windows_set_network_adapter",
+      "windows_configure_ipv4",
+      "windows_logoff_view",
+      "verify_network"
+    ],
+    successCriteria: {
+      conditions: [
+        { path: "os.networkAdapterEnabled", equals: true },
+        { path: "os.ipv4Valid", equals: true },
+        { path: "operational.power", equals: "on" },
+        { path: "operational.post", equals: "success" },
+        { path: "operational.boot", equals: "success" },
+        { path: "operational.display", equals: "desktop" }
+      ],
+      verificationActionId: "verify_boot"
+    },
+    learning: {
+      hints: [
+        "Periksa port LAN di Rear Panel untuk memastikan kabel jaringan terpasang dengan baik.",
+        "Masuk Windows -> Control Panel -> Network and Internet -> Network Connections -> buka Ethernet, lalu periksa pengaturan IPv4 Properties.",
+        "Alamat IP 10.0.0.55 tidak cocok dengan subnet 192.168.1.0/24 dan gateway 192.168.1.99 salah. Ubah ke DHCP atau IP statis 192.168.1.x dengan gateway 192.168.1.1, lalu Verify Connection dan Verifikasi Boot."
+      ],
+      diagnosisOptions: [
+        { id: "DIA-01", label: "Kabel LAN terputus atau port Ethernet mengalami kerusakan fisik" },
+        { id: "DIA-02", label: "Konfigurasi IPv4 (IP address/subnet/gateway) tidak sesuai dengan jaringan lokal" },
+        { id: "DIA-03", label: "Driver kartu jaringan belum terpasang di Device Manager" },
+        { id: "DIA-04", label: "Boot Option #1 di BIOS mengarah ke Network Boot (PXE)" }
+      ],
+      diagnosisMatch: "DIA-02",
+      correctDiagnosisFeedback: "Diagnosis tepat. Perbaiki konfigurasi IPv4 pada Ethernet Properties, verifikasi koneksi, lalu verifikasi boot.",
+      incorrectDiagnosisFeedback: "Bandingkan bukti port LAN fisik dan status adapter Ethernet dengan detail IPv4 pada Ethernet Status.",
+      rootCause: "Adapter Ethernet menggunakan IP statis 10.0.0.55 dan gateway 192.168.1.99 yang tidak sesuai dengan subnet jaringan lokal 192.168.1.0/24.",
+      safeRepair: "Masuk Windows -> Network Connections -> Ethernet -> atur IPv4 ke DHCP (atau statis 192.168.1.50 / 255.255.255.0 / 192.168.1.1), klik Apply IPv4, Verify Connection, Log Off, lalu Verifikasi Boot."
+    }
+  });
+
+  // CH-18: Pemulihan Printer & Print Spooler
+  CASES["PRAC-19"] = extendCase("PRAC-04", {
+    displayId: "PRAC-19",
+    caseId: "CASE-018",
+    summaryTitle: "Dokumen Gagal Dicetak (Printer Offline & Print Spooler Berhenti)",
+    resetStatusText: "Skenario direset. Windows berjalan, tetapi printer tidak dapat mencetak dokumen.",
+    initialState: {
+      os: {
+        networkAdapterEnabled: true,
+        defaultPrinterId: "microsoft_pdf",
+        printSpoolerRunning: false,
+        printerOnline: false,
+        printerQueuePaused: true,
+        printerQueueCount: 3,
+        testPagePrinted: false
+      }
+    },
+    windowsActions: [
+      "open_windows",
+      "windows_open_page",
+      "windows_restart_spooler",
+      "windows_clear_print_queue",
+      "windows_set_default_printer",
+      "windows_print_test_page",
+      "windows_logoff_view"
+    ],
+    successCriteria: {
+      conditions: [
+        { path: "os.printSpoolerRunning", equals: true },
+        { path: "os.printerOnline", equals: true },
+        { path: "os.printerQueueCount", equals: 0 },
+        { path: "os.defaultPrinterId", equals: "hp_laserjet" },
+        { path: "os.testPagePrinted", equals: true },
+        { path: "operational.power", equals: "on" },
+        { path: "operational.post", equals: "success" },
+        { path: "operational.boot", equals: "success" },
+        { path: "operational.display", equals: "desktop" }
+      ],
+      verificationActionId: "verify_boot"
+    },
+    learning: {
+      hints: [
+        "Masuk Windows, buka Control Panel, lalu pilih Devices and Printers untuk memeriksa status printer.",
+        "Periksa layanan Print Spooler, status antrean cetak (paused/stuck), dan printer mana yang disetel sebagai Default.",
+        "Jalankan ulang Print Spooler, bersihkan antrean cetak, atur HP LaserJet Pro M404 sebagai Default, cetak Test Page, Log Off, lalu Verifikasi Boot."
+      ],
+      diagnosisOptions: [
+        { id: "DIA-01", label: "Kabel monitor tidak terhubung ke GPU" },
+        { id: "DIA-02", label: "Layanan Print Spooler berhenti, antrean cetak macet, dan printer default belum sesuai" },
+        { id: "DIA-03", label: "RAM tidak terpasang sempurna pada slot DIMM" },
+        { id: "DIA-04", label: "USB Controller dinonaktifkan dari BIOS/UEFI" }
+      ],
+      diagnosisMatch: "DIA-02",
+      correctDiagnosisFeedback: "Diagnosis sesuai. Pulihkan layanan Print Spooler, antrean cetak, dan printer default di Devices and Printers.",
+      incorrectDiagnosisFeedback: "Periksa status Print Spooler, antrean cetak, dan default printer pada menu Devices and Printers di Windows.",
+      rootCause: "Print Spooler dalam kondisi Stopped, printer HP LaserJet berstatus Offline/Paused dengan 3 dokumen tersangkut, dan default printer mengarah ke Microsoft Print to PDF.",
+      safeRepair: "Masuk Windows -> Control Panel -> Devices and Printers -> Restart Print Spooler, Clear & Resume Queue, Set HP LaserJet sebagai Default, Print Test Page, Log Off, lalu Verifikasi Boot."
+    }
+  });
+
+  // CH-19: Investigasi Kartu Grafis (GPU)
+  CASES["PRAC-20"] = extendCase("PRAC-01", {
+    displayId: "PRAC-20",
+    caseId: "CASE-019",
+    summaryTitle: "PC Menyala Tanpa Tampilan & Indikator VGA LED Menyala",
+    resetStatusText: "Skenario direset. PC menyala, monitor No Signal, dan GPU tidak terpasang sempurna.",
+    behavior: {
+      latchFixesLooseRam: true,
+      requirePhysicalRepairEverSucceeded: false
+    },
+    initialState: {
+      physical: {
+        ramSeated: true,
+        dimmLatchState: "closed",
+        gpuInstalled: true,
+        gpuSeated: false
+      }
+    },
+    observationRules: {
+      inspect_motherboard_led: [
+        { when: { path: "operational.power", equals: "off" }, code: "VGA_LED_INACTIVE", message: "Indikator diagnostik motherboard tidak menyala karena PC mati." },
+        { when: { path: "physical.gpuSeated", equals: false }, code: "VGA_LED_FAULT", message: "Indikator VGA LED menyala merah, menandakan kegagalan deteksi GPU saat POST." },
+        { code: "VGA_LED_NORMAL", message: "Indikator diagnostik VGA & DRAM normal." }
+      ],
+      inspect_gpu: [
+        { when: { path: "physical.gpuInstalled", equals: false }, code: "GPU_REMOVED", message: "GPU sedang dilepas dari slot PCIe." },
+        { when: { path: "physical.gpuSeated", equals: false }, code: "GPU_LOOSE", message: "GPU tidak terpasang sempurna pada slot PCIe x16 dan konektor daya PCIe kendor." },
+        { code: "GPU_NORMAL", message: "GPU terpasang kokoh pada slot PCIe x16 dan konektor daya terpasang baik." }
+      ]
+    },
+    successCriteria: {
+      conditions: [
+        { path: "physical.gpuInstalled", equals: true },
+        { path: "physical.gpuSeated", equals: true },
+        { path: "physical.videoCableConnected", equals: true },
+        { path: "operational.power", equals: "on" },
+        { path: "operational.post", equals: "success" },
+        { path: "operational.boot", equals: "success" },
+        { path: "operational.display", equals: "desktop" }
+      ],
+      verificationActionId: "verify_boot"
+    },
+    learning: {
+      hints: [
+        "Periksa monitor, kabel video, dan indikator LED motherboard untuk memastikan apakah masalah pada kabel atau kartu grafis.",
+        "VGA LED yang menyala menunjukkan gangguan pada GPU. Matikan PC dan cabut AC sebelum membuka casing untuk memeriksa GPU.",
+        "Lepas dan pasang kembali GPU agar duduk sempurna di slot PCIe, tutup casing, sambungkan AC, nyalakan PC, lalu verifikasi boot."
+      ],
+      diagnosisOptions: [
+        { id: "DIA-01", label: "Kabel video monitor tidak terhubung dengan benar" },
+        { id: "DIA-02", label: "Kartu grafis (GPU) kendor atau tidak terpasang sempurna pada slot PCIe" },
+        { id: "DIA-03", label: "Modul RAM tidak terpasang pada slot DIMM" },
+        { id: "DIA-04", label: "Kipas ventilasi belakang casing tidak terpasang" }
+      ],
+      diagnosisMatch: "DIA-02",
+      correctDiagnosisFeedback: "Diagnosis tepat. Lakukan pelepasan dan pemasangan ulang GPU sesuai SOP keselamatan.",
+      incorrectDiagnosisFeedback: "Periksa indikator LED motherboard dan kondisi fisik GPU di dalam casing.",
+      rootCause: "GPU tidak duduk sempurna pada slot PCIe x16 sehingga gagal terdeteksi saat POST (VGA LED menyala) dan monitor menampilkan No Signal.",
+      safeRepair: "Matikan PC, cabut AC, buka casing, lepas GPU lalu pasang kembali GPU hingga kokoh, tutup casing, hubungkan AC, nyalakan PC, lalu Verifikasi Boot."
+    }
+  });
+
+  // CH-20: Investigasi Overheating & CPU Cooler
+  CASES["PRAC-21"] = extendCase("PRAC-10", {
+    displayId: "PRAC-21",
+    caseId: "CASE-020",
+    summaryTitle: "PC Overheating & Mati Mendadak Akibat CPU Cooler",
+    resetStatusText: "Skenario direset. PC mati akibat suhu prosesor sangat tinggi.",
+    initialState: {
+      physical: {
+        rearFanInstalled: true,
+        cpuCoolerInstalled: true,
+        cpuCoolerSeated: false
+      }
+    },
+    actionIds: [
+      "inspect_cpu_cooler",
+      "inspect_cpu_socket",
+      "remove_cpu_cooler",
+      "install_cpu_cooler",
+      "power_off",
+      "disconnect_ac",
+      "open_case",
+      "close_case",
+      "connect_ac",
+      "power_on",
+      "verify_boot"
+    ],
+    observationRules: {
+      inspect_cpu_cooler: [
+        { when: { path: "physical.cpuCoolerInstalled", equals: false }, code: "CPU_COOLER_REMOVED", message: "CPU Cooler sedang dilepas dari motherboard." },
+        { when: { path: "physical.cpuCoolerSeated", equals: false }, code: "CPU_COOLER_LOOSE", message: "Heatsink CPU Cooler kendor, pengait tidak terkunci rapat, dan thermal paste mengering." },
+        { code: "CPU_COOLER_NORMAL", message: "CPU Cooler terpasang rapat dengan thermal paste baik dan kipas berfungsi normal." }
+      ],
+      inspect_cpu_socket: [
+        { when: { path: "physical.cpuCoolerSeated", equals: false }, code: "CPU_SOCKET_HOT", message: "Area soket CPU menunjukkan celah antara IHS prosesor dan dasar heatsink CPU Cooler." },
+        { code: "CPU_SOCKET_NORMAL", message: "Area soket prosesor normal dan tertutup rapat oleh heatsink CPU Cooler." }
+      ]
+    },
+    successCriteria: {
+      conditions: [
+        { path: "physical.cpuCoolerInstalled", equals: true },
+        { path: "physical.cpuCoolerSeated", equals: true },
+        { path: "operational.power", equals: "on" },
+        { path: "operational.post", equals: "success" },
+        { path: "operational.boot", equals: "success" },
+        { path: "operational.display", equals: "desktop" }
+      ],
+      verificationActionId: "verify_boot"
+    },
+    learning: {
+      hints: [
+        "Cabut kabel AC sebelum membuka casing karena PC dalam kondisi mati.",
+        "Periksa CPU Cooler dan area soket CPU untuk memastikan apakah heatsink menempel sempurna.",
+        "Lepas CPU Cooler lalu pasang kembali agar pengait dan thermal paste terpasang sempurna, tutup casing, sambungkan AC, nyalakan PC, lalu verifikasi boot."
+      ],
+      diagnosisOptions: [
+        { id: "DIA-01", label: "CPU Cooler kendor / thermal paste tidak menghantarkan panas dengan baik" },
+        { id: "DIA-02", label: "Kipas ventilasi belakang tidak terpasang" },
+        { id: "DIA-03", label: "Prioritas boot BIOS mengarah ke Network PXE" }
+      ],
+      diagnosisMatch: "DIA-01",
+      correctDiagnosisFeedback: "Diagnosis tepat. Lepas dan pasang kembali CPU Cooler sesuai SOP keselamatan.",
+      incorrectDiagnosisFeedback: "Periksa komponen pendingin langsung pada prosesor (CPU Cooler dan area soket CPU).",
+      rootCause: "Heatsink CPU Cooler kendor dan thermal paste mengering sehingga perpindahan panas dari CPU terganggu dan memicu overheating.",
+      safeRepair: "Cabut AC, buka casing, lepas CPU Cooler, pasang kembali CPU Cooler dengan rapat, tutup casing, sambungkan AC, nyalakan PC, lalu Verifikasi Boot."
+    }
+  });
+
+  // CH-21: Investigasi Gangguan Daya PSU
+  CASES["PRAC-22"] = extendCase("PRAC-10", {
+    displayId: "PRAC-22",
+    caseId: "CASE-021",
+    summaryTitle: "PC Mati Total & Tidak Merespons Tombol Power",
+    resetStatusText: "Skenario direset. PC mati total dan tidak menyala saat tombol daya ditekan.",
+    initialState: {
+      physical: {
+        rearFanInstalled: true,
+        psuInstalled: true,
+        psuSeated: false
+      }
+    },
+    actionIds: [
+      "inspect_power_inlet",
+      "inspect_psu",
+      "remove_psu",
+      "install_psu",
+      "power_off",
+      "disconnect_ac",
+      "open_case",
+      "close_case",
+      "connect_ac",
+      "power_on",
+      "verify_boot"
+    ],
+    observationRules: {
+      inspect_power_inlet: [
+        { code: "POWER_INLET_NORMAL", message: "Soket input daya AC pada bagian belakang PSU normal dan kabel AC terhubung." }
+      ],
+      inspect_psu: [
+        { when: { path: "physical.psuInstalled", equals: false }, code: "PSU_REMOVED", message: "Unit PSU sedang dilepas dari casing." },
+        { when: { path: "physical.psuSeated", equals: false }, code: "PSU_LOOSE", message: "Unit PSU dan konektor daya utama ATX 24-pin kendor sehingga daya DC tidak tersalur." },
+        { code: "PSU_NORMAL", message: "PSU terpasang kokoh dan seluruh kabel daya ATX tersambung normal." }
+      ]
+    },
+    successCriteria: {
+      conditions: [
+        { path: "physical.psuInstalled", equals: true },
+        { path: "physical.psuSeated", equals: true },
+        { path: "operational.power", equals: "on" },
+        { path: "operational.post", equals: "success" },
+        { path: "operational.boot", equals: "success" },
+        { path: "operational.display", equals: "desktop" }
+      ],
+      verificationActionId: "verify_boot"
+    },
+    learning: {
+      hints: [
+        "Periksa soket input daya PSU di Rear Panel terlebih dahulu.",
+        "Cabut kabel AC, buka casing, lalu periksa unit PSU dan sambungan dayanya di Interior.",
+        "Lepas dan pasang kembali PSU hingga konektor daya terpasang sempurna, tutup casing, sambungkan AC, nyalakan PC, lalu verifikasi boot."
+      ],
+      diagnosisOptions: [
+        { id: "DIA-01", label: "Kabel video monitor terlepas" },
+        { id: "DIA-02", label: "RAM tidak terpasang pada slot DIMM" },
+        { id: "DIA-04", label: "Suplai daya PSU atau konektor daya internal bermasalah" }
+      ],
+      diagnosisMatch: "DIA-04",
+      correctDiagnosisFeedback: "Diagnosis tepat. Tangani PSU sesuai SOP keselamatan lalu uji nyala dan verifikasi boot.",
+      incorrectDiagnosisFeedback: "PC mati total tanpa respons daya; periksa jalur listrik AC dan unit PSU.",
+      rootCause: "Unit PSU dan konektor daya ATX 24-pin kendor sehingga PC tidak mendapatkan suplai tegangan DC.",
+      safeRepair: "Cabut AC, buka casing, lepas PSU dan pasang kembali dengan benar, tutup casing, sambungkan AC, nyalakan PC, lalu Verifikasi Boot."
+    }
+  });
+
+  // CH-22: Konfigurasi SATA/AHCI & Boot Mode UEFI
+  CASES["PRAC-23"] = extendCase("PRAC-03", {
+    displayId: "PRAC-23",
+    caseId: "CASE-022",
+    summaryTitle: "Windows Gagal Boot Akibat Mode SATA & Boot Mode BIOS",
+    resetStatusText: "Skenario direset. PC melewati POST, tetapi gagal boot karena mode SATA/UEFI di BIOS berubah.",
+    initialState: {
+      firmware: {
+        savedSettings: {
+          bootOption1: "windows_boot_manager",
+          sataMode: "raid",
+          bootMode: "legacy_csm"
+        }
+      }
+    },
+    bootPolicy: {
+      nonWindowsFirstTarget: "strict",
+      requiredSataMode: "ahci",
+      requiredBootMode: "uefi"
+    },
+    successCriteria: {
+      conditions: [
+        { path: "firmware.savedSettings.sataMode", equals: "ahci" },
+        { path: "firmware.savedSettings.bootMode", equals: "uefi" },
+        { path: "operational.power", equals: "on" },
+        { path: "operational.post", equals: "success" },
+        { path: "operational.boot", equals: "success" },
+        { path: "operational.display", equals: "desktop" }
+      ],
+      verificationActionId: "verify_boot"
+    },
+    learning: {
+      hints: [
+        "PC lolos POST tetapi muncul Boot Error. Masuk ke BIOS untuk memeriksa konfigurasi storage dan mode boot.",
+        "Periksa tab Advanced (SATA / NVMe Mode) dan tab Boot (Boot Mode) di BIOS Setup Utility.",
+        "Ubah SATA / NVMe Mode ke AHCI dan Boot Mode ke UEFI Only, simpan melalui Save Changes & Exit, lalu verifikasi boot."
+      ],
+      diagnosisOptions: [
+        { id: "DIA-01", label: "RAM tidak terpasang sempurna pada slot DIMM" },
+        { id: "DIA-02", label: "Kabel video monitor terlepas dari GPU" },
+        { id: "DIA-03", label: "Konfigurasi SATA Mode (RAID) dan Boot Mode (Legacy) di BIOS tidak sesuai dengan instalasi Windows" },
+        { id: "DIA-04", label: "Adapter Ethernet di Windows dinonaktifkan" }
+      ],
+      diagnosisMatch: "DIA-03",
+      correctDiagnosisFeedback: "Diagnosis tepat. Kembalikan SATA Mode ke AHCI dan Boot Mode ke UEFI Only di BIOS.",
+      incorrectDiagnosisFeedback: "Tinjau pengaturan storage dan mode boot di tab Advanced dan Boot pada BIOS.",
+      rootCause: "BIOS berubah ke mode SATA RAID dan Boot Mode Legacy/CSM sehingga Windows yang terinstal dengan AHCI/UEFI gagal boot.",
+      safeRepair: "Masuk BIOS -> tab Advanced (ubah SATA / NVMe Mode ke AHCI) -> tab Boot (ubah Boot Mode ke UEFI Only) -> Save Changes & Exit -> Verifikasi Boot."
+    }
+  });
 
   global.PCSim = global.PCSim || {};
   global.PCSim.ACTION_META = ACTION_META;

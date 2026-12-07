@@ -79,13 +79,13 @@
               <h2 id="pcs-case-picker-heading">Pilih Challenge</h2>
               <p>Tantangan melatih penalaran gejala, pengumpulan bukti, perbaikan sesuai SOP, dan verifikasi. Progres tersimpan di browser ini.</p>
             </div>
-            <span class="pcs-challenge-progress" data-pcs-challenge-progress>0/16 challenge selesai</span>
+            <span class="pcs-challenge-progress" data-pcs-challenge-progress>0/22 challenge selesai</span>
           </div>
           <div class="pcs-challenge-units">
             <section class="pcs-challenge-unit" aria-labelledby="unit-1-heading">
               <div class="pcs-challenge-unit-heading">
                 <h3 id="unit-1-heading">Unit 1 – Pengenalan dan Perakitan Komponen Komputer</h3>
-                <span>Activities: 4</span>
+                <span>Activities: 7</span>
               </div>
               <div class="pcs-challenge-grid">
                 <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-01" aria-pressed="false">
@@ -108,12 +108,27 @@
                   <span>Telusuri gejala pendinginan, periksa komponen terkait, lalu lakukan perbaikan dengan SOP.</span>
                   <small data-challenge-status>Belum selesai</small>
                 </button>
+                <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-19" aria-pressed="false">
+                  <span class="pcs-challenge-number">Challenge 19</span><strong>Investigasi Kartu Grafis (GPU)</strong>
+                  <span>Periksa indikator VGA, kabel video, dan dudukan GPU pada slot PCIe, lalu pasang ulang sesuai SOP.</span>
+                  <small data-challenge-status>Belum selesai</small>
+                </button>
+                <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-20" aria-pressed="false">
+                  <span class="pcs-challenge-number">Challenge 20</span><strong>Investigasi Overheating &amp; CPU Cooler</strong>
+                  <span>Periksa CPU Cooler dan soket prosesor, pasang ulang heatsink/thermal paste sesuai SOP, lalu verifikasi.</span>
+                  <small data-challenge-status>Belum selesai</small>
+                </button>
+                <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-21" aria-pressed="false">
+                  <span class="pcs-challenge-number">Challenge 21</span><strong>Investigasi Gangguan Daya PSU</strong>
+                  <span>Periksa soket AC dan unit PSU di dalam casing, pasang ulang sesuai SOP keselamatan, lalu verifikasi.</span>
+                  <small data-challenge-status>Belum selesai</small>
+                </button>
               </div>
             </section>
             <section class="pcs-challenge-unit" aria-labelledby="unit-2-heading">
               <div class="pcs-challenge-unit-heading">
                 <h3 id="unit-2-heading">Unit 2 – Pengujian dan Konfigurasi BIOS</h3>
-                <span>Activities: 5</span>
+                <span>Activities: 6</span>
               </div>
               <div class="pcs-challenge-grid">
                 <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-05" aria-pressed="false">
@@ -141,17 +156,32 @@
                   <span>Analisis pembatasan core CPU, Turbo Boost, dan profil memori XMP di BIOS, lalu pulihkan performa.</span>
                   <small data-challenge-status>Belum selesai</small>
                 </button>
+                <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-22" aria-pressed="false">
+                  <span class="pcs-challenge-number">Challenge 22</span><strong>Konfigurasi SATA/AHCI &amp; Boot Mode UEFI</strong>
+                  <span>Periksa mode SATA dan Boot Mode di BIOS, kembalikan ke AHCI dan UEFI Only, lalu verifikasi boot.</span>
+                  <small data-challenge-status>Belum selesai</small>
+                </button>
               </div>
             </section>
             <section class="pcs-challenge-unit" aria-labelledby="unit-3-heading">
               <div class="pcs-challenge-unit-heading">
                 <h3 id="unit-3-heading">Unit 3 – Sistem Operasi dan Instalasi Windows</h3>
-                <span>Activities: 7</span>
+                <span>Activities: 9</span>
               </div>
               <div class="pcs-challenge-grid">
                 <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-08" aria-pressed="false">
                   <span class="pcs-challenge-number">Challenge 08</span><strong>Pemulihan Konektivitas</strong>
                   <span>Gunakan bukti jaringan untuk memperbaiki konfigurasi, verifikasi konektivitas, lalu verifikasi boot.</span>
+                  <small data-challenge-status>Belum selesai</small>
+                </button>
+                <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-17" aria-pressed="false">
+                  <span class="pcs-challenge-number">Challenge 17</span><strong>Konfigurasi IPv4 &amp; Gateway Jaringan</strong>
+                  <span>Periksa IPv4, Subnet Mask, dan Gateway pada Ethernet Status, perbaiki ke DHCP/subnet benar, lalu verifikasi.</span>
+                  <small data-challenge-status>Belum selesai</small>
+                </button>
+                <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-18" aria-pressed="false">
+                  <span class="pcs-challenge-number">Challenge 18</span><strong>Pemulihan Printer &amp; Print Spooler</strong>
+                  <span>Buka Devices and Printers, jalankan Print Spooler, bersihkan antrean, atur printer default, lalu cetak Test Page.</span>
                   <small data-challenge-status>Belum selesai</small>
                 </button>
                 <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-09" aria-pressed="false">
@@ -212,6 +242,12 @@
             <p data-pcs-case-description="PRAC-15" hidden>Instalasi Windows dari USB baru selesai dan PC memasuki tahap konfigurasi awal (OOBE) sebelum siap digunakan oleh pengguna.</p>
             <p data-pcs-case-description="PRAC-16" hidden>Windows dapat dibuka, tetapi sistem sangat lambat, kipas berputar kencang, dan aplikasi sering mengalami <strong>Not Responding</strong> sejak PC dinyalakan.</p>
             <p data-pcs-case-description="PRAC-17" hidden>Windows berjalan normal setelah instalasi ulang, tetapi tampilan layar beresolusi rendah/patah-patah dan fitur grafis belum berfungsi optimal.</p>
+            <p data-pcs-case-description="PRAC-18" hidden>Komputer dapat menyala dan adapter Ethernet aktif, tetapi tidak bisa mengakses jaringan lokal maupun internet karena konfigurasi IPv4 tidak sesuai.</p>
+            <p data-pcs-case-description="PRAC-19" hidden>PC berjalan normal, tetapi seluruh dokumen yang dikirim ke printer gagal dicetak dan menumpuk di antrean cetak.</p>
+            <p data-pcs-case-description="PRAC-20" hidden>PC menyala dan kipas berputar, tetapi monitor menampilkan <strong>No Signal</strong> dan lampu indikator <strong>VGA LED</strong> pada motherboard menyala.</p>
+            <p data-pcs-case-description="PRAC-21" hidden>PC mati mendadak setelah pengguna melaporkan suhu prosesor melonjak drastis saat menjalankan aplikasi.</p>
+            <p data-pcs-case-description="PRAC-22" hidden>PC mati total dan tidak menunjukkan respons daya atau lampu LED apa pun saat tombol power ditekan.</p>
+            <p data-pcs-case-description="PRAC-23" hidden>PC melewati POST, tetapi Windows gagal boot setelah pengaturan BIOS mengalami perubahan pada mode penyimpanan dan boot.</p>
             <p class="pcs-active-challenge" data-pcs-challenge-objective></p>
           </div>
           <div class="pcs-case-side">
@@ -283,164 +319,65 @@
                   <!-- EXTERIOR PANEL -->
                   <div data-pcs-scene-panel="exterior">
                     <div data-pcs-exterior-physical>
-                      <!-- State: ON + NO SIGNAL -->
-                      <div data-pcs-exterior-on>
-                        <div class="scene-card">
-                          <div class="scene-stage" role="group" aria-label="PC desktop dengan monitor, keyboard, dan mouse. Power ON. Monitor No Signal.">
-                            <img class="scene-base" src="./assets/pc-exterior-base.webp" width="838" height="495" loading="eager" decoding="async" alt="" />
-                            <img class="scene-base scene-case-open" data-pcs-exterior-case-open src="./assets/pc-exterior-case-open.webp" width="838" height="495" decoding="async" alt="" aria-hidden="true" hidden />
-                            <svg class="scene-overlay" viewBox="0 0 838 495" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-                              <defs>
-                                <filter id="pc-led-glow-on" x="-90%" y="-90%" width="280%" height="280%">
-                                  <feGaussianBlur stdDeviation="4"></feGaussianBlur>
-                                </filter>
-                              </defs>
-                              <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
-                                <rect x="215" y="158" width="230" height="96" rx="12" fill="#0b1529" fill-opacity="0.72" stroke="#869bb7" stroke-opacity="0.65"></rect>
-                                <rect x="314" y="172" width="32" height="22" rx="3" fill="none" stroke="#fff" stroke-width="2"></rect>
-                                <path d="M330 194v5m-11 0h22" stroke="#fff" stroke-width="2" stroke-linecap="round"></path>
-                                <text x="330" y="224" font-size="24" font-weight="700" fill="#fff">NO SIGNAL</text>
-                                <text x="330" y="242" font-size="12" fill="#cbd5e1">Check cable connection</text>
-                              </g>
-                              <g>
-                                <circle cx="761" cy="174" r="18" fill="#16a34a" opacity="0.5" filter="url(#pc-led-glow-on)"></circle>
-                                <circle cx="761" cy="174" r="12" fill="#14532d" stroke="#4ade80" stroke-width="2"></circle>
-                                <path d="M761 166v8 M755 170a9 9 0 1 0 12 0" stroke="#dcfce7" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
-                              </g>
-                            </svg>
-                            <button type="button" class="scene-monitor-hotspot" data-exterior-hotspot="monitor" data-hotspot-label="Monitor" data-hotspot-description="Layar monitor dan status tampilan PC; memilihnya belum termasuk inspeksi." aria-label="Pilih Monitor (belum inspeksi)" title="Pilih Monitor" aria-pressed="false">
-                              <span class="monitor-hotspot-label" aria-hidden="true">Monitor</span>
-                            </button>
-                            <button type="button" class="scene-power-button" data-pcs-demo-power aria-label="Matikan PC" title="Matikan PC"></button>
-                          </div>
-                          <div class="scene-meta" aria-label="Status komputer">
-                            <div class="chips-primary">
-                              <span class="chip chip-on">Power: On</span>
-                              <span class="chip">Casing: <span data-pcs-casing-status>Tertutup</span></span>
-                              <span class="chip">Listrik AC: <span data-pcs-ac-status>Terhubung</span></span>
-                            </div>
-                            <div class="chips-monitor">
-                              <span class="chip chip-monitor">Monitor: <span data-pcs-monitor-status>No Signal</span></span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- State: ON + DESKTOP -->
-                      <div data-pcs-exterior-desktop hidden>
-                        <div class="scene-card">
-                          <div class="scene-stage" role="group" aria-label="PC desktop dengan monitor, keyboard, dan mouse. Power ON. Monitor Desktop.">
-                            <img class="scene-base" src="./assets/pc-exterior-base.webp" width="838" height="495" loading="eager" decoding="async" alt="" />
-                            <img class="scene-base scene-case-open" data-pcs-exterior-case-open src="./assets/pc-exterior-case-open.webp" width="838" height="495" decoding="async" alt="" aria-hidden="true" hidden />
-                            <svg class="scene-overlay" viewBox="0 0 838 495" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-                              <defs>
-                                <linearGradient id="pc-desktop-wallpaper" x1="0" y1="0" x2="1" y2="1">
-                                  <stop offset="0%" stop-color="#1868bc"></stop>
-                                  <stop offset="100%" stop-color="#081b5f"></stop>
-                                </linearGradient>
-                                <filter id="pc-led-glow-desktop" x="-90%" y="-90%" width="280%" height="280%">
-                                  <feGaussianBlur stdDeviation="4"></feGaussianBlur>
-                                </filter>
-                              </defs>
-                              <g>
-                                <rect x="118" y="80" width="423" height="232" rx="2" fill="url(#pc-desktop-wallpaper)"></rect>
-                                <path d="M410 99L510 149L432 235L355 184Z" fill="#78baff" opacity="0.17"></path>
-                                <rect x="118" y="286" width="423" height="26" fill="#0f274b" opacity="0.92"></rect>
-                                <rect x="131" y="294" width="13" height="12" rx="2" fill="#e2e8f0"></rect>
-                                <rect x="149" y="294" width="13" height="12" rx="2" fill="#e2e8f0" opacity="0.7"></rect>
-                                <rect x="168" y="294" width="66" height="12" rx="4" fill="#e2e8f0" opacity="0.25"></rect>
-                                <rect x="135" y="99" width="28" height="31" rx="4" fill="#e2e8f0" opacity="0.85"></rect>
-                                <rect x="135" y="152" width="28" height="31" rx="4" fill="#e2e8f0" opacity="0.65"></rect>
-                              </g>
-                              <g>
-                                <circle cx="761" cy="174" r="18" fill="#16a34a" opacity="0.5" filter="url(#pc-led-glow-desktop)"></circle>
-                                <circle cx="761" cy="174" r="12" fill="#14532d" stroke="#4ade80" stroke-width="2"></circle>
-                                <path d="M761 166v8 M755 170a9 9 0 1 0 12 0" stroke="#dcfce7" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
-                              </g>
-                            </svg>
-                            <button type="button" class="scene-monitor-hotspot" data-exterior-hotspot="monitor" data-hotspot-label="Monitor" data-hotspot-description="Layar monitor dan status tampilan PC; memilihnya belum termasuk inspeksi." aria-label="Pilih Monitor (belum inspeksi)" title="Pilih Monitor" aria-pressed="false">
-                              <span class="monitor-hotspot-label" aria-hidden="true">Monitor</span>
-                            </button>
-                            <button type="button" class="scene-power-button" data-pcs-demo-power aria-label="Matikan PC" title="Matikan PC"></button>
-                          </div>
-                          <div class="scene-meta" aria-label="Status komputer">
-                            <div class="chips-primary">
-                              <span class="chip chip-on">Power: On</span>
-                              <span class="chip">Casing: <span data-pcs-casing-status>Tertutup</span></span>
-                              <span class="chip">Listrik AC: <span data-pcs-ac-status>Terhubung</span></span>
-                            </div>
-                            <div class="chips-monitor">
-                              <span class="chip chip-monitor">Monitor: <span data-pcs-monitor-status>Desktop</span></span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- State: OFF + INACTIVE -->
-                      <div data-pcs-exterior-off hidden>
-                        <div class="scene-card">
-                          <div class="scene-stage" role="group" aria-label="PC desktop dengan monitor, keyboard, dan mouse. Power OFF. Monitor Inactive.">
-                            <img class="scene-base" src="./assets/pc-exterior-base.webp" width="838" height="495" loading="eager" decoding="async" alt="" />
-                            <img class="scene-base scene-case-open" data-pcs-exterior-case-open src="./assets/pc-exterior-case-open.webp" width="838" height="495" decoding="async" alt="" aria-hidden="true" hidden />
-                            <svg class="scene-overlay" viewBox="0 0 838 495" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                      <div class="scene-card" data-pcs-exterior-card>
+                        <div class="scene-stage" data-pcs-exterior-stage role="group" aria-label="PC desktop dengan monitor, keyboard, dan mouse.">
+                          <img class="scene-base" src="./assets/pc-exterior-base.webp" width="838" height="495" loading="eager" decoding="async" alt="" />
+                          <img class="scene-base scene-case-open" data-pcs-exterior-case-open src="./assets/pc-exterior-case-open.webp" width="838" height="495" decoding="async" alt="" aria-hidden="true" hidden />
+                          <svg class="scene-overlay" viewBox="0 0 838 495" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                            <defs>
+                              <linearGradient id="pc-desktop-wallpaper" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#1868bc"></stop>
+                                <stop offset="100%" stop-color="#081b5f"></stop>
+                              </linearGradient>
+                              <filter id="pc-led-glow" x="-90%" y="-90%" width="280%" height="280%">
+                                <feGaussianBlur stdDeviation="4"></feGaussianBlur>
+                              </filter>
+                            </defs>
+                            <g data-pcs-exterior-screen="no_signal" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+                              <rect x="215" y="158" width="230" height="96" rx="12" fill="#0b1529" fill-opacity="0.72" stroke="#869bb7" stroke-opacity="0.65"></rect>
+                              <rect x="314" y="172" width="32" height="22" rx="3" fill="none" stroke="#fff" stroke-width="2"></rect>
+                              <path d="M330 194v5m-11 0h22" stroke="#fff" stroke-width="2" stroke-linecap="round"></path>
+                              <text x="330" y="224" font-size="24" font-weight="700" fill="#fff">NO SIGNAL</text>
+                              <text x="330" y="242" font-size="12" fill="#cbd5e1">Check cable connection</text>
+                            </g>
+                            <g data-pcs-exterior-screen="desktop" hidden>
+                              <rect x="118" y="80" width="423" height="232" rx="2" fill="url(#pc-desktop-wallpaper)"></rect>
+                              <path d="M410 99L510 149L432 235L355 184Z" fill="#78baff" opacity="0.17"></path>
+                              <rect x="118" y="286" width="423" height="26" fill="#0f274b" opacity="0.92"></rect>
+                              <rect x="131" y="294" width="13" height="12" rx="2" fill="#e2e8f0"></rect>
+                              <rect x="149" y="294" width="13" height="12" rx="2" fill="#e2e8f0" opacity="0.7"></rect>
+                              <rect x="168" y="294" width="66" height="12" rx="4" fill="#e2e8f0" opacity="0.25"></rect>
+                              <rect x="135" y="99" width="28" height="31" rx="4" fill="#e2e8f0" opacity="0.85"></rect>
+                              <rect x="135" y="152" width="28" height="31" rx="4" fill="#e2e8f0" opacity="0.65"></rect>
+                            </g>
+                            <g data-pcs-exterior-screen="inactive" hidden>
                               <rect x="118" y="80" width="423" height="232" rx="2" fill="#090e19"></rect>
-                            </svg>
-                            <button type="button" class="scene-monitor-hotspot" data-exterior-hotspot="monitor" data-hotspot-label="Monitor" data-hotspot-description="Layar monitor dan status tampilan PC; memilihnya belum termasuk inspeksi." aria-label="Pilih Monitor (belum inspeksi)" title="Pilih Monitor" aria-pressed="false">
-                              <span class="monitor-hotspot-label" aria-hidden="true">Monitor</span>
-                            </button>
-                            <button type="button" class="scene-power-button" data-pcs-demo-power aria-label="Nyalakan PC" title="Nyalakan PC"></button>
-                          </div>
-                          <div class="scene-meta" aria-label="Status komputer">
-                            <div class="chips-primary">
-                              <span class="chip chip-off">Power: Off</span>
-                              <span class="chip">Casing: <span data-pcs-casing-status>Tertutup</span></span>
-                              <span class="chip">Listrik AC: <span data-pcs-ac-status>Terhubung</span></span>
-                            </div>
-                            <div class="chips-monitor">
-                              <span class="chip chip-monitor">Monitor: <span data-pcs-monitor-status>Inactive</span></span>
-                            </div>
-                          </div>
+                            </g>
+                            <g data-pcs-exterior-screen="boot_error" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" hidden>
+                              <rect x="118" y="80" width="423" height="232" rx="2" fill="#080e1d"></rect>
+                              <text x="330" y="157" font-size="20" font-weight="700" fill="#f8fafc">Boot Error</text>
+                              <text x="330" y="188" font-size="15" fill="#fde68a">Windows startup could not continue.</text>
+                              <text x="330" y="211" font-size="13" fill="#cbd5e1">Review the system and try again.</text>
+                            </g>
+                            <g data-pcs-exterior-led class="pcs-power-led is-on">
+                              <circle data-pcs-exterior-led-glow cx="761" cy="174" r="18" fill="#16a34a" opacity="0.5" filter="url(#pc-led-glow)"></circle>
+                              <circle data-pcs-exterior-led-ring cx="761" cy="174" r="12" fill="#14532d" stroke="#4ade80" stroke-width="2"></circle>
+                              <path data-pcs-exterior-led-icon d="M761 166v8 M755 170a9 9 0 1 0 12 0" stroke="#dcfce7" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+                            </g>
+                          </svg>
+                          <button type="button" class="scene-monitor-hotspot" data-exterior-hotspot="monitor" data-hotspot-label="Monitor" data-hotspot-description="Layar monitor dan status tampilan PC; memilihnya belum termasuk inspeksi." aria-label="Pilih Monitor (belum inspeksi)" title="Pilih Monitor" aria-pressed="false">
+                            <span class="monitor-hotspot-label" aria-hidden="true">Monitor</span>
+                          </button>
+                          <button type="button" class="scene-power-button" data-pcs-demo-power aria-label="Matikan PC" title="Matikan PC"></button>
                         </div>
-                      </div>
-
-                      <!-- State: ON + BOOT ERROR -->
-                      <div data-pcs-exterior-boot-error hidden>
-                        <div class="scene-card">
-                          <div class="scene-stage" role="group" aria-label="PC desktop dengan monitor, keyboard, dan mouse. Power ON. Monitor Boot Error.">
-                            <img class="scene-base" src="./assets/pc-exterior-base.webp" width="838" height="495" loading="eager" decoding="async" alt="" />
-                            <img class="scene-base scene-case-open" data-pcs-exterior-case-open src="./assets/pc-exterior-case-open.webp" width="838" height="495" decoding="async" alt="" aria-hidden="true" hidden />
-                            <svg class="scene-overlay" viewBox="0 0 838 495" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-                              <defs>
-                                <filter id="pc-led-glow-booterr" x="-90%" y="-90%" width="280%" height="280%">
-                                  <feGaussianBlur stdDeviation="4"></feGaussianBlur>
-                                </filter>
-                              </defs>
-                              <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
-                                <rect x="118" y="80" width="423" height="232" rx="2" fill="#080e1d"></rect>
-                                <text x="330" y="157" font-size="20" font-weight="700" fill="#f8fafc">Boot Error</text>
-                                <text x="330" y="188" font-size="15" fill="#fde68a">Windows startup could not continue.</text>
-                                <text x="330" y="211" font-size="13" fill="#cbd5e1">Review the system and try again.</text>
-                              </g>
-                              <g>
-                                <circle cx="761" cy="174" r="18" fill="#16a34a" opacity="0.5" filter="url(#pc-led-glow-booterr)"></circle>
-                                <circle cx="761" cy="174" r="12" fill="#14532d" stroke="#4ade80" stroke-width="2"></circle>
-                                <path d="M761 166v8 M755 170a9 9 0 1 0 12 0" stroke="#dcfce7" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
-                              </g>
-                            </svg>
-                            <button type="button" class="scene-monitor-hotspot" data-exterior-hotspot="monitor" data-hotspot-label="Monitor" data-hotspot-description="Layar monitor dan status tampilan PC; memilihnya belum termasuk inspeksi." aria-label="Pilih Monitor (belum inspeksi)" title="Pilih Monitor" aria-pressed="false">
-                              <span class="monitor-hotspot-label" aria-hidden="true">Monitor</span>
-                            </button>
-                            <button type="button" class="scene-power-button" data-pcs-demo-power aria-label="Matikan PC" title="Matikan PC"></button>
+                        <div class="scene-meta" aria-label="Status komputer">
+                          <div class="chips-primary">
+                            <span class="chip chip-on" data-pcs-power-chip>Power: On</span>
+                            <span class="chip">Casing: <span data-pcs-casing-status>Tertutup</span></span>
+                            <span class="chip">Listrik AC: <span data-pcs-ac-status>Terhubung</span></span>
                           </div>
-                          <div class="scene-meta" aria-label="Status komputer">
-                            <div class="chips-primary">
-                              <span class="chip chip-on">Power: On</span>
-                              <span class="chip">Casing: <span data-pcs-casing-status>Tertutup</span></span>
-                              <span class="chip">Listrik AC: <span data-pcs-ac-status>Terhubung</span></span>
-                            </div>
-                            <div class="chips-monitor">
-                              <span class="chip chip-monitor">Monitor: <span data-pcs-monitor-status>Boot Error</span></span>
-                            </div>
+                          <div class="chips-monitor">
+                            <span class="chip chip-monitor">Monitor: <span data-pcs-monitor-status>No Signal</span></span>
                           </div>
                         </div>
                       </div>
@@ -487,6 +424,10 @@
                             <div>
                               <dt>USB Controller</dt>
                               <dd data-pcs-bios-usb-summary>Enabled</dd>
+                            </div>
+                            <div>
+                              <dt>CPU Temperature</dt>
+                              <dd data-pcs-bios-cpu-temp>42°C (Normal)</dd>
                             </div>
                           </dl>
                         </section>
@@ -615,6 +556,26 @@
                             </span>
                             <span>Device Manager</span>
                           </button>
+                          <button type="button" class="pcs-win-desktop-shortcut" data-pcs-windows-nav="vm_app">
+                            <span class="pcs-win-shortcut-icon" aria-hidden="true">
+                              <svg viewBox="0 0 48 48" fill="none" focusable="false">
+                                <rect x="7" y="9" width="34" height="26" rx="3" fill="#eff6ff" stroke="#1e40af" stroke-width="2"></rect>
+                                <path d="M16 18l8 5 8-5M16 18v10l8 5 8-5V18" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"></path>
+                                <path d="M24 23v10" stroke="#2563eb" stroke-width="2"></path>
+                                <path d="M18 39h12" stroke="#d6e9fb" stroke-width="3" stroke-linecap="round"></path>
+                              </svg>
+                            </span>
+                            <span>VM Manager</span>
+                          </button>
+                          <button type="button" class="pcs-win-desktop-shortcut" data-pcs-windows-nav="cmd">
+                            <span class="pcs-win-shortcut-icon" aria-hidden="true">
+                              <svg viewBox="0 0 48 48" fill="none" focusable="false">
+                                <rect x="7" y="10" width="34" height="28" rx="3" fill="#0f172a" stroke="#64748b" stroke-width="2"></rect>
+                                <path d="M14 20l6 4-6 4M22 28h10" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                              </svg>
+                            </span>
+                            <span>Command Prompt</span>
+                          </button>
                         </section>
 
                         <section class="pcs-win-window pcs-win-control-panel" data-pcs-windows-page="control_panel" aria-label="Control Panel" hidden>
@@ -676,7 +637,42 @@
                           </header>
                           <div class="pcs-win-toolbar">Control Panel <span aria-hidden="true">›</span> Devices and Printers</div>
                           <div class="pcs-win-window-content">
-                            <p>Perangkat printer dapat diperiksa melalui menu ini. Pengaturan printer tidak diperlukan untuk PRAC-04.</p>
+                            <p class="pcs-win-section-heading">Print Spooler &amp; Installed Printers</p>
+                            <div class="pcs-win-table-list">
+                              <div class="pcs-win-row">
+                                <div>
+                                  <strong>Print Spooler Service</strong>
+                                  <small data-pcs-win-spooler-status>Status: Running</small>
+                                </div>
+                                <div class="pcs-win-row-actions">
+                                  <button type="button" class="pcs-win-action-btn" data-pcs-win-restart-spooler>Restart Spooler</button>
+                                </div>
+                              </div>
+                              <div class="pcs-win-row">
+                                <div>
+                                  <strong>HP LaserJet Pro M404 <span class="pcs-win-badge" data-pcs-win-hp-default hidden>Default</span></strong>
+                                  <small data-pcs-win-hp-status>Ready · 0 documents in queue</small>
+                                </div>
+                                <div class="pcs-win-row-actions">
+                                  <button type="button" class="pcs-win-action-btn" data-pcs-win-set-default-printer="hp_laserjet">Set Default</button>
+                                  <button type="button" class="pcs-win-action-btn" data-pcs-win-toggle-printer-online>Use Online</button>
+                                  <button type="button" class="pcs-win-action-btn" data-pcs-win-clear-queue>Clear &amp; Resume</button>
+                                  <button type="button" class="pcs-win-action-btn" data-pcs-win-print-test>Print Test Page</button>
+                                </div>
+                              </div>
+                              <div class="pcs-win-row">
+                                <div>
+                                  <strong>Microsoft Print to PDF <span class="pcs-win-badge" data-pcs-win-pdf-default hidden>Default</span></strong>
+                                  <small>Virtual Printer · Ready</small>
+                                </div>
+                                <div class="pcs-win-row-actions">
+                                  <button type="button" class="pcs-win-action-btn" data-pcs-win-set-default-printer="microsoft_pdf">Set Default</button>
+                                </div>
+                              </div>
+                            </div>
+                            <p class="pcs-win-section-heading" style="margin-top:0.75rem;">Print Queue (HP LaserJet Pro M404)</p>
+                            <div class="pcs-win-table-list" data-pcs-win-print-queue-list></div>
+                            <p class="pcs-win-verification-message" data-pcs-win-printer-message role="status" aria-live="polite">Periksa status Print Spooler, printer default, dan antrean cetak.</p>
                           </div>
                         </section>
 
@@ -785,6 +781,57 @@
                           </div>
                         </section>
 
+                        <section class="pcs-win-window pcs-win-vmapp" data-pcs-windows-page="vm_app" aria-label="VM Manager" hidden>
+                          <header class="pcs-win-titlebar">
+                            <span class="pcs-win-title"><span aria-hidden="true">📦</span> VM Manager (VirtualBox)</span>
+                            <button type="button" class="pcs-win-window-close" data-pcs-windows-nav="desktop" aria-label="Tutup VM Manager" title="Tutup jendela">×</button>
+                          </header>
+                          <div class="pcs-win-toolbar">Virtual Machines <span aria-hidden="true">›</span> Guest List</div>
+                          <div class="pcs-win-window-content">
+                            <p class="pcs-win-section-heading">Virtual Machines</p>
+                            <div class="pcs-win-table-list">
+                              <div class="pcs-win-row">
+                                <div>
+                                  <strong>Ubuntu Server 24.04 LTS</strong>
+                                  <small data-pcs-win-vm-status>Powered Off · 2 vCPU · 2048 MB RAM</small>
+                                </div>
+                                <div class="pcs-win-row-actions">
+                                  <button type="button" class="pcs-win-action-btn" data-pcs-win-start-vm>Start VM</button>
+                                  <button type="button" class="pcs-win-action-btn" data-pcs-win-stop-vm>Stop VM</button>
+                                </div>
+                              </div>
+                              <div class="pcs-win-row">
+                                <div>
+                                  <strong>Hardware Virtualization (VT-x / AMD-V)</strong>
+                                  <small data-pcs-win-vtx-status>Enabled in BIOS</small>
+                                </div>
+                              </div>
+                            </div>
+                            <p class="pcs-win-verification-message" data-pcs-win-vm-message role="status" aria-live="polite">Pilih Start VM untuk menguji mesin virtual guest.</p>
+                          </div>
+                        </section>
+
+                        <section class="pcs-win-window pcs-win-cmd" data-pcs-windows-page="cmd" aria-label="Command Prompt" hidden>
+                          <header class="pcs-win-titlebar">
+                            <span class="pcs-win-title"><span aria-hidden="true">⌨</span> Command Prompt (cmd.exe)</span>
+                            <button type="button" class="pcs-win-window-close" data-pcs-windows-nav="desktop" aria-label="Tutup Command Prompt" title="Tutup jendela">×</button>
+                          </header>
+                          <div class="pcs-win-subtabs" role="group" aria-label="Perintah cepat CMD">
+                            <button type="button" data-pcs-win-cmd-preset="ipconfig">ipconfig</button>
+                            <button type="button" data-pcs-win-cmd-preset="ping 192.168.1.1">ping 192.168.1.1</button>
+                            <button type="button" data-pcs-win-cmd-preset="ping 8.8.8.8">ping 8.8.8.8</button>
+                            <button type="button" data-pcs-win-cmd-preset="systeminfo">systeminfo</button>
+                          </div>
+                          <div class="pcs-win-window-content">
+                            <pre class="pcs-win-cmd-output" data-pcs-win-cmd-output>Microsoft Windows [Version 10.0.22631]
+Ketik perintah atau klik tombol di atas (ipconfig, ping, systeminfo).</pre>
+                            <div class="pcs-win-cmd-input-row">
+                              <input type="text" data-pcs-win-cmd-input placeholder="Contoh: ipconfig" aria-label="Perintah Command Prompt" />
+                              <button type="button" class="pcs-win-action-btn" data-pcs-win-cmd-run>Run</button>
+                            </div>
+                          </div>
+                        </section>
+
                         <div class="pcs-win-dialog-layer" data-pcs-windows-status-window hidden>
                           <section class="pcs-win-status-dialog" role="dialog" aria-modal="true" aria-labelledby="pcs-win-status-title">
                             <header class="pcs-win-titlebar">
@@ -831,6 +878,27 @@
                                     <dd>—</dd>
                                   </div>
                                 </dl>
+                              </fieldset>
+                              <fieldset class="pcs-win-status-fieldset" data-pcs-windows-ipv4-config>
+                                <legend>IPv4 Properties (TCP/IPv4)</legend>
+                                <div class="pcs-win-ipv4-grid">
+                                  <label for="pcs-win-ipv4-mode">Mode IPv4</label>
+                                  <select id="pcs-win-ipv4-mode" data-pcs-win-ipv4-mode>
+                                    <option value="dhcp">Obtain an IP address automatically (DHCP)</option>
+                                    <option value="static">Use the following IP address (Static)</option>
+                                  </select>
+                                  <label for="pcs-win-ipv4-address">IPv4 Address</label>
+                                  <input id="pcs-win-ipv4-address" type="text" data-pcs-win-ipv4-address placeholder="192.168.1.50" />
+                                  <label for="pcs-win-ipv4-subnet">Subnet Mask</label>
+                                  <input id="pcs-win-ipv4-subnet" type="text" data-pcs-win-ipv4-subnet placeholder="255.255.255.0" />
+                                  <label for="pcs-win-ipv4-gateway">Default Gateway</label>
+                                  <input id="pcs-win-ipv4-gateway" type="text" data-pcs-win-ipv4-gateway placeholder="192.168.1.1" />
+                                  <label for="pcs-win-ipv4-dns">Preferred DNS</label>
+                                  <input id="pcs-win-ipv4-dns" type="text" data-pcs-win-ipv4-dns placeholder="8.8.8.8" />
+                                </div>
+                                <div class="pcs-win-status-actions">
+                                  <button type="button" data-pcs-win-ipv4-apply>Apply IPv4</button>
+                                </div>
                               </fieldset>
                               <p class="pcs-win-verification-message" data-pcs-windows-verification-status role="status" aria-live="polite">Koneksi belum diverifikasi.</p>
                               <div class="pcs-win-status-actions" data-pcs-windows-primary-actions>
@@ -896,15 +964,7 @@
                           </button>
                         </div>
                       </div>
-                      <div class="component-chooser" aria-label="Daftar komponen interior">
-                        <button type="button" data-interior-hotspot="psu" data-hotspot-label="PSU" data-hotspot-description="Power Supply Unit (PSU) mengubah listrik AC menjadi tegangan DC yang digunakan komponen-komponen komputer." aria-pressed="false">PSU</button>
-                        <button type="button" data-interior-hotspot="motherboard" data-hotspot-label="Motherboard" data-hotspot-description="Motherboard adalah papan sirkuit utama yang menghubungkan prosesor, RAM, penyimpanan, dan perangkat lain agar dapat saling berkomunikasi." aria-pressed="false">Motherboard</button>
-                        <button type="button" data-interior-hotspot="cpu_cooler" data-hotspot-label="CPU Cooler" data-hotspot-description="CPU Cooler membuang panas dari prosesor menggunakan heatsink dan kipas. Thermal paste membantu perpindahan panas dari CPU ke heatsink." aria-pressed="false">CPU Cooler</button>
-                        <button type="button" data-interior-hotspot="ram" data-hotspot-label="RAM (DIMM)" data-hotspot-description="Random Access Memory (RAM) menyimpan data dan instruksi yang sedang digunakan sementara oleh prosesor. Modul RAM dipasang pada slot DIMM di motherboard." aria-pressed="false">RAM (DIMM)</button>
-                        <button type="button" data-interior-hotspot="gpu" data-hotspot-label="GPU" data-hotspot-description="Graphics Processing Unit (GPU) mengolah data grafis dan menghasilkan tampilan gambar yang dikirim ke monitor." aria-pressed="false">GPU</button>
-                        <button type="button" data-interior-hotspot="ssd" data-hotspot-label="SSD" data-hotspot-description="Solid-State Drive (SSD) menyimpan sistem operasi, aplikasi, dan berkas secara permanen menggunakan memori flash." aria-pressed="false">SSD</button>
-                        <button type="button" data-interior-hotspot="dimm_latch" data-hotspot-label="Pengunci DIMM" data-hotspot-description="Pengunci DIMM adalah mekanisme pada ujung slot RAM yang membantu menahan modul memori secara mekanis saat terpasang." aria-pressed="false">Pengunci DIMM</button>
-                      </div>
+                      <div class="component-chooser" aria-label="Daftar komponen interior"></div>
                       <div class="component-detail" aria-live="polite" aria-atomic="true">
                         <strong data-selected-label>Belum ada komponen dipilih</strong>
                         <p data-selected-description>Pilih komponen pada gambar atau daftar untuk mempelajari fungsi dan perannya dalam komputer.</p>
@@ -932,12 +992,7 @@
                           </button>
                         </div>
                       </div>
-                      <div class="rear-chooser" aria-label="Daftar area rear panel">
-                        <button type="button" data-rear-hotspot="psu_inlet" data-hotspot-label="Input daya PSU" data-hotspot-description="Input daya PSU merupakan soket untuk menghubungkan kabel listrik AC dari sumber daya ke power supply komputer." aria-pressed="false">Input daya PSU</button>
-                        <button type="button" data-rear-hotspot="motherboard_io" data-hotspot-label="Port I/O motherboard" data-hotspot-description="Port I/O motherboard menghubungkan komputer dengan perangkat eksternal, seperti USB, jaringan Ethernet, audio, dan beberapa jenis keluaran video." aria-pressed="false">Port I/O motherboard</button>
-                        <button type="button" data-rear-hotspot="rear_fan" data-hotspot-label="Ventilasi belakang" data-hotspot-description="Ventilasi belakang menyediakan jalur aliran udara agar panas dari komponen di dalam casing dapat dibuang ke luar." aria-pressed="false">Ventilasi belakang</button>
-                        <button type="button" data-rear-hotspot="video_connector" data-hotspot-label="Area kabel video" data-hotspot-description="Area kabel video menyediakan konektor tampilan, seperti HDMI atau DisplayPort, untuk menghubungkan keluaran grafis PC ke monitor." aria-pressed="false">Area kabel video</button>
-                      </div>
+                      <div class="rear-chooser" aria-label="Daftar area rear panel"></div>
                       <div class="rear-detail" aria-live="polite" aria-atomic="true">
                         <strong data-rear-label>Belum ada komponen dipilih</strong>
                         <p data-rear-description>Pilih komponen pada gambar atau daftar untuk mempelajari fungsi dan perannya dalam komputer.</p>
@@ -1060,6 +1115,7 @@
   </footer>
 
   <script defer src="./scripts/cases.js"></script>
+  <script defer src="./scripts/challenges.js"></script>
   <script defer src="./scripts/engine.js"></script>
   <script defer src="./scripts/scenes.js"></script>
   <script defer src="./scripts/app.js"></script>

@@ -2,6 +2,14 @@
   "use strict";
 
   const { ACTION_META, getTargetActions, CASES } = global.PCSim;
+  const {
+    REPAIR_DIAGNOSIS_BY_CASE,
+    CHALLENGES,
+    WINDOWS_INSTALL_SCENARIOS,
+    CHALLENGE_BY_ID,
+    CHALLENGES_REQUIRING_REPLAY,
+    getInitialChallengeId
+  } = global.PCSim.Challenges;
   const Engine = global.PCSim.Engine;
   const Scenes = global.PCSim.Scenes;
 
@@ -20,124 +28,8 @@
     incorrectAction: 10,
     unsafeAction: 25
   });
-  const REPAIR_DIAGNOSIS_BY_CASE = Object.freeze({
-    "CASE-001": {
-      open_dimm_latch: "DIA-03",
-      close_dimm_latch: "DIA-03",
-      remove_ram: "DIA-03",
-      install_ram: "DIA-03"
-    },
-    "CASE-007": {
-      open_dimm_latch: "DIA-03",
-      close_dimm_latch: "DIA-03",
-      remove_ram: "DIA-03",
-      install_ram: "DIA-03",
-      install_gpu: "DIA-03",
-      install_ssd: "DIA-03"
-    },
-    "CASE-002": {
-      disconnect_video: "DIA-04",
-      connect_video: "DIA-04"
-    },
-    "CASE-003": {
-      bios_set_boot_option: "DIA-03"
-    },
-    "CASE-005": {
-      bios_set_virtualization: "DIA-03"
-    },
-    "CASE-008": {
-      bios_set_boot_option: "DIA-02",
-      install_ssd: "DIA-02"
-    },
-    "CASE-009": {
-      install_rear_fan: "DIA-02"
-    },
-    "CASE-004": {
-      windows_set_network_adapter: "DIA-02"
-    },
-    "CASE-010": {
-      move_usb_device: "DIA-03"
-    },
-    "CASE-011": {
-      bios_set_usb_controller: "DIA-03"
-    },
-    "CASE-012": {
-      bios_set_active_cores: "DIA-03",
-      bios_set_turbo_boost: "DIA-03",
-      bios_set_xmp_profile: "DIA-03"
-    },
-    "CASE-015": {
-      windows_end_task: "DIA-02",
-      windows_toggle_startup_app: "DIA-02"
-    },
-    "CASE-016": {
-      windows_update_driver: "DIA-03"
-    }
-  });
-  const CHALLENGES = [
-    { id: "CH-01", unit: 1, title: "Investigasi PC Rakitan", objective: "Ajukan diagnosis dari gejala awal, kumpulkan bukti yang relevan, tangani temuan dengan SOP, lalu uji hasilnya.", caseId: "PRAC-07", requiredEvidence: ["inspect_motherboard_led", "inspect_ram", "inspect_dimm_latch", "inspect_gpu", "inspect_ssd"] },
-    { id: "CH-02", unit: 1, title: "Investigasi Gejala Startup", objective: "Gunakan indikasi startup dan pemeriksaan fisik untuk menilai penyebab, lakukan perbaikan aman, lalu verifikasi hasil.", caseId: "PRAC-01", requiredEvidence: ["inspect_motherboard_led", "inspect_ram", "inspect_dimm_latch"] },
-    { id: "CH-03", unit: 1, title: "Investigasi Gangguan Tampilan", objective: "Ajukan diagnosis berdasarkan gejala, bandingkan beberapa sumber bukti, lakukan perbaikan yang didukung temuan, lalu validasi.", caseId: "PRAC-02", requiredEvidence: ["inspect_monitor", "inspect_monitor_power", "inspect_monitor_input", "inspect_video"] },
-    { id: "CH-04", unit: 1, title: "Investigasi Suhu dan Aliran Udara", objective: "Telusuri keluhan suhu melalui pemeriksaan sistem pendingin, tangani penyebab dengan SOP, lalu uji kembali.", caseId: "PRAC-10", requiredEvidence: ["inspect_rear_fan"] },
-    { id: "CH-05", unit: 2, title: "Pemulihan Prioritas Boot", objective: "Ajukan diagnosis, perbaiki target startup firmware, simpan perubahan, lalu verifikasi boot.", caseId: "PRAC-03", requiredBiosTabs: ["main", "boot"] },
-    { id: "CH-06", unit: 2, title: "Analisis Proses Startup", objective: "Ajukan diagnosis dari bukti sistem, atasi temuan yang terkonfirmasi dengan urutan aman, lalu verifikasi.", caseId: "PRAC-08", requiredEvidence: ["inspect_ssd"], requiredBiosTabs: ["main", "boot"] },
-    { id: "CH-07", unit: 2, title: "Investigasi Fitur Mesin Virtual", objective: "Periksa konfigurasi firmware yang relevan dengan gejala, tentukan perubahan yang diperlukan, simpan, dan verifikasi.", caseId: "PRAC-05", requiredBiosTabs: ["cpu_configuration"] },
-    { id: "CH-11", unit: 2, title: "Pemulihan Port USB dari BIOS", objective: "Periksa port USB fisik, periksa konfigurasi USB Controller di tab Advanced BIOS, aktifkan kembali, simpan, lalu verifikasi boot.", caseId: "PRAC-12", requiredEvidence: ["inspect_usb_ports"], requiredBiosTabs: ["advanced"] },
-    { id: "CH-12", unit: 2, title: "Optimasi Performa CPU & Memori", objective: "Periksa pembatasan core CPU, Turbo Boost, dan profil XMP di BIOS, pulihkan ke setelan optimal, simpan, lalu verifikasi boot.", caseId: "PRAC-13", requiredBiosTabs: ["main", "cpu_configuration"] },
-    { id: "CH-08", unit: 3, title: "Pemulihan Konektivitas", objective: "Ajukan diagnosis dari bukti jaringan, perbaiki konfigurasi, verifikasi konektivitas, lalu verifikasi boot.", caseId: "PRAC-04", requiredEvidence: ["inspect_lan_port"], requiresNetworkConnections: true, requiresEthernetDetails: true, requiresNetworkVerification: true },
-    { id: "CH-09", unit: 3, title: "Pemulihan Koneksi USB", objective: "Bandingkan bukti I/O, ajukan diagnosis, pindahkan perangkat ke konektor yang berfungsi, lalu verifikasi boot.", caseId: "PRAC-11", requiredEvidence: ["inspect_io_ports", "inspect_usb_ports"] },
-    { id: "CH-10", unit: 3, title: "Pemulihan Proses Startup", objective: "Ajukan diagnosis dari gejala, ikuti alur pemulihan yang sesuai, lindungi partisi lain, lalu verifikasi hasil.", caseId: "PRAC-06", completion: "windows-install", requiredEvidence: ["inspect_monitor"] },
-    { id: "CH-13", unit: 3, title: "Persiapan USB Bootable & Boot UEFI", objective: "Periksa monitor, ajukan diagnosis, selesaikan langkah pembuatan USB bootable UEFI, prioritas boot, partisi GPT, dan verifikasi boot.", caseId: "PRAC-14", completion: "windows-install", requiredEvidence: ["inspect_monitor"] },
-    { id: "CH-14", unit: 3, title: "Konfigurasi Awal Windows (OOBE)", objective: "Periksa monitor, ajukan diagnosis, selesaikan konfigurasi awal Windows (OOBE) hingga pemeriksaan driver, lalu verifikasi boot.", caseId: "PRAC-15", completion: "windows-install", requiredEvidence: ["inspect_monitor"] },
-    { id: "CH-15", unit: 3, title: "Investigasi Aplikasi & Task Manager", objective: "Masuk Windows, buka Task Manager, hentikan proses yang hang (End Task), nonaktifkan aplikasi startup berat, lalu verifikasi boot.", caseId: "PRAC-16", requiresTaskManager: true },
-    { id: "CH-16", unit: 3, title: "Pemulihan Driver Windows", objective: "Masuk Windows, buka Device Manager, perbarui driver grafis yang bermasalah, kembali ke eksterior, lalu verifikasi boot.", caseId: "PRAC-17", requiresDeviceManager: true }
-  ];
-  const WINDOWS_INSTALL_SCENARIOS = {
-    "CH-10": [
-      { label: "Pilih media boot", context: "Pilih media yang sesuai untuk menjalankan proses pemulihan.", answer: "usb", options: [["usb", "USB: Windows Setup"], ["network", "Network/PXE Boot"]] },
-      { label: "Persetujuan lisensi", context: "Setup tidak dapat dilanjutkan tanpa persetujuan lisensi.", answer: "accept", options: [["accept", "Setujui persyaratan lisensi"], ["decline", "Tolak persyaratan"]] },
-      { label: "Pilih jenis instalasi", context: "Pilih jalur instalasi yang sesuai dengan kondisi sistem.", answer: "custom", options: [["custom", "Custom: Install Windows only"], ["upgrade", "Upgrade Windows"]] },
-      { label: "Pilih partisi tujuan", context: "Bandingkan nama, kapasitas, dan fungsi partisi sebelum menentukan tujuan.", answer: "primary", options: [["primary", "Drive 0: Primary 100 GB"], ["recovery", "Drive 0: Recovery 600 MB"]] },
-      { label: "Tinjau perubahan partisi", context: "Pastikan perubahan yang akan diterapkan sesuai dengan tujuan dan tidak menghapus data yang diperlukan.", answer: "preserve", options: [["preserve", "Terapkan instalasi pada partisi yang dipilih"], ["erase", "Hapus seluruh partisi Drive 0"]] },
-      { label: "Atur boot pertama setelah instalasi", context: "Pilih target startup yang sesuai setelah proses pemulihan selesai.", answer: "windows", options: [["windows", "Windows Boot Manager (SSD)"], ["usb", "USB Windows Setup"]] }
-    ],
-    "CH-13": [
-      { label: "Buat USB bootable Windows", context: "Flashdisk kosong tersedia beserta file ISO Windows resmi. Pilih cara membuat media instalasi yang dapat di-boot.", answer: "tool", options: [["tool", "Gunakan Media Creation Tool / Rufus dengan file ISO resmi"], ["copy", "Salin (copy-paste) file .iso langsung ke flashdisk"]] },
-      { label: "Pilih skema partisi USB untuk UEFI", context: "BIOS target menggunakan mode UEFI Only. Tentukan skema partisi saat membuat USB bootable.", answer: "gpt", options: [["gpt", "GPT (GUID Partition Table) untuk UEFI"], ["mbr", "MBR untuk Legacy BIOS / CSM"]] },
-      { label: "Atur Boot Priority di BIOS/UEFI", context: "USB bootable sudah terpasang pada port USB. Tentukan target boot pertama untuk memulai Windows Setup.", answer: "usb_uefi", options: [["usb_uefi", "USB Drive (UEFI) sebagai Boot Option #1"], ["pxe", "Network Boot (PXE) sebagai Boot Option #1"]] },
-      { label: "Tangani pesan partisi MBR pada disk OS", context: "Windows Setup menampilkan error bahwa disk OS masih bertipe MBR. Pilih tindakan aman agar instalasi UEFI berhasil.", answer: "convert_gpt", options: [["convert_gpt", "Hapus partisi sistem lama / konversi disk OS ke GPT tanpa menghapus drive data lain"], ["disable_uefi", "Hapus seluruh disk data lain dan paksa instalasi"]] },
-      { label: "Atur Boot Priority setelah restart pertama", context: "Penyalinan file Windows selesai dan PC restart. Apa yang harus dipilih agar tidak kembali ke awal installer USB?", answer: "ssd_first", options: [["ssd_first", "Arahkan Boot Option #1 ke Windows Boot Manager (SSD) / cabut USB"], ["usb_loop", "Biarkan Boot Option #1 tetap di USB Drive"]] }
-    ],
-    "CH-14": [
-      { label: "Pilih wilayah dan tata letak keyboard", context: "PC masuk ke layar konfigurasi awal (OOBE) setelah instalasi dari USB selesai.", answer: "region_ok", options: [["region_ok", "Pilih wilayah Indonesia dan tata letak keyboard US"], ["skip_region", "Abaikan tata letak keyboard dengan bahasa acak"]] },
-      { label: "Siapkan akun pengguna & keamanan", context: "Tentukan konfigurasi akun awal agar perangkat aman sebelum diserahkan ke pengguna.", answer: "secure_account", options: [["secure_account", "Buat akun pengguna dengan kata sandi dan PIN/keamanan yang tepat"], ["blank_pass", "Buat akun tanpa kata sandi agar semua orang bisa masuk"]] },
-      { label: "Pengaturan privasi & diagnostik", context: "Tinjau opsi lokasi, diagnostik, dan periklanan pada layar privasi OOBE.", answer: "review_privacy", options: [["review_privacy", "Tinjau dan sesuaikan izin privasi sesuai kebutuhan pengguna"], ["allow_all", "Aktifkan seluruh pelacakan tanpa peninjauan"]] },
-      { label: "Pemeriksaan pasca-instalasi di Desktop", context: "Desktop Windows pertama kali muncul. Langkah apa yang wajib dilakukan teknisi sebelum menyerahkan PC?", answer: "update_drivers", options: [["update_drivers", "Jalankan Windows Update dan periksa Device Manager untuk memastikan semua driver terpasang"], ["disable_update", "Matikan Windows Update secara permanen tanpa memeriksa driver"]] }
-    ]
-  };
-  const CHALLENGE_BY_ID = Object.fromEntries(CHALLENGES.map((challenge) => [challenge.id, challenge]));
-  const CHALLENGE_BY_LEGACY_CASE = {
-    "PRAC-01": "CH-02",
-    "PRAC-02": "CH-03",
-    "PRAC-03": "CH-05",
-    "PRAC-04": "CH-08",
-    "PRAC-05": "CH-07",
-    "PRAC-06": "CH-10",
-    "PRAC-07": "CH-01",
-    "PRAC-08": "CH-06",
-    "PRAC-10": "CH-04",
-    "PRAC-11": "CH-09"
-  };
   const COMPLETED_CHALLENGES_KEY = "pcTroubleshootingSimulator.completedChallenges.v4";
   const PREVIOUS_COMPLETED_CHALLENGES_KEY = "pcTroubleshootingSimulator.completedChallenges.v3";
-  const CHALLENGES_REQUIRING_REPLAY = new Set(["CH-05", "CH-08", "CH-09", "CH-10"]);
-
-  function getInitialChallengeId() {
-    const params = new URL(window.location.href).searchParams;
-    const requestedChallenge = params.get("challenge");
-    if (requestedChallenge && CHALLENGE_BY_ID[requestedChallenge]) return requestedChallenge;
-    return CHALLENGE_BY_LEGACY_CASE[params.get("practice")] || "CH-02";
-  }
 
   function initSimulator() {
     const page = document.querySelector(".pcs-page");
@@ -211,6 +103,8 @@
     let networkVerificationPassed = false;
     let visitedTaskManager = false;
     let visitedDeviceManager = false;
+    let visitedDevicesPrinters = false;
+    let lastPrinterMessage = "Periksa status Print Spooler, printer default, dan antrean cetak.";
     let taskManagerTab = "processes";
     let installerStep = 0;
     let installerFeedback = "";
@@ -271,57 +165,42 @@
         /^(remove|install)_(psu|gpu|ssd|cpu_cooler|rear_fan|ram)$/.test(actionId) ||
         ["open_dimm_latch", "close_dimm_latch", "connect_video", "disconnect_video", "move_usb_device"].includes(actionId) ||
         actionId.startsWith("bios_set_") ||
-        ["windows_set_network_adapter", "windows_end_task", "windows_toggle_startup_app", "windows_update_driver"].includes(actionId)
+        [
+          "windows_set_network_adapter",
+          "windows_configure_ipv4",
+          "windows_restart_spooler",
+          "windows_clear_print_queue",
+          "windows_set_default_printer",
+          "windows_print_test_page",
+          "windows_end_task",
+          "windows_toggle_startup_app",
+          "windows_update_driver"
+        ].includes(actionId)
       );
     }
 
-    function isChallengeActionAllowed(actionId) {
-      if (activeChallenge.actionPolicy === "inspection-only") {
-        return actionId.startsWith("inspect_");
-      }
-      if (activeChallenge.actionPolicy === "bios-read-only") {
-        return (
-          actionId.startsWith("inspect_") ||
-          ["enter_bios", "bios_select_tab", "bios_discard_exit"].includes(actionId)
-        );
-      }
-      if (activeChallenge.actionPolicy === "network-read-only") {
-        return (
-          actionId.startsWith("inspect_") ||
-          ["open_windows", "windows_open_page", "windows_logoff_view"].includes(actionId)
-        );
-      }
+    function isChallengeActionAllowed() {
       return true;
     }
+
+    const EXPECTED_REPAIR_CHECKS = {
+      bios_set_boot_option: (p) => p?.target === "windows_boot_manager",
+      bios_set_virtualization: (p) => p?.enabled === true,
+      bios_set_usb_controller: (p) => p?.enabled === true,
+      bios_set_active_cores: (p) => p?.cores === "all",
+      bios_set_turbo_boost: (p) => p?.enabled === true,
+      bios_set_xmp_profile: (p) => p?.profile === "profile1",
+      bios_set_sata_mode: (p) => p?.mode === "ahci",
+      bios_set_boot_mode: (p) => p?.mode === "uefi",
+      windows_set_network_adapter: (p) => p?.enabled === true,
+      windows_set_default_printer: (p) => p?.printerId === "hp_laserjet"
+    };
 
     function isRepairAlignedWithDiagnosis(actionId, payload) {
       const diagnosisId = REPAIR_DIAGNOSIS_BY_CASE[caseDef.caseId]?.[actionId];
       if (!diagnosisId || submittedDiagnosisId !== diagnosisId) return false;
-      if (actionId === "bios_set_boot_option") {
-        return payload?.target === "windows_boot_manager";
-      }
-      if (actionId === "bios_set_virtualization") {
-        return payload?.enabled === true;
-      }
-      if (actionId === "bios_set_usb_controller") {
-        return payload?.enabled === true;
-      }
-      if (actionId === "bios_set_active_cores") {
-        return payload?.cores === "all";
-      }
-      if (actionId === "bios_set_turbo_boost") {
-        return payload?.enabled === true;
-      }
-      if (actionId === "bios_set_xmp_profile") {
-        return payload?.profile === "profile1";
-      }
-      if (actionId === "windows_set_network_adapter") {
-        return payload?.enabled === true;
-      }
-      if (["windows_end_task", "windows_toggle_startup_app", "windows_update_driver"].includes(actionId)) {
-        return true;
-      }
-      return true;
+      const check = EXPECTED_REPAIR_CHECKS[actionId];
+      return check ? check(payload) : true;
     }
 
     function recordRepairAction(actionId, status, label, payload) {
@@ -375,16 +254,14 @@
       if (!selectedTarget || session.state.ui.subView !== "none") return [];
       const base = getTargetActions(selectedTarget.id).filter(
         (id) =>
-          caseDef.actionIds.includes(id) &&
           ACTION_META[id] &&
           ACTION_META[id].targetId === selectedTarget.id &&
           ACTION_META[id].viewId === currentView
       );
       if (selectedTarget.id === "monitor" && currentView === "exterior") {
-        if (caseDef.firmwareActions.includes("enter_bios")) base.push("enter_bios");
-        if (caseDef.windowsActions.includes("open_windows")) base.push("open_windows");
+        base.push("enter_bios", "open_windows");
       }
-      return base.filter(isChallengeActionAllowed);
+      return base;
     }
 
     function updateActionReadiness() {
@@ -484,6 +361,9 @@
       }
       if (activeChallenge.requiresDeviceManager && !visitedDeviceManager) {
         blockers.push("Device Manager");
+      }
+      if (activeChallenge.requiresDevicesPrinters && !visitedDevicesPrinters) {
+        blockers.push("Devices and Printers");
       }
       return blockers;
     }
@@ -787,16 +667,104 @@
         q("[data-pcs-windows-adapter-status]").textContent = adapterOn ? "Enabled" : "Disabled";
         q("[data-pcs-windows-adapter-toggle]").textContent = adapterOn ? "Disable" : "Enable";
         const isHostOnly = windowsOpenAdapter === "host_only";
+        const ipv4Valid = s.os.ipv4Valid !== false;
+        const ipv4Mode = s.os.ipv4Mode || "dhcp";
         q("[data-pcs-windows-ipv4]").textContent = isHostOnly
           ? "Local network only"
-          : adapterOn
-            ? "Internet"
-            : "No network access";
+          : !adapterOn
+            ? "No network access"
+            : ipv4Valid
+              ? `Internet (${ipv4Mode === "dhcp" ? "192.168.1.50 DHCP" : s.os.ipv4Address})`
+              : `No Internet (${s.os.ipv4Address || "IPv4 salah"})`;
         q("[data-pcs-windows-ipv6]").textContent = "No network access";
         q("[data-pcs-windows-media-state]").textContent = isHostOnly || adapterOn ? "Enabled" : "Disabled";
         q("[data-pcs-windows-speed]").textContent = isHostOnly || adapterOn ? "100.0 Mbps (ilustrasi)" : "—";
         q("[data-pcs-windows-status-title]").textContent = isHostOnly ? "Ethernet 2 Status" : "Ethernet Status";
-        q("[data-pcs-windows-primary-actions]").hidden = isHostOnly || networkAudit;
+        q("[data-pcs-windows-primary-actions]").hidden = isHostOnly;
+
+        const ipv4ConfigBox = q("[data-pcs-windows-ipv4-config]");
+        ipv4ConfigBox.hidden = isHostOnly;
+        if (!ipv4ConfigBox.hidden) {
+          const modeSelect = q("[data-pcs-win-ipv4-mode]");
+          if (document.activeElement !== modeSelect) modeSelect.value = ipv4Mode;
+          const isStatic = modeSelect.value === "static";
+          const addrInput = q("[data-pcs-win-ipv4-address]");
+          const subInput = q("[data-pcs-win-ipv4-subnet]");
+          const gwInput = q("[data-pcs-win-ipv4-gateway]");
+          const dnsInput = q("[data-pcs-win-ipv4-dns]");
+          if (document.activeElement !== addrInput) addrInput.value = s.os.ipv4Address || "192.168.1.50";
+          if (document.activeElement !== subInput) subInput.value = s.os.ipv4Subnet || "255.255.255.0";
+          if (document.activeElement !== gwInput) gwInput.value = s.os.ipv4Gateway || "192.168.1.1";
+          if (document.activeElement !== dnsInput) dnsInput.value = s.os.ipv4Dns || "8.8.8.8";
+          addrInput.disabled = !isStatic;
+          subInput.disabled = !isStatic;
+          gwInput.disabled = !isStatic;
+          dnsInput.disabled = !isStatic;
+        }
+
+        // Devices and Printers rendering
+        const spoolerRunning = s.os.printSpoolerRunning !== false;
+        const printerOnline = s.os.printerOnline !== false;
+        const queueCount = s.os.printerQueueCount ?? 0;
+        const defaultPrinter = s.os.defaultPrinterId || "hp_laserjet";
+        const spoolerStatusEl = q("[data-pcs-win-spooler-status]");
+        spoolerStatusEl.textContent = spoolerRunning ? "Status: Running" : "Status: Stopped (Layanan berhenti)";
+        spoolerStatusEl.classList.toggle("is-warning", !spoolerRunning);
+        q("[data-pcs-win-hp-default]").hidden = defaultPrinter !== "hp_laserjet";
+        q("[data-pcs-win-pdf-default]").hidden = defaultPrinter !== "microsoft_pdf";
+        const hpStatusEl = q("[data-pcs-win-hp-status]");
+        hpStatusEl.textContent = `${printerOnline ? "Ready" : "Offline / Paused"} · ${queueCount} document(s) in queue`;
+        q("[data-pcs-win-hp-status]").classList.toggle("is-warning", !printerOnline || queueCount > 0);
+        q("[data-pcs-win-toggle-printer-online]").textContent = printerOnline ? "Use Offline" : "Use Online";
+        const queueListEl = q("[data-pcs-win-print-queue-list]");
+        queueListEl.replaceChildren();
+        if (queueCount === 0) {
+          const emptyRow = document.createElement("div");
+          emptyRow.className = "pcs-win-row";
+          emptyRow.innerHTML = "<div><strong>Antrean cetak kosong</strong><small>Tidak ada dokumen yang menunggu.</small></div>";
+          queueListEl.append(emptyRow);
+        } else {
+          const sampleJobs = [
+            { name: "Laporan_Jaringan.pdf", state: printerOnline ? "Spooling" : "Error - Printer Offline" },
+            { name: "Jadwal_Lab_Komputer.docx", state: s.os.printerQueuePaused ? "Paused" : "Waiting" },
+            { name: "Topologi_LAN.png", state: "Pending" }
+          ].slice(0, queueCount);
+          for (const job of sampleJobs) {
+            const row = document.createElement("div");
+            row.className = "pcs-win-row";
+            const info = document.createElement("div");
+            const title = document.createElement("strong");
+            title.textContent = job.name;
+            const sub = document.createElement("small");
+            sub.textContent = job.state;
+            info.append(title, sub);
+            const actions = document.createElement("div");
+            actions.className = "pcs-win-row-actions";
+            const cancelBtn = document.createElement("button");
+            cancelBtn.type = "button";
+            cancelBtn.className = "pcs-win-action-btn";
+            cancelBtn.dataset.pcsWinCancelJob = job.name;
+            cancelBtn.textContent = "Cancel";
+            actions.append(cancelBtn);
+            row.append(info, actions);
+            queueListEl.append(row);
+          }
+        }
+        q("[data-pcs-win-printer-message]").textContent = lastPrinterMessage;
+
+        // VM Manager rendering
+        const vtxEnabled = s.firmware.savedSettings.virtualizationEnabled !== false;
+        const vmRunning = !!s.os.vmRunning && vtxEnabled;
+        q("[data-pcs-win-vm-status]").textContent = vmRunning
+          ? "Running · 2 vCPU · 2048 MB RAM"
+          : "Powered Off · 2 vCPU · 2048 MB RAM";
+        const vtxEl = q("[data-pcs-win-vtx-status]");
+        vtxEl.textContent = vtxEnabled
+          ? "Enabled in BIOS (VT-x / AMD-V Ready)"
+          : "⚠ Disabled in BIOS (VT-x / AMD-V Unavailable)";
+        vtxEl.classList.toggle("is-warning", !vtxEnabled);
+        q("[data-pcs-win-start-vm]").disabled = vmRunning;
+        q("[data-pcs-win-stop-vm]").disabled = !vmRunning;
         const windowsNote = q("[data-pcs-windows-host-note]");
         windowsNote.hidden = !isHostOnly && !networkAudit;
         windowsNote.textContent = networkAudit
@@ -879,10 +847,12 @@
           q("[data-pcs-bios-usb-summary]").textContent =
             draft.usbControllerEnabled !== false ? "Enabled" : "Disabled";
         }
-        q('[data-pcs-bios-exit="save"]').disabled = biosAudit;
-        q("[data-pcs-bios-readonly-note]").hidden = !biosAudit;
+        q('[data-pcs-bios-exit="save"]').disabled = false;
+        q("[data-pcs-bios-readonly-note]").hidden = true;
         q("[data-pcs-bios-processor]").textContent = `${s.physical.processorAvailableCores} Cores`;
         q("[data-pcs-bios-storage]").textContent = s.physical.ssdInstalled ? "SSD Detected" : "SSD Not Detected";
+        const cpuCoolerOk = s.physical.cpuCoolerInstalled !== false && s.physical.cpuCoolerSeated !== false;
+        q("[data-pcs-bios-cpu-temp]").textContent = cpuCoolerOk ? "42°C (Normal)" : "94°C (Overheating)";
         for (const bt of page.querySelectorAll("[data-pcs-bios-tab-target]")) {
           const cur = bt.dataset.pcsBiosTabTarget === s.ui.biosTab;
           bt.classList.toggle("is-current", cur);
@@ -893,10 +863,29 @@
         }
       }
 
-      q("[data-pcs-exterior-on]").hidden = disp !== "no_signal";
-      q("[data-pcs-exterior-desktop]").hidden = disp !== "desktop";
-      q("[data-pcs-exterior-off]").hidden = disp !== "inactive";
-      q("[data-pcs-exterior-boot-error]").hidden = disp !== "boot_error";
+      const screenKey = disp === "bios" ? "inactive" : disp;
+      for (const screenLayer of viewStage.querySelectorAll("[data-pcs-exterior-screen]")) {
+        screenLayer.hidden = screenLayer.dataset.pcsExteriorScreen !== screenKey;
+      }
+      const isPowerOn = s.operational.power === "on";
+      const ledLayer = viewStage.querySelector("[data-pcs-exterior-led]");
+      if (ledLayer) {
+        ledLayer.hidden = false;
+        ledLayer.classList.toggle("is-on", isPowerOn);
+        ledLayer.classList.toggle("is-off", !isPowerOn);
+      }
+      const powerChip = viewStage.querySelector("[data-pcs-power-chip]");
+      if (powerChip) {
+        powerChip.textContent = isPowerOn ? "Power: On" : "Power: Off";
+        powerChip.classList.toggle("chip-on", isPowerOn);
+        powerChip.classList.toggle("chip-off", !isPowerOn);
+      }
+      const demoPowerBtn = viewStage.querySelector("[data-pcs-demo-power]");
+      if (demoPowerBtn) {
+        const powerLabel = isPowerOn ? "Matikan PC" : "Nyalakan PC";
+        demoPowerBtn.setAttribute("aria-label", powerLabel);
+        demoPowerBtn.title = powerLabel;
+      }
 
       for (const openImg of viewStage.querySelectorAll("[data-pcs-exterior-case-open]")) {
         openImg.hidden = !s.physical.caseOpen;
@@ -1091,10 +1080,30 @@
       ) {
         visitedDeviceManager = true;
       }
-      if (payload.type === "windows_set_network_adapter") {
+      if (
+        res.status === "navigated" &&
+        payload.type === "windows_open_page" &&
+        payload.page === "devices_printers"
+      ) {
+        visitedDevicesPrinters = true;
+      }
+      if (payload.type === "windows_set_network_adapter" || payload.type === "windows_configure_ipv4") {
         networkVerificationPassed = false;
         recordRepairAction(payload.type, res.status, label, payload);
-      } else if (["windows_end_task", "windows_toggle_startup_app", "windows_update_driver"].includes(payload.type)) {
+      } else if (
+        [
+          "windows_end_task",
+          "windows_toggle_startup_app",
+          "windows_update_driver",
+          "windows_restart_spooler",
+          "windows_clear_print_queue",
+          "windows_set_default_printer",
+          "windows_print_test_page"
+        ].includes(payload.type)
+      ) {
+        if (payload.type.startsWith("windows_") && session.state.ui.windowsPage === "devices_printers") {
+          lastPrinterMessage = res.message;
+        }
         recordRepairAction(payload.type, res.status, label, payload);
       } else if (payload.type === "verify_network") {
         networkVerificationPassed = res.status === "verified";
@@ -1132,20 +1141,18 @@
         return;
       }
 
-      if (actionId === "enter_bios" && caseDef.firmwareActions.includes("enter_bios")) {
+      if (actionId === "enter_bios") {
         runFirmware({ type: "enter_bios" }, "Masuk BIOS");
         return;
       }
-      if (actionId === "open_windows" && caseDef.windowsActions.includes("open_windows")) {
+      if (actionId === "open_windows") {
         runWindows({ type: "open_windows" }, "Masuk Windows");
         return;
       }
-      if (actionId === "verify_network" && caseDef.windowsActions.includes("verify_network")) {
+      if (actionId === "verify_network") {
         runWindows({ type: "verify_network" }, "Verifikasi Koneksi");
         return;
       }
-
-      if (!caseDef.actionIds.includes(actionId)) return;
 
       const meta = ACTION_META[actionId];
       if (!meta) return;
@@ -1250,6 +1257,8 @@
       networkVerificationPassed = false;
       visitedTaskManager = false;
       visitedDeviceManager = false;
+      visitedDevicesPrinters = false;
+      lastPrinterMessage = "Periksa status Print Spooler, printer default, dan antrean cetak.";
       taskManagerTab = "processes";
       installerStep = 0;
       installerFeedback = "";
@@ -1466,7 +1475,7 @@
       const winNavBtn = target.closest("[data-pcs-windows-nav]");
       if (winNavBtn && session.state.ui.subView === "windows") {
         const dest = winNavBtn.dataset.pcsWindowsNav;
-        if (["desktop", "control_panel", "network_connections", "devices_printers", "task_manager", "device_manager"].includes(dest)) {
+        if (["desktop", "control_panel", "network_connections", "devices_printers", "task_manager", "device_manager", "vm_app", "cmd"].includes(dest)) {
           runWindows({ type: "windows_open_page", page: dest }, `Buka ${winNavBtn.textContent?.trim() || "Windows"}`);
         }
         return;
@@ -1494,6 +1503,108 @@
 
       if (target.closest("[data-pcs-win-update-driver]") && session.state.ui.subView === "windows" && session.state.ui.windowsPage === "device_manager") {
         runWindows({ type: "windows_update_driver" }, "Update Display Driver");
+        return;
+      }
+
+      if (target.closest("[data-pcs-win-restart-spooler]") && session.state.ui.subView === "windows" && session.state.ui.windowsPage === "devices_printers") {
+        runWindows({ type: "windows_restart_spooler" }, "Restart Print Spooler");
+        return;
+      }
+
+      if (target.closest("[data-pcs-win-clear-queue]") && session.state.ui.subView === "windows" && session.state.ui.windowsPage === "devices_printers") {
+        runWindows({ type: "windows_clear_print_queue" }, "Clear & Resume Print Queue");
+        return;
+      }
+
+      const defaultPrinterBtn = target.closest("[data-pcs-win-set-default-printer]");
+      if (defaultPrinterBtn && session.state.ui.subView === "windows" && session.state.ui.windowsPage === "devices_printers") {
+        runWindows(
+          { type: "windows_set_default_printer", printerId: defaultPrinterBtn.dataset.pcsWinSetDefaultPrinter },
+          "Set Default Printer"
+        );
+        return;
+      }
+
+      if (target.closest("[data-pcs-win-print-test]") && session.state.ui.subView === "windows" && session.state.ui.windowsPage === "devices_printers") {
+        runWindows({ type: "windows_print_test_page" }, "Print Test Page");
+        return;
+      }
+
+      if (target.closest("[data-pcs-win-toggle-printer-online]") && session.state.ui.subView === "windows" && session.state.ui.windowsPage === "devices_printers") {
+        runWindows({ type: "windows_toggle_printer_online" }, "Ubah Status Online/Offline Printer");
+        return;
+      }
+
+      const cancelJobBtn = target.closest("[data-pcs-win-cancel-job]");
+      if (cancelJobBtn && session.state.ui.subView === "windows" && session.state.ui.windowsPage === "devices_printers") {
+        runWindows({ type: "windows_cancel_print_job" }, `Cancel Print Job (${cancelJobBtn.dataset.pcsWinCancelJob})`);
+        return;
+      }
+
+      if (target.closest("[data-pcs-win-start-vm]") && session.state.ui.subView === "windows" && session.state.ui.windowsPage === "vm_app") {
+        runWindows({ type: "windows_start_vm" }, "Start VM (Ubuntu Server)");
+        q("[data-pcs-win-vm-message]").textContent = accessMessageEl.textContent;
+        return;
+      }
+
+      if (target.closest("[data-pcs-win-stop-vm]") && session.state.ui.subView === "windows" && session.state.ui.windowsPage === "vm_app") {
+        runWindows({ type: "windows_stop_vm" }, "Stop VM (Ubuntu Server)");
+        q("[data-pcs-win-vm-message]").textContent = accessMessageEl.textContent;
+        return;
+      }
+
+      const cmdPresetBtn = target.closest("[data-pcs-win-cmd-preset]");
+      if ((cmdPresetBtn || target.closest("[data-pcs-win-cmd-run]")) && session.state.ui.subView === "windows" && session.state.ui.windowsPage === "cmd") {
+        const rawCmd = (cmdPresetBtn ? cmdPresetBtn.dataset.pcsWinCmdPreset : q("[data-pcs-win-cmd-input]").value).trim();
+        const cmd = rawCmd.toLowerCase();
+        const s = session.state;
+        const ipv4Eval = Engine.evaluateIpv4Config(s.os);
+        let out = `C:\\Users\\Teknisi> ${rawCmd}\n`;
+        if (cmd === "ipconfig") {
+          if (!s.os.networkAdapterEnabled) {
+            out += "Ethernet adapter Ethernet:\n   Media State . . . . . . . . . . . : Media disconnected";
+          } else {
+            const addr = s.os.ipv4Mode === "dhcp" ? "192.168.1.50" : (s.os.ipv4Address || "169.254.12.34");
+            const sub = s.os.ipv4Mode === "dhcp" ? "255.255.255.0" : (s.os.ipv4Subnet || "255.255.0.0");
+            const gw = s.os.ipv4Mode === "dhcp" ? "192.168.1.1" : (s.os.ipv4Gateway || "");
+            out += `Ethernet adapter Ethernet:\n   DHCP Enabled. . . . . . . . . . . : ${s.os.ipv4Mode === "dhcp" ? "Yes" : "No"}\n   IPv4 Address. . . . . . . . . . . : ${addr}\n   Subnet Mask . . . . . . . . . . . : ${sub}\n   Default Gateway . . . . . . . . . : ${gw || "(none)"}`;
+          }
+        } else if (cmd.startsWith("ping ")) {
+          const host = cmd.slice(5).trim();
+          if (!s.os.networkAdapterEnabled || !ipv4Eval.valid) {
+            out += `Pinging ${host} with 32 bytes of data:\nPING: transmit failed. General failure. (${!s.os.networkAdapterEnabled ? "Adapter Disabled" : ipv4Eval.reason})`;
+          } else {
+            out += `Pinging ${host} with 32 bytes of data:\nReply from ${host}: bytes=32 time=1ms TTL=64\nReply from ${host}: bytes=32 time=1ms TTL=64\nPackets: Sent = 2, Received = 2, Lost = 0 (0% loss)`;
+          }
+        } else if (cmd === "systeminfo") {
+          const fw = s.firmware.savedSettings;
+          out += `Processor Cores Active : ${fw.activeProcessorCores === "all" ? s.physical.processorAvailableCores : fw.activeProcessorCores}\nVirtualization (VT-x)  : ${fw.virtualizationEnabled !== false ? "Enabled" : "Disabled"}\nMemory Speed           : ${fw.xmpProfile === "profile1" ? "DDR4-3200 (XMP)" : "DDR4-2133"}\nDisplay Driver         : ${s.os.displayDriverStatus === "error" ? "Microsoft Basic Display Adapter (Error)" : "NVIDIA GeForce Graphics (OK)"}\nPrint Spooler          : ${s.os.printSpoolerRunning !== false ? "Running" : "Stopped"}`;
+        } else {
+          out += `'${rawCmd}' is not recognized. Try: ipconfig, ping 192.168.1.1, ping 8.8.8.8, systeminfo`;
+        }
+        q("[data-pcs-win-cmd-output]").textContent = out;
+        if (!cmdPresetBtn) q("[data-pcs-win-cmd-input]").value = "";
+        return;
+      }
+
+      if (
+        target.closest("[data-pcs-win-ipv4-apply]") &&
+        windowsOpenAdapter === "ethernet" &&
+        session.state.ui.subView === "windows" &&
+        session.state.ui.windowsPage === "network_connections"
+      ) {
+        const mode = q("[data-pcs-win-ipv4-mode]").value;
+        runWindows(
+          {
+            type: "windows_configure_ipv4",
+            mode,
+            address: q("[data-pcs-win-ipv4-address]").value,
+            subnet: q("[data-pcs-win-ipv4-subnet]").value,
+            gateway: q("[data-pcs-win-ipv4-gateway]").value,
+            dns: q("[data-pcs-win-ipv4-dns]").value
+          },
+          mode === "dhcp" ? "Atur IPv4 ke DHCP" : "Terapkan IPv4 Statis"
+        );
         return;
       }
 
@@ -1620,11 +1731,18 @@
       }
     });
 
-    // BIOS select changes
+    // Windows IPv4 mode & BIOS select changes
     page.addEventListener("change", (event) => {
-      if (phase !== "active" || session.state.ui.subView !== "bios") return;
       const target = event.target;
       if (!(target instanceof HTMLSelectElement)) return;
+      if (target.matches("[data-pcs-win-ipv4-mode]") && session.state.ui.subView === "windows") {
+        const isStatic = target.value === "static";
+        for (const sel of ["address", "subnet", "gateway", "dns"]) {
+          q(`[data-pcs-win-ipv4-${sel}]`).disabled = !isStatic;
+        }
+        return;
+      }
+      if (phase !== "active" || session.state.ui.subView !== "bios") return;
       if (target.matches("[data-pcs-bios-cores]")) {
         const val = target.value;
         if (val === "all" || ["1", "2", "4"].includes(val)) {

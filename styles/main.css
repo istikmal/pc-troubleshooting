@@ -851,6 +851,7 @@ a:hover {
 
 .scene-overlay {
   pointer-events: none;
+  z-index: 2;
 }
 
 .scene-monitor-hotspot {
@@ -890,7 +891,7 @@ a:hover {
 
 .scene-power-button {
   cursor: pointer;
-  z-index: 2;
+  z-index: 4;
   background: transparent;
   border: 2px solid transparent;
   border-radius: 50%;
@@ -2230,8 +2231,95 @@ a:hover {
 
 .pcs-learning-diagnosis[hidden],
 .pcs-practice-finish-summary[hidden],
-[data-pcs-log-empty][hidden] {
+[data-pcs-log-empty][hidden],
+.pcs-win-badge[hidden],
+[data-pcs-exterior-screen][hidden],
+[data-pcs-exterior-led][hidden] {
   display: none !important;
+}
+
+.pcs-win-badge {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1e40af;
+  font-size: 0.72rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.pcs-win-ipv4-grid {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 0.45rem 0.65rem;
+  align-items: center;
+  margin-bottom: 0.65rem;
+}
+
+.pcs-win-ipv4-grid label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.pcs-win-ipv4-grid input,
+.pcs-win-ipv4-grid select {
+  width: 100%;
+  padding: 0.3rem 0.45rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  background: #fff;
+  color: #0f172a;
+}
+
+.pcs-win-ipv4-grid input:disabled {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.pcs-power-led.is-off [data-pcs-exterior-led-glow] {
+  opacity: 0;
+}
+
+.pcs-power-led.is-off [data-pcs-exterior-led-ring] {
+  fill: #1e293b;
+  stroke: #ef4444;
+}
+
+.pcs-power-led.is-off [data-pcs-exterior-led-icon] {
+  stroke: #fca5a5;
+}
+
+.pcs-win-cmd-output {
+  margin: 0 0 0.65rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 6px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  max-height: 165px;
+  overflow-y: auto;
+}
+
+.pcs-win-cmd-input-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pcs-win-cmd-input-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.8rem;
 }
 
 /* Responsive */

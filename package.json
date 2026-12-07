@@ -1,0 +1,9 @@
+{
+  "name": "pc-troubleshooting-simulator",
+  "version": "1.0.0",
+  "description": "Interactive PC Troubleshooting Simulator (Hardware, BIOS/UEFI, Windows Networking, Printer & VM)",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}
