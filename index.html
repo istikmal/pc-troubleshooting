@@ -338,7 +338,7 @@
                               <rect x="314" y="172" width="32" height="22" rx="3" fill="none" stroke="#fff" stroke-width="2"></rect>
                               <path d="M330 194v5m-11 0h22" stroke="#fff" stroke-width="2" stroke-linecap="round"></path>
                               <text x="330" y="224" font-size="24" font-weight="700" fill="#fff">NO SIGNAL</text>
-                              <text x="330" y="242" font-size="12" fill="#cbd5e1">Check cable connection</text>
+                              <text x="330" y="242" font-size="12" fill="#cbd5e1" data-pcs-no-signal-detail>PC menyala · sinyal belum ada</text>
                             </g>
                             <g data-pcs-exterior-screen="desktop" hidden>
                               <rect x="118" y="80" width="423" height="232" rx="2" fill="url(#pc-desktop-wallpaper)"></rect>
@@ -367,6 +367,9 @@
                           </svg>
                           <button type="button" class="scene-monitor-hotspot" data-exterior-hotspot="monitor" data-hotspot-label="Monitor" data-hotspot-description="Layar monitor dan status tampilan PC; memilihnya belum termasuk inspeksi." aria-label="Pilih Monitor (belum inspeksi)" title="Pilih Monitor" aria-pressed="false">
                             <span class="monitor-hotspot-label" aria-hidden="true">Monitor</span>
+                          </button>
+                          <button type="button" class="scene-system-hotspot" data-exterior-hotspot="pc_system" data-hotspot-label="PC System" data-hotspot-description="Status daya, AC, casing, startup, POST, dan verifikasi boot untuk keseluruhan sistem." aria-label="Pilih PC System" title="Pilih PC System" aria-pressed="false">
+                            <span class="screen-reader-only">PC System</span>
                           </button>
                           <button type="button" class="scene-power-button" data-pcs-demo-power aria-label="Matikan PC" title="Matikan PC"></button>
                         </div>

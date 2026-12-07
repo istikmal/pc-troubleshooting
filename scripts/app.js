@@ -226,9 +226,7 @@
     }
 
     function rejectChallengeAction(label) {
-      const message = activeChallenge.actionPolicy === "bios-read-only"
-        ? "Challenge ini hanya untuk audit BIOS; perubahan konfigurasi tidak diterapkan."
-        : "Challenge ini berfokus pada audit/diagnosis; tindakan perubahan tidak tersedia.";
+      const message = "Tindakan ditolak oleh engine. Periksa prasyarat, tampilan, dan urutan operasi.";
       accessMessageEl.textContent = message;
       actionStatus.textContent = message;
       appendLog("ditolak", `${label}: ${message}`);
@@ -327,12 +325,18 @@
       blank.value = "";
       blank.textContent = "-- Pilih diagnosis --";
       diagnosisSelect.append(blank);
-      for (const opt of caseDef.learning.diagnosisOptions) {
-        const el = document.createElement("option");
-        el.value = opt.id;
-        el.textContent = opt.label;
-        diagnosisSelect.append(el);
-      }
+      Object.values(CASES).forEach((diagnosisCase, caseIndex) => {
+        const group = document.createElement("optgroup");
+        group.label = `${diagnosisCase.displayId} — ${diagnosisCase.summaryTitle}`;
+        diagnosisCase.learning.diagnosisOptions.forEach((opt, optionIndex) => {
+          const el = document.createElement("option");
+          el.value = `${caseIndex}:${optionIndex}`;
+          el.dataset.diagnosisId = opt.id;
+          el.textContent = opt.label;
+          group.append(el);
+        });
+        diagnosisSelect.append(group);
+      });
       diagnosisSelect.value = "";
       submitDiagnosisBtn.disabled = true;
     }
@@ -506,7 +510,7 @@
           "Simulasi instalasi",
           tuntas
             ? "Windows berhasil diinstal dan boot telah diverifikasi."
-            : `Selesai ${installerStep} dari ${WINDOWS_INSTALL_STEPS.length} langkah instalasi; restart dan verifikasi boot juga diperlukan.`
+            : `Selesai ${installerStep} dari ${getInstallSteps().length} langkah instalasi; restart dan verifikasi boot juga diperlukan.`
         );
         addField("Catatan", "Ini adalah simulasi pembelajaran Windows Setup; tidak mengubah sistem operasi perangkat.");
         practiceResultEl.hidden = false;
@@ -656,6 +660,12 @@
       const disp = s.operational.display;
       const inBios = s.ui.subView === "bios";
       const inWindows = s.ui.subView === "windows";
+      const noSignalDetail = viewStage.querySelector("[data-pcs-no-signal-detail]");
+      if (noSignalDetail) {
+        noSignalDetail.textContent = s.physical.videoCableConnected
+          ? "PC menyala · sinyal belum ada"
+          : "Periksa kabel video";
+      }
 
       q("[data-pcs-bios-view]").hidden = !inBios;
       q("[data-pcs-windows-view]").hidden = !inWindows;
@@ -663,7 +673,7 @@
 
       if (inWindows) {
         const adapterOn = s.os.networkAdapterEnabled;
-        const networkAudit = activeChallenge.actionPolicy === "network-read-only";
+        const networkAudit = false;
         q("[data-pcs-windows-adapter-status]").textContent = adapterOn ? "Enabled" : "Disabled";
         q("[data-pcs-windows-adapter-toggle]").textContent = adapterOn ? "Disable" : "Enable";
         const isHostOnly = windowsOpenAdapter === "host_only";
@@ -826,7 +836,6 @@
       }
 
       if (inBios) {
-        const biosAudit = activeChallenge.actionPolicy === "bios-read-only";
         const draft = s.firmware.draftSettings;
         if (draft) {
           q("[data-pcs-bios-cores]").value = String(draft.activeProcessorCores);
@@ -919,7 +928,6 @@
 
       for (const ctrl of page.querySelectorAll("[data-pcs-preview-control]")) {
         const type = ctrl.dataset.pcsPreviewControl;
-        const challengeReadOnly = Boolean(activeChallenge.actionPolicy);
         const labelNode = ctrl.querySelector("[data-pcs-control-label]");
         if (type === "power" && labelNode) {
           labelNode.textContent = s.operational.power === "on" ? "Matikan PC" : "Nyalakan PC";
@@ -933,13 +941,13 @@
         }
 
         if (type === "verify") {
-          ctrl.disabled = inBios || challengeReadOnly;
+          ctrl.disabled = inBios;
         } else if (type !== "reset") {
-          ctrl.disabled = inBios || inWindows || challengeReadOnly;
+          ctrl.disabled = inBios || inWindows;
         }
       }
       for (const powerControl of page.querySelectorAll("[data-pcs-demo-power]")) {
-        powerControl.disabled = Boolean(activeChallenge.actionPolicy);
+        powerControl.disabled = false;
       }
 
       for (const tabBtn of viewStage.querySelectorAll("[data-pcs-view-target]")) {
@@ -1419,8 +1427,10 @@
     submitDiagnosisBtn.addEventListener("click", () => {
       if (phase !== "active" || !diagnosisSelect.value) return;
       diagnosisAttempts += 1;
-      const isCorrect = diagnosisSelect.value === caseDef.learning.diagnosisMatch;
-      submittedDiagnosisId = diagnosisSelect.value;
+      const selectedOption = diagnosisSelect.options[diagnosisSelect.selectedIndex];
+      const selectedDiagnosisId = selectedOption.dataset.diagnosisId;
+      const isCorrect = selectedDiagnosisId === caseDef.learning.diagnosisMatch;
+      submittedDiagnosisId = selectedDiagnosisId;
       if (repairStarted || verificationAttempted) {
         applyOrderPenalty("Diagnosis diajukan setelah tindakan perbaikan/verifikasi");
       }
@@ -1429,7 +1439,7 @@
       }
       diagnosisSubmitted = true;
       lastDiagnosisFeedback = {
-        selectedId: diagnosisSelect.value,
+        selectedId: selectedDiagnosisId,
         correct: isCorrect,
         message: isCorrect
           ? caseDef.learning.correctDiagnosisFeedback

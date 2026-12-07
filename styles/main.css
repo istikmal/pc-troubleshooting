@@ -889,6 +889,28 @@ a:hover {
   outline: 2px solid #bfdbfe;
 }
 
+.scene-system-hotspot {
+  z-index: 3;
+  cursor: pointer;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  width: 21%;
+  height: 61%;
+  padding: 0;
+  position: absolute;
+  top: 23%;
+  left: 68%;
+}
+
+.scene-system-hotspot:hover,
+.scene-system-hotspot:focus-visible,
+.scene-system-hotspot[aria-pressed="true"] {
+  outline-offset: 2px;
+  border-color: #2563eb;
+  outline: 2px solid #bfdbfe;
+}
+
 .scene-power-button {
   cursor: pointer;
   z-index: 4;
