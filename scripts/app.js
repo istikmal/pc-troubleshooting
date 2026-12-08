@@ -90,6 +90,7 @@
     let currentView = "exterior";
     let selectedTarget = null;
     let windowsOpenAdapter = null; // null | "ethernet" | "host_only"
+    let windowsWasOpened = false;
     let revealedHintCount = 0;
     let score = 100;
     let diagnosisSubmitted = false;
@@ -163,6 +164,7 @@
     function isRepairAction(actionId) {
       return (
         /^(remove|install)_(psu|gpu|ssd|cpu_cooler|rear_fan|ram)$/.test(actionId) ||
+        actionId === "replace_thermal_paste" ||
         ["open_dimm_latch", "close_dimm_latch", "connect_video", "disconnect_video", "move_usb_device"].includes(actionId) ||
         actionId.startsWith("bios_set_") ||
         [
@@ -254,7 +256,8 @@
         (id) =>
           ACTION_META[id] &&
           ACTION_META[id].targetId === selectedTarget.id &&
-          ACTION_META[id].viewId === currentView
+          ACTION_META[id].viewId === currentView &&
+          (id !== "replace_thermal_paste" || caseDef.caseId === "CASE-020")
       );
       if (selectedTarget.id === "monitor" && currentView === "exterior") {
         base.push("enter_bios", "open_windows");
@@ -325,18 +328,12 @@
       blank.value = "";
       blank.textContent = "-- Pilih diagnosis --";
       diagnosisSelect.append(blank);
-      Object.values(CASES).forEach((diagnosisCase, caseIndex) => {
-        const group = document.createElement("optgroup");
-        group.label = `${diagnosisCase.displayId} — ${diagnosisCase.summaryTitle}`;
-        diagnosisCase.learning.diagnosisOptions.forEach((opt, optionIndex) => {
-          const el = document.createElement("option");
-          el.value = `${caseIndex}:${optionIndex}`;
-          el.dataset.diagnosisId = opt.id;
-          el.textContent = opt.label;
-          group.append(el);
-        });
-        diagnosisSelect.append(group);
-      });
+      for (const opt of caseDef.learning.diagnosisOptions) {
+        const el = document.createElement("option");
+        el.value = opt.id;
+        el.textContent = opt.label;
+        diagnosisSelect.append(el);
+      }
       diagnosisSelect.value = "";
       submitDiagnosisBtn.disabled = true;
     }
@@ -660,6 +657,17 @@
       const disp = s.operational.display;
       const inBios = s.ui.subView === "bios";
       const inWindows = s.ui.subView === "windows";
+      const hasMonitorInspection = session.evidence.some((evidence) => evidence.actionId === "inspect_monitor");
+      const showStartupPreview =
+        s.operational.power === "on" &&
+        s.physical.videoCableConnected &&
+        disp === "no_signal" &&
+        !hasMonitorInspection;
+      const desktopScreen = viewStage.querySelector('[data-pcs-exterior-screen="desktop"]');
+      if (desktopScreen) {
+        if (windowsWasOpened) desktopScreen.removeAttribute("filter");
+        else desktopScreen.setAttribute("filter", "url(#pc-startup-blur)");
+      }
       const noSignalDetail = viewStage.querySelector("[data-pcs-no-signal-detail]");
       if (noSignalDetail) {
         noSignalDetail.textContent = s.physical.videoCableConnected
@@ -872,9 +880,9 @@
         }
       }
 
-      const screenKey = disp === "bios" ? "inactive" : disp;
+      const screenKey = disp === "bios" ? "inactive" : showStartupPreview ? "desktop" : disp;
       for (const screenLayer of viewStage.querySelectorAll("[data-pcs-exterior-screen]")) {
-        screenLayer.hidden = screenLayer.dataset.pcsExteriorScreen !== screenKey;
+        screenLayer.toggleAttribute("hidden", screenLayer.dataset.pcsExteriorScreen !== screenKey);
       }
       const isPowerOn = s.operational.power === "on";
       const ledLayer = viewStage.querySelector("[data-pcs-exterior-led]");
@@ -915,8 +923,12 @@
       }
       for (const el of viewStage.querySelectorAll("[data-pcs-monitor-status]")) {
         el.textContent =
-          disp === "desktop"
-            ? "Menampilkan Desktop"
+          showStartupPreview
+            ? "Windows buram · belum dibuka"
+            : disp === "desktop"
+            ? windowsWasOpened
+              ? "Menampilkan Desktop Windows"
+              : "Windows buram · belum dibuka"
             : disp === "inactive"
               ? "Tidak aktif"
               : disp === "boot_error"
@@ -1067,6 +1079,9 @@
       }
       const res = Engine.executeWindowsAction(caseDef, session, payload);
       session = res.session;
+      if (payload.type === "open_windows" && res.status === "navigated") {
+        windowsWasOpened = true;
+      }
       if (
         res.status === "navigated" &&
         payload.type === "windows_open_page" &&
@@ -1252,6 +1267,7 @@
       currentView = "exterior";
       selectedTarget = null;
       windowsOpenAdapter = null;
+      windowsWasOpened = false;
       revealedHintCount = 0;
       score = 100;
       diagnosisSubmitted = false;
@@ -1427,8 +1443,7 @@
     submitDiagnosisBtn.addEventListener("click", () => {
       if (phase !== "active" || !diagnosisSelect.value) return;
       diagnosisAttempts += 1;
-      const selectedOption = diagnosisSelect.options[diagnosisSelect.selectedIndex];
-      const selectedDiagnosisId = selectedOption.dataset.diagnosisId;
+      const selectedDiagnosisId = diagnosisSelect.value;
       const isCorrect = selectedDiagnosisId === caseDef.learning.diagnosisMatch;
       submittedDiagnosisId = selectedDiagnosisId;
       if (repairStarted || verificationAttempted) {

@@ -56,7 +56,8 @@
 
     inspect_cpu_cooler: { viewId: "interior", targetId: "cpu_cooler", label: "Periksa CPU Cooler" },
     remove_cpu_cooler: { viewId: "interior", targetId: "cpu_cooler", label: "Lepas CPU Cooler" },
-    install_cpu_cooler: { viewId: "interior", targetId: "cpu_cooler", label: "Pasang CPU Cooler" }
+    install_cpu_cooler: { viewId: "interior", targetId: "cpu_cooler", label: "Pasang CPU Cooler" },
+    replace_thermal_paste: { viewId: "interior", targetId: "cpu_cooler", label: "Bersihkan dan Ganti Thermal Paste" }
   };
 
   function getTargetActions(targetId) {
@@ -1460,13 +1461,15 @@
       physical: {
         rearFanInstalled: true,
         cpuCoolerInstalled: true,
-        cpuCoolerSeated: false
+        cpuCoolerSeated: false,
+        thermalPasteReplaced: false
       }
     },
     actionIds: [
       "inspect_cpu_cooler",
       "inspect_cpu_socket",
       "remove_cpu_cooler",
+      "replace_thermal_paste",
       "install_cpu_cooler",
       "power_off",
       "disconnect_ac",
@@ -1502,18 +1505,18 @@
       hints: [
         "Cabut kabel AC sebelum membuka casing karena PC dalam kondisi mati.",
         "Periksa CPU Cooler dan area soket CPU untuk memastikan apakah heatsink menempel sempurna.",
-        "Lepas CPU Cooler lalu pasang kembali agar pengait dan thermal paste terpasang sempurna, tutup casing, sambungkan AC, nyalakan PC, lalu verifikasi boot."
+        "Lepas CPU Cooler terlebih dahulu. Bersihkan thermal paste lama dan oleskan thermal paste baru pada prosesor, pasang kembali CPU Cooler dengan rapat, tutup casing, sambungkan AC, nyalakan PC, lalu verifikasi boot."
       ],
       diagnosisOptions: [
-        { id: "DIA-01", label: "CPU Cooler kendor / thermal paste tidak menghantarkan panas dengan baik" },
+        { id: "DIA-01", label: "CPU Cooler kendor atau thermal paste mengering sehingga prosesor mengalami overheating" },
         { id: "DIA-02", label: "Kipas ventilasi belakang tidak terpasang" },
         { id: "DIA-03", label: "Prioritas boot BIOS mengarah ke Network PXE" }
       ],
       diagnosisMatch: "DIA-01",
-      correctDiagnosisFeedback: "Diagnosis tepat. Lepas dan pasang kembali CPU Cooler sesuai SOP keselamatan.",
+      correctDiagnosisFeedback: "Diagnosis tepat. Lepas CPU Cooler terlebih dahulu, bersihkan pasta lama, ganti thermal paste, lalu pasang cooler kembali dengan aman.",
       incorrectDiagnosisFeedback: "Periksa komponen pendingin langsung pada prosesor (CPU Cooler dan area soket CPU).",
       rootCause: "Heatsink CPU Cooler kendor dan thermal paste mengering sehingga perpindahan panas dari CPU terganggu dan memicu overheating.",
-      safeRepair: "Cabut AC, buka casing, lepas CPU Cooler, pasang kembali CPU Cooler dengan rapat, tutup casing, sambungkan AC, nyalakan PC, lalu Verifikasi Boot."
+      safeRepair: "Cabut AC, buka casing, lepas CPU Cooler terlebih dahulu, bersihkan thermal paste lama dan oleskan pasta baru, pasang kembali CPU Cooler dengan rapat, tutup casing, sambungkan AC, nyalakan PC, lalu Verifikasi Boot."
     }
   });
 

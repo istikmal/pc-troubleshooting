@@ -115,7 +115,7 @@
                 </button>
                 <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-20" aria-pressed="false">
                   <span class="pcs-challenge-number">Challenge 20</span><strong>Investigasi Overheating &amp; CPU Cooler</strong>
-                  <span>Periksa CPU Cooler dan soket prosesor, pasang ulang heatsink/thermal paste sesuai SOP, lalu verifikasi.</span>
+                  <span>Periksa CPU Cooler dan soket prosesor, lepas CPU Cooler, ganti thermal paste, pasang kembali cooler, lalu verifikasi.</span>
                   <small data-challenge-status>Belum selesai</small>
                 </button>
                 <button type="button" class="pcs-challenge-card" data-pcs-select-challenge="CH-21" aria-pressed="false">
@@ -332,6 +332,9 @@
                               <filter id="pc-led-glow" x="-90%" y="-90%" width="280%" height="280%">
                                 <feGaussianBlur stdDeviation="4"></feGaussianBlur>
                               </filter>
+                              <filter id="pc-startup-blur" x="-5%" y="-5%" width="110%" height="110%">
+                                <feGaussianBlur stdDeviation="3"></feGaussianBlur>
+                              </filter>
                             </defs>
                             <g data-pcs-exterior-screen="no_signal" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
                               <rect x="215" y="158" width="230" height="96" rx="12" fill="#0b1529" fill-opacity="0.72" stroke="#869bb7" stroke-opacity="0.65"></rect>
@@ -340,7 +343,7 @@
                               <text x="330" y="224" font-size="24" font-weight="700" fill="#fff">NO SIGNAL</text>
                               <text x="330" y="242" font-size="12" fill="#cbd5e1" data-pcs-no-signal-detail>PC menyala · sinyal belum ada</text>
                             </g>
-                            <g data-pcs-exterior-screen="desktop" hidden>
+                            <g data-pcs-exterior-screen="desktop" filter="url(#pc-startup-blur)" hidden>
                               <rect x="118" y="80" width="423" height="232" rx="2" fill="url(#pc-desktop-wallpaper)"></rect>
                               <path d="M410 99L510 149L432 235L355 184Z" fill="#78baff" opacity="0.17"></path>
                               <rect x="118" y="286" width="423" height="26" fill="#0f274b" opacity="0.92"></rect>

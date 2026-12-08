@@ -9,6 +9,9 @@
     CASE_ALREADY_CLOSED: "Casing sudah dalam keadaan tertutup.",
     CASE_MUST_BE_OPEN: "Buka casing terlebih dahulu untuk memeriksa atau menangani komponen internal.",
     INTERNAL_MAINTENANCE_REQUIRES_POWER_OFF_AC_DISCONNECTED: "Tindakan tidak aman. Matikan PC dan cabut kabel AC sebelum menangani komponen internal.",
+    THERMAL_PASTE_REQUIRES_CPU_COOLER_REMOVED: "Lepas CPU Cooler terlebih dahulu sebelum membersihkan dan mengganti thermal paste.",
+    THERMAL_PASTE_ALREADY_REPLACED: "Thermal paste sudah diganti.",
+    CPU_COOLER_REQUIRES_NEW_THERMAL_PASTE: "Bersihkan thermal paste lama dan ganti dengan pasta baru sebelum memasang kembali CPU Cooler.",
     VIDEO_REQUIRES_POWER_OFF_AND_AC_DISCONNECTED: "Tindakan tidak aman. Matikan PC dan cabut kabel AC sebelum memasang atau melepas kabel video.",
     VIDEO_REQUIRES_POWER_OFF_NO_PENALTY: "Matikan PC dan cabut AC sebelum mengelola kabel video pada latihan ini; tindakan ditunda tanpa penalti keselamatan.",
     DISCONNECT_AC_REQUIRES_POWER_OFF: "Matikan PC terlebih dahulu sebelum mencabut kabel AC.",
@@ -248,6 +251,7 @@
     const requiresCaseOpen =
       /^(inspect|remove|install)_(psu|gpu|ssd|cpu_cooler|ram)$/.test(actionId) ||
       /^(remove|install)_rear_fan$/.test(actionId) ||
+      actionId === "replace_thermal_paste" ||
       [
         "inspect_motherboard",
         "inspect_motherboard_led",
@@ -263,6 +267,7 @@
 
     const requiresSafeMaintenance =
       /^(remove|install)_(psu|gpu|ssd|cpu_cooler|rear_fan|ram)$/.test(actionId) ||
+      actionId === "replace_thermal_paste" ||
       ["inspect_ram", "inspect_dimm_latch", "open_dimm_latch", "close_dimm_latch"].includes(actionId);
 
     if (requiresSafeMaintenance && !isSafeMaintenance) {
@@ -342,6 +347,21 @@
         : { status: "allowed" };
     }
 
+    if (actionId === "replace_thermal_paste") {
+      if (caseDef.caseId !== "CASE-020") return { status: "blocked", reasonCode: "ACTION_NOT_IN_CASE" };
+      if (p.cpuCoolerInstalled !== false) {
+        return { status: "blocked", reasonCode: "THERMAL_PASTE_REQUIRES_CPU_COOLER_REMOVED" };
+      }
+      if (p.thermalPasteReplaced) {
+        return { status: "blocked", reasonCode: "THERMAL_PASTE_ALREADY_REPLACED" };
+      }
+      return { status: "allowed" };
+    }
+
+    if (actionId === "install_cpu_cooler" && caseDef.caseId === "CASE-020" && !p.thermalPasteReplaced) {
+      return { status: "blocked", reasonCode: "CPU_COOLER_REQUIRES_NEW_THERMAL_PASTE" };
+    }
+
     const compMatch = actionId.match(/^(remove|install)_(psu|gpu|ssd|cpu_cooler|rear_fan)$/);
     if (compMatch) {
       const wantInstall = compMatch[1] === "install";
@@ -391,6 +411,8 @@
         return "Modul RAM berhasil dilepas dari slot DIMM.";
       case "install_ram":
         return "Modul RAM berhasil dipasang pada slot DIMM.";
+      case "replace_thermal_paste":
+        return "Thermal paste lama dibersihkan dan diganti dengan pasta baru.";
       case "disconnect_video":
         return "Kabel video berhasil dilepas. Hubungkan kembali sebelum menyalakan PC.";
       case "connect_video":
@@ -502,6 +524,8 @@
     } else if (actionId === "install_ram") {
       state.physical.ramInstalled = true;
       state.physical.ramSeated = true;
+    } else if (actionId === "replace_thermal_paste") {
+      state.physical.thermalPasteReplaced = true;
     } else if (/^(remove|install)_(psu|gpu|ssd|cpu_cooler|rear_fan)$/.test(actionId)) {
       const wantInstall = actionId.startsWith("install_");
       const key = actionId.replace(/^(remove|install)_/, "");

@@ -18,7 +18,7 @@
     "CASE-017": { windows_configure_ipv4: "DIA-02" },
     "CASE-018": { windows_restart_spooler: "DIA-02", windows_clear_print_queue: "DIA-02", windows_set_default_printer: "DIA-02", windows_print_test_page: "DIA-02" },
     "CASE-019": { remove_gpu: "DIA-02", install_gpu: "DIA-02" },
-    "CASE-020": { remove_cpu_cooler: "DIA-01", install_cpu_cooler: "DIA-01" },
+    "CASE-020": { remove_cpu_cooler: "DIA-01", replace_thermal_paste: "DIA-01", install_cpu_cooler: "DIA-01" },
     "CASE-021": { remove_psu: "DIA-04", install_psu: "DIA-04" },
     "CASE-022": { bios_set_sata_mode: "DIA-03", bios_set_boot_mode: "DIA-03" }
   });
@@ -30,7 +30,7 @@
     { id: "CH-03", unit: 1, title: "Investigasi Gangguan Tampilan", objective: "Ajukan diagnosis berdasarkan gejala, bandingkan beberapa sumber bukti, lakukan perbaikan yang didukung temuan, lalu validasi.", caseId: "PRAC-02", requiredEvidence: ["inspect_monitor", "inspect_monitor_power", "inspect_monitor_input", "inspect_video"] },
     { id: "CH-04", unit: 1, title: "Investigasi Suhu dan Aliran Udara", objective: "Telusuri keluhan suhu melalui pemeriksaan sistem pendingin, tangani penyebab dengan SOP, lalu uji kembali.", caseId: "PRAC-10", requiredEvidence: ["inspect_rear_fan"] },
     { id: "CH-19", unit: 1, title: "Investigasi Kartu Grafis (GPU)", objective: "Periksa indikator VGA, kabel video, dan dudukan GPU pada slot PCIe, pasang kembali sesuai SOP, lalu verifikasi boot.", caseId: "PRAC-20", requiredEvidence: ["inspect_monitor", "inspect_video", "inspect_motherboard_led", "inspect_gpu"] },
-    { id: "CH-20", unit: 1, title: "Investigasi Overheating & CPU Cooler", objective: "Periksa CPU Cooler dan area soket CPU, pasang ulang heatsink/thermal paste sesuai SOP keselamatan, lalu verifikasi boot.", caseId: "PRAC-21", requiredEvidence: ["inspect_cpu_cooler", "inspect_cpu_socket"] },
+    { id: "CH-20", unit: 1, title: "Investigasi Overheating & Thermal Paste", objective: "Periksa CPU Cooler dan area soket CPU, lepas CPU Cooler terlebih dahulu, ganti thermal paste, pasang kembali cooler sesuai SOP, lalu verifikasi boot.", caseId: "PRAC-21", requiredEvidence: ["inspect_cpu_cooler", "inspect_cpu_socket"] },
     { id: "CH-21", unit: 1, title: "Investigasi Gangguan Daya PSU", objective: "Periksa soket AC dan unit PSU di dalam casing, pasang ulang PSU sesuai SOP keselamatan, nyalakan PC, lalu verifikasi boot.", caseId: "PRAC-22", requiredEvidence: ["inspect_power_inlet", "inspect_psu"] },
 
     // Unit 2 – Pengujian dan Konfigurasi BIOS
