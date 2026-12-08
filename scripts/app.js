@@ -252,16 +252,21 @@
 
     function getAvailableActionsForTarget() {
       if (!selectedTarget || session.state.ui.subView !== "none") return [];
+      const state = session.state;
+      const canOpenWindows =
+        state.ui.baseView === "exterior" &&
+        state.operational.power === "on" &&
+        state.operational.boot === "success" &&
+        state.operational.display === "desktop" &&
+        state.physical.videoCableConnected;
       const base = getTargetActions(selectedTarget.id).filter(
         (id) =>
           ACTION_META[id] &&
           ACTION_META[id].targetId === selectedTarget.id &&
           ACTION_META[id].viewId === currentView &&
+          (id !== "open_windows" || canOpenWindows) &&
           (id !== "replace_thermal_paste" || caseDef.caseId === "CASE-020")
       );
-      if (selectedTarget.id === "monitor" && currentView === "exterior") {
-        base.push("enter_bios", "open_windows");
-      }
       return base;
     }
 
@@ -280,7 +285,11 @@
       }
       if (!chosen || !available.includes(chosen)) {
         runActionBtn.disabled = true;
-        actionStatus.textContent = "Belum ada tindakan dipilih.";
+        actionStatus.textContent =
+          selectedTarget.id === "monitor" &&
+          session.state.operational.boot !== "success"
+            ? "Windows belum dapat dibuka. Pulihkan masalah dan pastikan boot berhasil terlebih dahulu."
+            : "Belum ada tindakan dipilih.";
         return;
       }
       runActionBtn.disabled = phase !== "active";
@@ -1202,6 +1211,8 @@
         session.state.ui.baseView = resolvedView;
         if (currentView !== previousView) {
           selectedTarget = null;
+          populateActionSelect();
+        } else if (actionId === "power_on" && selectedTarget?.id === "monitor") {
           populateActionSelect();
         }
 
